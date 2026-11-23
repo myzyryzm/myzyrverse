@@ -34,6 +34,7 @@ export const NODE_LABELS: Record<string, string> = {
   writer: "Writer",
   grand_critic: "Grand Critic",
   archivist: "Archivist",
+  commander: "Command bar",
 };
 
 /** "claude-opus-5-5" -> "opus-5-5" for compact labels. */

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import ArcPlanner from "./components/ArcPlanner";
 import Canon from "./components/Canon";
+import CommandBar from "./components/CommandBar";
 import Metrics from "./components/Metrics";
 import ControlDeck from "./components/ControlDeck";
 import Sandbox from "./components/Sandbox";
@@ -19,9 +20,14 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [planner, setPlanner] = useState(false);
   const [metrics, setMetrics] = useState(false);
+  // Bumped when a command changes lore or run state: remounts the Sandbox so unsaved gate edits made
+  // before the command can't be sent with Resume and overwrite what the command changed.
+  const [epoch, setEpoch] = useState(0);
   const wasRunning = useRef(false);
   const gateEdits = useRef<() => Record<string, unknown>>(() => ({}));
   const registerEdits = useCallback((fn: () => Record<string, unknown>) => { gateEdits.current = fn; }, []);
+  const hasUnsavedEdits = useCallback(() => Object.keys(gateEdits.current()).length > 0, []);
+  const onCommandChanged = useCallback(() => setEpoch((e) => e + 1), []);
 
   const bump = useCallback(() => setVersion((v) => v + 1), []);
   const notify = useCallback((msg: string) => {
@@ -99,6 +105,9 @@ export default function App() {
         }}>Manuscript ↗</a>
       </header>
 
+      <CommandBar config={config} bump={bump} notify={notify} hasUnsavedEdits={hasUnsavedEdits}
+                  onChanged={onCommandChanged} />
+
       <Timeline version={version} selected={selected} onSelect={setSelected} />
 
       <main className="columns">
@@ -108,7 +117,7 @@ export default function App() {
                                                  brief: `Plan the path to: ${ev.title}\n\n${ev.description}` })} />
         </section>
         <section className="col sandbox">
-          <Sandbox key={selected ?? "none"} runState={runState} registerEdits={registerEdits} act={act} />
+          <Sandbox key={`${selected ?? "none"}:${epoch}`} runState={runState} registerEdits={registerEdits} act={act} />
         </section>
         <section className="col deck">
           <ControlDeck config={config} runs={runs} selected={selected} onSelect={setSelected}

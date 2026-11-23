@@ -89,6 +89,174 @@
       "ended": "2026-11-19T05:09:04+00:00",
       "outcome": "paused:human_gate_research",
       "duration_ms": 256608
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-11-20T05:28:59+00:00",
+      "gate": "human_gate_research",
+      "accepted": 3,
+      "maybe": 1,
+      "rejected": 5,
+      "accepted_with_notes": 1,
+      "total": 9,
+      "cut_by_editor": 6,
+      "by_researcher": {
+        "historian": {
+          "maybe": 1,
+          "accepted": 2
+        },
+        "psychologist": {
+          "rejected": 2
+        },
+        "mythographer": {
+          "rejected": 1
+        },
+        "antiquarian": {
+          "accepted": 1,
+          "rejected": 2
+        }
+      },
+      "by_kind": {
+        "characterization": {
+          "maybe": 1,
+          "rejected": 4
+        },
+        "world": {
+          "accepted": 2,
+          "rejected": 1
+        },
+        "plot": {
+          "accepted": 1
+        }
+      },
+      "by_researcher_kind": {
+        "historian": {
+          "characterization": {
+            "maybe": 1
+          },
+          "world": {
+            "accepted": 1
+          },
+          "plot": {
+            "accepted": 1
+          }
+        },
+        "psychologist": {
+          "characterization": {
+            "rejected": 2
+          }
+        },
+        "mythographer": {
+          "characterization": {
+            "rejected": 1
+          }
+        },
+        "antiquarian": {
+          "world": {
+            "accepted": 1,
+            "rejected": 1
+          },
+          "characterization": {
+            "rejected": 1
+          }
+        }
+      },
+      "notes_by_researcher": {
+        "antiquarian": 1
+      }
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-20T05:31:10+00:00",
+      "node": "loremaster",
+      "model": "claude-opus-5-5",
+      "session_id": "84ba1233-db71-40b4-9b7f-1fe02b1e257a",
+      "cost_usd": 0.6006586,
+      "duration_ms": 130763,
+      "duration_api_ms": 131401,
+      "num_turns": 1,
+      "web_searches": 0,
+      "input_tokens": 41423,
+      "output_tokens": 13062,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 41950
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-20T05:31:10+00:00",
+      "started": "2026-11-20T05:28:59+00:00",
+      "ended": "2026-11-20T05:31:10+00:00",
+      "outcome": "paused:human_gate_outline",
+      "duration_ms": 131364
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-11-20T06:16:07+00:00",
+      "gate": "human_gate_outline",
+      "doc": "lore_doc",
+      "edited": true,
+      "chars_before": 14956,
+      "chars_after": 14233,
+      "similarity": 0.973
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-20T06:17:05+00:00",
+      "node": "archivist",
+      "model": "claude-opus-5-5",
+      "session_id": "9688858e-5a74-4956-b3a1-4a22c8e1d47e",
+      "cost_usd": 0.5215476,
+      "duration_ms": 57110,
+      "duration_api_ms": 58418,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 46813,
+      "output_tokens": 6927,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 47848
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-20T06:17:05+00:00",
+      "started": "2026-11-20T06:16:07+00:00",
+      "ended": "2026-11-20T06:17:05+00:00",
+      "outcome": "paused:human_gate_ledger",
+      "duration_ms": 57555
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-11-21T16:54:44+00:00",
+      "gate": "human_gate_ledger",
+      "kept": 34,
+      "dropped": 0,
+      "added_by_user": 0,
+      "answered": 0,
+      "by_kind": {
+        "lore": {
+          "kept": 10,
+          "dropped": 0
+        },
+        "answer": {
+          "kept": 3,
+          "dropped": 0
+        },
+        "new_question": {
+          "kept": 13,
+          "dropped": 0
+        },
+        "hook": {
+          "kept": 8,
+          "dropped": 0
+        }
+      }
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-21T16:54:44+00:00",
+      "started": "2026-11-21T16:54:44+00:00",
+      "ended": "2026-11-21T16:54:44+00:00",
+      "outcome": "finished",
+      "duration_ms": 16
     }
   ]
 }

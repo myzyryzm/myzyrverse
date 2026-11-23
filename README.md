@@ -136,7 +136,7 @@ The critic loop is automatic. A failed draft goes back to the writer with the cr
 ## Lore model
 
 ```
-lore/prehistory/*.md     your seed canon. Free-form markdown, any number of files. AI never writes here.
+lore/prehistory/*.md     your seed canon. Free-form markdown, any number of files. Runs never write here.
 lore/open_questions.json things not yet settled. You add them; runs may answer them or raise new ones.
 lore/events.json         where you want the story to go. Arcs (multi-chapter) and chapter events, with sub-events.
                          Each is a world event (Elam attacks Babylon) or a personal one (someone dies saving Aegon).
@@ -155,11 +155,23 @@ runs/<id>/sources.md     the run's numbered research sources
 
 There is no single global sequence to maintain. The **Story order** view derives it from all timelines together: an event comes after everything that precedes it on any character's timeline, and events with no constraint between them share a row. If two timelines contradict each other the view says which events could not be ordered. Events a character takes part in but that you haven't placed yet are listed under the timeline and don't affect the order. Agents see both the story order and every timeline.
 
-A lore run's document is a proposal. From the ledger gate or after commit, **Adopt into prehistory** in the Lore doc tab appends it to a prehistory file you pick (or a new one). The AI still never writes prehistory on its own.
+A lore run's document is a proposal. From the ledger gate or after commit, **Adopt into prehistory** in the Lore doc tab appends it to a prehistory file you pick (or a new one). Runs never write prehistory on their own; the one exception is an instruction you type in the [command bar](#command-bar).
 
 **Present** lore is never stored as one file. It is rebuilt by replaying the ledgers of committed runs in commit order, like replaying git commits. Reverting a run marks it reverted, so its lore changes, answers, new questions, event progress and prose all drop out together. Restoring brings them back.
 
 Your manual edits to questions and events are stored as overrides and always win over what runs proposed. Manual present-lore notes can be attached to a run (reverted with it) or kept general.
+
+## Command bar
+
+The bar under the title takes a plain instruction ("rename Pentawer to Pentaweret everywhere", "Tiye is 15 at the wedding, not 14") and hands it to the **Commander**, an agent that edits the files for you in the background. Enter runs it, Shift+Enter adds a line, and the dropdown picks its model (default `MODEL_COMMANDER`, else Opus).
+
+- **What it can touch**: `.md` and `.json` files under `lore/` and inside run folders, nothing else. It can't touch `lore/sources/`, `metrics.json` or app code, can't create files under `runs/`, and can't change a run's id, type, status, order or dates. Every write is checked by path before it happens (`commands.write_denied`); refused writes are listed on the command.
+- **Runs in progress**: a run paused at a gate, or finished, keeps its working text in its checkpoint (that's what the Sandbox shows, and gates write it back to disk on resume). Before the command, those fields are exported to `runs/<id>/_draft/` so the agent can edit them too, and afterwards the changed ones are written back into the checkpoint without moving the run (`backend/command_drafts.py`). A run that stopped on an error is skipped, with a warning.
+- **All or nothing**: everything editable is snapshotted first. If the agent fails, you cancel, the server restarts mid-command, or the edits leave a file the app can't load (broken JSON, a changed protected field), every edit is rolled back.
+- **While it runs**, other writes (starting or resuming runs, lore edits) are refused with a 409, since they would collide with it. A command can't start while a run is working.
+- **When it finishes** the panels reload, and the bar shows what changed. **View changes** opens each file's diff with the changed words highlighted; **Undo** restores everything the command changed, unless you have edited one of those files or fields since. **History** lists recent commands. Records are in `data/commands/`.
+
+With `FAKE_LLM=1` the Commander only simulates `rename A to B` (a whole-word replace), which is enough to try the flow.
 
 ## Metrics
 
@@ -183,7 +195,9 @@ backend/
   nodes/maestro.py deterministic router: decides the next node from state
   nodes/*.py       one file per node: researchers, weaver, arcmaster, loremaster, writer, grand_critic, archivist, gates, commit
   prompts/*.md     every system prompt. Edit these to tune voice and tone.
-  runner.py        Claude Agent SDK wrapper (one function: run_agent)
+  runner.py        Claude Agent SDK wrapper (one function: run_agent; write_guard unlocks Edit/Write by path)
+  commands.py      the command bar: snapshot, write guard, validation, rollback, diffs, undo
+  command_drafts.py  exports paused/finished runs' state for a command and writes the edits back
   metrics.py       per-run event log (runs/<id>/metrics.json) and the Metrics summaries
   lore.py runs.py  files on disk, ledger replay, revert
   app.py           FastAPI endpoints, background graph runs

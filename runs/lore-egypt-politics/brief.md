@@ -1,0 +1,1 @@
+write about the the structure/workings and politics of egypt at the time 

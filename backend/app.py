@@ -17,13 +17,13 @@ import traceback
 from contextlib import asynccontextmanager
 from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from pydantic import BaseModel, Field
 
-from . import config, logbus, lore, metrics, runs
+from . import commands, config, logbus, lore, metrics, runs
 from .graph import build_graph, prune_stale_channels
 from .nodes.maestro import llm_nodes_after
 from .state import (
@@ -43,15 +43,29 @@ EDITABLE = {"research_notes", "chapter_outline", "arc_plan", "lore_doc", "draft_
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    commands.recover()  # roll back a command the last shutdown interrupted
     async with AsyncSqliteSaver.from_conn_string(str(config.CHECKPOINT_DB)) as saver:
         STATE["checkpointer"] = saver
         STATE["graph"] = build_graph(saver)
         yield
     for t in TASKS.values():
         t.cancel()
+    commands.shutdown()
 
 
 app = FastAPI(title="myzyrverse", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def command_lock(request: Request, call_next):
+    """While a command edits lore/ and runs/, refuse every other write: nothing else locks those
+    files, and a write landing mid-command would be lost to its rollback or show up in its diff."""
+    path = request.url.path
+    if (request.method not in ("GET", "HEAD", "OPTIONS") and path.startswith("/api/")
+            and not path.startswith("/api/commands") and commands.is_running()):
+        return JSONResponse({"detail": "a command is editing lore and runs; wait for it to finish or cancel it"},
+                            status_code=409)
+    return await call_next(request)
 
 
 def _cfg(run_id: str) -> dict:
@@ -79,6 +93,8 @@ def _running(run_id: str) -> bool:
 def _launch(run_id: str, payload: Any) -> None:
     if _running(run_id):
         raise HTTPException(409, f"run {run_id} is already running")
+    if commands.is_running():
+        raise HTTPException(409, "a command is editing lore and runs; wait for it to finish or cancel it")
     ERRORS.pop(run_id, None)
 
     async def go():
@@ -374,7 +390,7 @@ class Adopt(BaseModel):
 async def adopt_lore(run_id: str, body: Adopt):
     """Append a lore run's approved document to a prehistory file (created if missing).
 
-    The AI never writes prehistory; this is the author's explicit choice. It uses the
+    Runs never write prehistory (only a command typed in the command bar can); this is the author's explicit choice. It uses the
     document saved by the outline gate, so it includes any edits made there.
     """
     meta = _require_run(run_id)
@@ -415,6 +431,74 @@ def restore(run_id: str):
     except ValueError as e:
         raise HTTPException(400, str(e))
     return {"ok": True}
+
+
+# ---------------- commands (the command bar) ----------------
+
+class NewCommand(BaseModel):
+    text: str
+    model: str = ""
+
+
+def _command(cid: str) -> dict:
+    try:
+        return commands.load(cid)
+    except KeyError:
+        raise HTTPException(404, f"command {cid} not found")
+
+
+def _runs_busy() -> list[str]:
+    return sorted(rid for rid in TASKS if _running(rid))
+
+
+@app.post("/api/commands")
+async def command_create(body: NewCommand):
+    text = body.text.strip()
+    if not text:
+        raise HTTPException(400, "type an instruction first")
+    model = body.model or config.NODE_SETTINGS["commander"]["model"]
+    if model not in config.allowed_models():
+        raise HTTPException(400, f"unknown model {model}")
+    if commands.is_running():
+        raise HTTPException(409, "another command is still running")
+    busy = _runs_busy()
+    if busy:
+        raise HTTPException(409, f"wait for {', '.join(busy)} to pause or finish; commands edit the files runs write")
+    return commands.start(text, model, graph=_graph())
+
+
+@app.get("/api/commands")
+def command_list():
+    return {"running": commands.running_id(), "commands": commands.list_records()}
+
+
+@app.get("/api/commands/{cid}")
+def command_get(cid: str):
+    return {**commands.public(_command(cid)), "log": logbus.tail(commands.log_key(cid))}
+
+
+@app.post("/api/commands/{cid}/cancel")
+async def command_cancel(cid: str):  # async: Task.cancel() must run on the event loop's thread
+    _command(cid)
+    commands.cancel(cid)
+    return {"ok": True}
+
+
+@app.post("/api/commands/{cid}/undo")
+async def command_undo(cid: str):
+    _command(cid)
+    if commands.is_running():
+        raise HTTPException(409, "wait for the running command to finish")
+    busy = _runs_busy()
+    if busy:
+        raise HTTPException(409, f"wait for {', '.join(busy)} to pause or finish")
+    try:
+        return await commands.undo(cid, graph=_graph())
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except commands.UndoConflict as e:
+        raise HTTPException(409, "edited again since the command ran, so undo would overwrite that: "
+                                 + ", ".join(e.paths))
 
 
 # ---------------- lore ----------------

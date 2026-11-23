@@ -1,0 +1,390 @@
+[
+  {
+    "id": "historian-1",
+    "researcher": "historian",
+    "kind": "characterization",
+    "title": "The king who carved victories before winning them",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Aegon",
+      "Isis",
+      "The nobility",
+      "The Assyrian war plan"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Ramesses III's walls already show him storming northern cities he never took. Like the historical reliefs, these scenes were copied from Ramesses II's monuments to make him look like the greater king's equal [19, 20]. He knows they are false, and so do a few old priests and generals. The Assyrian war is partly his way of making the walls true before he dies. His real victories are the Libyan wars and the Delta and Djahy battles, and he thinks of them as defensive and lesser [18]. He wants one war of conquest that is his own, not a copy. That private shame explains his contempt for Aegon. A son who will not even try to earn a legacy offends a father who has had to fake part of his. It also explains why he cannot hear the nobles' objections to the cost: as with Napoleon III, the imitator has to keep producing proof [23].",
+        "refs": [
+          18,
+          19,
+          20,
+          23
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This builds on canon's 'obsessed with legacy, idolizes Ramesses II' and his distant royal blood through Setnakhte. It treats the scholarly debate over whether the Syrian reliefs were copied as settled in favour of copying, which would be an in-world fact. It does not settle his age.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Who at court knows the northern reliefs are false, and is that knowledge a weapon the conspirators or the Littlefinger figure could use?",
+        "answer": ""
+      },
+      {
+        "q": "Does Ramesses III, like the historical king, name his sons after Ramesses II's sons, and do the working names Aegon and Jon have such court names?",
+        "answer": ""
+      }
+    ],
+    "decision": "maybe",
+    "note": "",
+    "also_from": [
+      "mythographer",
+      "psychologist",
+      "antiquarian"
+    ]
+  },
+  {
+    "id": "psychologist-2",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "Sword-Royal versus Blood-Royal",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Isis",
+      "Aegon",
+      "Jon",
+      "Pentawer",
+      "hidden heir"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Because his father's blood was thin, Ramesses III privately believes royalty is earned by the sword and kept by victory. This is the opposite of Isis's belief that blood makes a person royal, and each belief protects its holder from a fear. Aegon's softness breaks both at once: to Isis it is a fault she must hide, and to her husband it is proof that his line has gone soft in a single generation. The grim irony is that his own creed justifies any capable usurper, and he has never let himself notice.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Builds directly on canon's Setnakhte backstory and on Isis's existing 'shields Aegon' trait, and makes Aegon the shared wound in a marriage that is otherwise loving. It changes no events.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Has he ever said this creed aloud, or does it show only in how he treats his sons?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "historian-3",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "The captive colonies",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Sea Peoples",
+      "Libyans",
+      "Pentawer",
+      "Jon",
+      "The Sherden",
+      "Southern Canaan"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "After the Year 5 and Year 11 Libyan wars and the Year 8 Delta war, Ramesses III settled thousands of captives in garrison towns and forts, in the Delta and along the coast from Gaza northward. Their sons serve as soldiers bound to him personally, not to the throne [18, 10]. They include Meshwesh herdsmen, and Greek ship-crews taken at the river mouths. They owe everything to the king who defeated their fathers. Like the Turkic guard at Samarra, such a body is loyal to a person, not an office, and can change sides when that person dies [30, 31]. The Greek captives' sons are the Egyptian side of the raider songs about the Delta: men raised in Egypt whose cousins overseas sing of Pharaoh as the villain.",
+        "refs": [
+          10,
+          18,
+          30,
+          31
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This would answer the open question of whether captured Greeks were killed, enslaved or settled: here they were settled. It mirrors the historical Libyan settlements, and Libyan soldiers later became a real power in Egypt. It keeps them separate from the Sherden, as canon requires.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "After the coup, do the captive colonies side with Pentawer, with Isis's sons, or with whoever pays?",
+        "answer": ""
+      },
+      {
+        "q": "Do the Sherden despise these settled ex-enemies even more than they despise the Medjay?",
+        "answer": "they dont despise the medjay, they look down on them. and they dont despise these settled enemies"
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-2",
+    "researcher": "mythographer",
+    "kind": "characterization",
+    "title": "The Hotspur wish",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Pentawer",
+      "Tiye",
+      "Aegon",
+      "Isis"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Ramesses III openly admires Pentawer's martial seriousness and sets it against Aegon's idleness, much as Henry IV wishes Hotspur were his son instead of Hal [44].\n\nYet he never once considers Pentawer for the succession. He believes in merit only up to the line of birth, which is strange for a general's son who owes his crown to his father's sword. He cannot see the contradiction: his praise is meant as a whip for Aegon, not a promise to Pentawer.\n\nTo Tiye that praise is the cruellest thing he does. It names her son worthy and in the same breath shuts him out of the throne because of her low birth. To Isis, every word of it is an insult to her blood.",
+        "refs": [
+          44
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This builds on canon's Tiye, who knows her son can never inherit normally, and on the open question of Pentawer's age. It gives Ramesses III a flaw that feeds the coup without making him a Robert Baratheon-style husband who deserves contempt. It works best if Pentawer is near Jon's age rather than a child.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does Ramesses III ever say the comparison aloud at court, or only within the family?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-2",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "An early jubilee empties the granaries",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "The Deir el-Medina strike",
+      "The harem conspiracy",
+      "the vizier",
+      "the nobility"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Historically the strike came in Year 29, while the vizier was carrying the southern gods to the king's thirty-year Sed jubilee, and he admitted 'there is nothing in the granaries' [3, 4]. In this world Ramesses III declares a jubilee early, around Year 25, to renew his kingship before the Assyrian war. Its demands (gods carried north, statues, feasts, gifts to the temples) drain the state stores that feed the tomb crews. Officials who dare not spoil the king's festival hide the shortfall from him [3], so the strike's grievance is real even if someone fans it.",
+        "refs": [
+          3,
+          4,
+          6
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This moves the historical strike and jubilee from Years 29–30 to about Year 25 to fit canon's 1160 opening. That is a deliberate compression and should be labelled as a divergence. It gives the planned strike a material cause and gathers the whole court and the southern priesthoods in one season.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is the jubilee held at Pi-Ramesses or at Thebes, and does the strike reach the king's ears before the festival?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "let's move ramesses ruling up so the story starts in 1160 which is around 29-30 years in his reign",
+    "also_from": []
+  },
+  {
+    "id": "historian-2",
+    "researcher": "historian",
+    "kind": "plot",
+    "title": "The killing comes with the muster",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Tiye",
+      "Pentawer",
+      "Aegon",
+      "Isis",
+      "The harem conspiracy",
+      "The Assyrian war plan",
+      "The Sherden"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The conspirators strike when the Assyrian war is ready to launch, as Philip II was killed with his Persian invasion just begun [28]. The muster itself does the work Tiye needs. The heir is sent ahead, or sent off to gather troops or ships. Isis is in Tyre arranging the Tyrian half of the alliance. Loyal generals are with the vanguard. The treasury and granaries are committed to the campaign. The nobles' grievance is at its peak, because they have just paid for the war. The king is surrounded by armed men, and some of them can be bought. Once he is dead, the war is called off and the army already assembled hails Pentawer. The stores gathered for the march north pay for the Assyrian marriage instead. The same mobilisation that was meant to secure his legacy is what the conspiracy uses to take the throne.",
+        "refs": [
+          28,
+          29,
+          30
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This fits 'princes away, not dead' and the reversal of foreign policy. It gives a reason for Isis to be absent, which touches open questions without settling them. Unlike the Macedonian and Abbasid precedents, there is no purge of the princes, as canon requires.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does the army hail Pentawer willingly, the way Antipater delivered Macedon to Alexander, or does a general have to be bought to deliver it?",
+        "answer": ""
+      },
+      {
+        "q": "How far had the war gone before the killing: still mustering, or already marching?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-1",
+    "researcher": "antiquarian",
+    "kind": "characterization",
+    "title": "The borrowed walls",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "the Assyrian war plan",
+      "the nobility",
+      "Isis",
+      "Aegon"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Ramesses III's private wound is that his temple walls show Syrian conquests he never made: Tunip and Amurru, carved over scenes copied from Ramesses II [2, 9]. He knows the copies are false, and the few who can read the old models know it too. His sons carry Ramesses II's sons' names and his throne name echoes the Great One's [3, 7], so his whole reign is a costume. The Assyrian war is his last chance, in his mid-fifties after 25 years, to make one northern victory true before he dies. That is why he cannot let the nobles' complaints about cost move him.",
+        "refs": [
+          2,
+          3,
+          7,
+          8,
+          9
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This sharpens canon's 'obsessed with legacy' and 'has not expanded Egypt's reach' into a specific shame. It is a divergence: historians do not agree on whether the copying was deliberate fraud or simply admiration.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Who at court knows the Syrian reliefs are false, and would anyone dare say it?",
+        "answer": ""
+      },
+      {
+        "q": "Does Aegon mock the borrowed walls, and is that part of why his father despises him?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": ""
+  },
+  {
+    "id": "antiquarian-3",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "The king sleeps in a fortress gate",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Tiye",
+      "The harem conspiracy",
+      "the Sherden"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Ramesses III's private apartments sit in the upper floors of a Syrian-style fortified gatehouse. Its outer walls show him smiting Libyans and Sea Peoples; its inner rooms show him among young women, being fed, garlanded and playing board games [14, 15]. The guard faces outward toward the enemies on the walls, while the harem staff, butlers and pantry chiefs (the very offices named in the conspiracy records [12]) move freely inside. Such rooms would make a fitting place for him to rest at a jubilee, and a vivid stage for how the coup could reach him.",
+        "refs": [
+          12,
+          14,
+          15
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Historically this gate is at Medinet Habu in Thebes, while canon's capital is Pi-Ramesses. The author can place a twin gate at Pi-Ramesses or set the jubilee and killing at Thebes. The proposal decides nothing about who strikes.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Who guards the upper rooms: Sherden, harem staff, or nobody but the women?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": ""
+  },
+  {
+    "id": "psychologist-1",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "The Copyist King",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Assyrian war plan",
+      "Babylon–Elam embassy",
+      "the nobility"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Ramesses III knows his temple walls lie. The Syrian conquests carved there never happened, and he signed off on them because Ramesses II's walls had conquests. Every defensive victory he actually won feels to him like a lesser copy. He wants the Assyrian war less as strategy than as a way to make the carved lie true before Year 30 and his first Sed festival. His deepest shame is not that he lost anything but that he never got further than the border. He would rather bankrupt Egypt than be buried as a king who only held the line.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Fits canon's 'idolizes Ramesses II' and 'has not expanded Egypt's reach', and builds on the historical Medinet Habu copying. It gives the war a private deadline without changing any planned event.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does anyone close to him (Isis, a scribe, the vizier) know the Asiatic reliefs are invented?",
+        "answer": ""
+      },
+      {
+        "q": "Is Year 30 and the Sed festival his explicit, spoken deadline, or only one he keeps to himself?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": ""
+  }
+]

@@ -1,0 +1,1 @@
+structure and functionality of sherden. include who the members are (or at least might be), what goes into training, what role they play in the army and government.  

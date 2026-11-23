@@ -1,0 +1,322 @@
+[
+  {
+    "id": "antiquarian-1",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "Karnak's full granaries: the Amun estate as the south's purse",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "The nobility",
+      "Deir el-Medina strike",
+      "Harem conspiracy",
+      "Thebes",
+      "Amun priesthood"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Egypt's real fault line is between the palace and Amun's Theban estate. The estate holds four-fifths of all temple land, its own ships, towns and granaries, and in effect runs Upper Egypt [4, 7]. Ramesses III has bought Amun's loyalty with huge gifts and Medinet Habu's vast endowment [4, 5]. Meanwhile his own palace granaries run dry, and hungry workers turn to the High Priest and the mayor of West Thebes [1]. The nobles cannot openly oppose the Assyrian war. Their resistance therefore runs through institutions: the southern vizierate, Karnak's storerooms and the high-priestly families, who are already marrying among themselves into a dynasty [10].",
+        "refs": [
+          1,
+          4,
+          5,
+          7,
+          10
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This builds on canon's War of Succession, in which Thebes and the Amun priesthood backed Amenmesse's southern crown. It gives the nobles' anti-war motive an institutional seat, and it makes the Deir el-Medina strike a sign of a shortage that is the palace's, not the temple's. Divergence: the high priesthood's open power grab is historically a later 20th-Dynasty development, brought forward here.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is the High Priest of Amun in 1160 a conspirator, a neutral party that profits whoever wins, or Ramesses III's own man?",
+        "answer": ""
+      },
+      {
+        "q": "Does canon keep two viziers (North at Pi-Ramesses, South at Thebes), and which way does each lean on the war?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": [
+      "historian"
+    ]
+  },
+  {
+    "id": "historian-1",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "Whoever buries the king is king",
+    "pitch": "",
+    "affects": [
+      "Pentawer",
+      "Tiye",
+      "Aegon",
+      "Isis",
+      "Ramesses III",
+      "Setnakhte",
+      "Purple guild"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "In this Egypt the successor is the one who performs the dead king's Opening of the Mouth and seals his tomb. The rite outweighs birth order, as it did for Ay at Tutankhamun's tomb. The long embalming season between death and burial is therefore the real interregnum. Whoever holds the body, the embalmers and the tomb holds the strongest claim. A rival who arrives later can only reverse it by force and by erasing his predecessor's memory, as Horemheb did to Ay. The custom is public and sacred, and everyone at court knows the stakes.",
+        "refs": [
+          4,
+          29,
+          31,
+          32
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This mirrors how Setnakhte built his legitimacy by reburying Seti II, already canon. It also fits the guild relaying the death to Isis and Assyria at once: the death cannot be hidden, so the contest is over the body and the rite, not over the news. It gives Tiye a concrete reason to need the older princes away and not dead.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Where is Ramesses III's tomb being cut, and who controls the Deir el-Medina crews who must finish it?",
+        "answer": ""
+      },
+      {
+        "q": "Can a burial performed by a usurper be contested later, for example by reburial, as Setnakhte did for Seti II?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "historian-3",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "The Inner House: the king's butlers",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Tiye",
+      "Khener at Pi-Ramesses",
+      "Nobility",
+      "The kingmaker",
+      "Pentawer"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Beside the outer government of viziers, treasurer and granary overseer, drawn from the old families, stands the Inner House. It is made up of the royal butlers, mostly foreign-born or sons of foreigners, who serve the king's food and drink, travel as his voice and sit as his judges. They have no estates of their own and owe everything to one man, so the nobles hate them as Han officials hated the eunuchs. They are the king's shield against the outer court, and they also hold the passes, the pantries and the doors. When their patron dies they must attach themselves to the new king at once or be purged, as Liang Ji's men were.",
+        "refs": [
+          2,
+          3,
+          23,
+          26,
+          27
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This sits beside canon's khener network (pantry chief, clerk, gate-wives) and the foreign-born kingmaker modelled on Bay, a royal butler. It explains why a coup needs a few butlers and why old families resent foreign favourites. It does not decide which butlers join Tiye.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is the kingmaker's surviving family now among the butlers, and on which side?",
+        "answer": ""
+      },
+      {
+        "q": "Does Pentawer's regime keep the dead king's butlers or replace them with Tiye's Sherden-farmer kin?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": [
+      "antiquarian"
+    ]
+  },
+  {
+    "id": "psychologist-2",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "The great houses are turncoats who know kings are made",
+    "pitch": "",
+    "affects": [
+      "The nobility",
+      "Littlefinger figure",
+      "Setnakhte",
+      "Hidden heir",
+      "Official history of the War of Succession",
+      "Harem conspiracy"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "The core of the noble faction comes from the families whose fathers changed sides in the War of Succession. They did so first to the southern crown or away from it, then to Setnakhte. They live inside an official history that erased what they did, and they owe their offices to that erasure. Privately, regicide is not sacrilege to them but precedent: \"We made this dynasty, and we can amend it.\" They tell themselves they are restoring ma'at from a king whose wars are chaos. What drives them underneath is the fear of erasure, of being chiselled out the way Amenmesse's officials were.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Follows from canon that the war turned on officials who defected and that Setnakhte erased the losers' officials. It gives the nobles a motive beyond cost and ties them to the hidden heir, whose existence would expose their own past. It leaves the Littlefinger figure's birth and the kingmaker's family open.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is the Littlefinger figure one of these turncoat heirs, or an outsider who despises them for it?",
+        "answer": "he facilitates the coup (or is one of the main actors)"
+      },
+      {
+        "q": "Do any great houses descend from officials who stayed loyal to the losing side and were erased, and do they want something different from the coup?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-2",
+    "researcher": "mythographer",
+    "kind": "plot",
+    "title": "The barque that will not settle",
+    "pitch": "",
+    "affects": [
+      "Pentawer",
+      "Tiye",
+      "High Priest of Amun",
+      "Thebes",
+      "Deir el-Medina",
+      "Harem conspiracy"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "Pentawer is crowned at Pi-Ramesses, but Thebes, the south and the estate of Amun withhold recognition until Amun's barque chooses him at Karnak in public, as it was said to choose Thutmose III and Ramesses IV [47]. The procession becomes a set-piece in the manner of the Contendings [40]. The priests carrying the god halt and wander, and the crowd sees the barque hesitate before it settles in front of the boy king. Everyone present understands that a price was agreed in the dark. From that day Pentawer's legitimacy is a debt owed to Thebes, and the High Priest of Amun becomes a power the conspirators cannot dismiss.",
+        "refs": [
+          40,
+          47
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This builds on the war's north-south split, in which Thebes and the Amun priesthood backed Amenmesse, and on the Deir el-Medina strike, which takes place in Thebes. It does not alter the coup's success. It makes the success cost something. The fact that the oracle practice is real is not a divergence; the specific episode is invented.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is Thebes' price: land, tax remission, an office for the High Priest's kin, or something touching the erased kings?",
+        "answer": ""
+      },
+      {
+        "q": "Whose eyes do we see the procession through?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-3",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "Names of infamy: treason is punished by unmaking",
+    "pitch": "",
+    "affects": [
+      "Pentawer",
+      "Tiye",
+      "Harem conspiracy",
+      "Official history of the War of Succession",
+      "Hidden heir"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "In this Egypt the standard punishment for treason goes beyond execution: the condemned are unmade. A royal commission of treasury overseers, standard-bearers, butlers and clerks hears the case [2]. The convicted are entered in the record under 'names of infamy', altered names that curse them [3]. The highborn are allowed to take their own lives, and lesser accomplices are mutilated in nose and ears [2, 3]. Any regime can use the same machinery, alongside recarved statues and pruned king lists, to decide who the traitors were.",
+        "refs": [
+          2,
+          3
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This matches canon's erasure of Siptah and Amenmesse and the official history taught by temple scribes. It also gives Pentawer's new regime a recognisable legal form for whatever account of Ramesses III's death it chooses to tell. Divergence: historically this machinery was used against Tiye's side; here the winners control it.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Who does the new regime formally blame and rename for Ramesses III's death?",
+        "answer": ""
+      },
+      {
+        "q": "Does anyone keep the true names: a guild archivist, a Theban house, a single scribe?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-3",
+    "researcher": "mythographer",
+    "kind": "characterization",
+    "title": "Littlefinger as Cromwell: the steward of the granaries",
+    "pitch": "",
+    "affects": [
+      "The Littlefinger figure",
+      "Tiye",
+      "Ramesses III",
+      "The nobility"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Play the Littlefinger figure against the Littlefinger type by modelling him on Mantel's Cromwell [44]. He is a man of ledgers, ration lists and letters, whose sense of himself is 'the man who keeps Egypt fed whoever wears the crown.' He does play both sides for power, but he believes his own story: kings come and go, and the granaries are what last. This mirrors Amenmesse's belief that he took what Egypt needed, not what he wanted. It makes him harder to hate and harder to see through than a schemer who smirks. His blind spot is Cromwell's: he thinks being indispensable protects him, and forgets that a king's favour is all he really holds.",
+        "refs": [
+          44
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This keeps canon's 'nobleman playing both sides to gain power for himself' and the nobles' cost motive against the Assyrian war. It leaves open whether he is common-born.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "What office gives him his reach: treasury, granaries, or the vizierate of the North?",
+        "answer": ""
+      },
+      {
+        "q": "Does he regard Tiye as a fellow climber or as a tool?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": ""
+  }
+]

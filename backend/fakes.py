@@ -32,8 +32,38 @@ FAKE_TOKENS = {"input": 100, "output": 50, "cache_read": 1000, "cache_write": 20
 FAKE_RESEARCH_WEB_SEARCHES = 2
 
 
-def fake_result(node: str, prompt: str, schema: dict | None) -> AgentResult:
-    r = _fake(node, prompt, schema)
+def _fake_commander(prompt: str, write_guard) -> AgentResult:
+    """Simulates only "rename A to B": a whole-word replace in every file the guard allows."""
+    from . import config
+    from .commands import COMMAND_HEADING
+
+    text = prompt.rpartition(COMMAND_HEADING)[2]
+    m = re.search(r"rename\s+(?:character\s+)?(\S+)\s+to\s+(\S+?)[.!]?(?:\s|$)", text, flags=re.I)
+    if not m:
+        return AgentResult(text="Fake mode only simulates `rename A to B`; nothing was changed.")
+    old, new = m.group(1), m.group(2)
+    pattern = re.compile(rf"\b{re.escape(old)}\b")
+    changed = []
+    for root in (config.LORE_DIR, config.RUNS_DIR):
+        for path in sorted(root.rglob("*")):
+            if not path.is_file() or path.suffix not in (".md", ".json"):
+                continue
+            body = path.read_text()
+            if not pattern.search(body):
+                continue
+            if write_guard and write_guard(str(path)):
+                continue  # the guard refused it; a real agent would see the refusal
+            path.write_text(pattern.sub(new, body))
+            changed.append(path.relative_to(root.parent).as_posix())
+    return AgentResult(text=f"Renamed {old} to {new} (fake mode) in {len(changed)} file(s), "
+                            "including any in-progress run state exported for the command.")
+
+
+def fake_result(node: str, prompt: str, schema: dict | None, write_guard=None) -> AgentResult:
+    if node == "commander":
+        r = _fake_commander(prompt, write_guard)
+    else:
+        r = _fake(node, prompt, schema)
     r.cost_usd, r.duration_ms, r.duration_api_ms, r.num_turns = FAKE_COST_USD, 300, 250, 1
     r.tokens = dict(FAKE_TOKENS)
     r.session_id = f"fake-{uuid.uuid4().hex[:12]}"

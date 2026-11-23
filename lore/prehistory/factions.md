@@ -6,7 +6,7 @@
 - Their specialized training costs money, so it is open only to those who can pay. Royals do their military service with them.
 - **Relatively new.** Ramesses II founded them by recruiting Sea Peoples.
   - The first Sherden were rewarded with good land, somewhere in southern Canaan or Egypt *(open)*.
-  - Their descendants are well-off rather than super rich, and service passes from father to son.
+  - Their descendants are well-off rather than super rich
 - **Two kinds of recruit:** sons of Sherden families, and sons of nobles and royals who can pay for the training.
 - They look down on the Medjay.
 - Their training may take place abroad, possibly on Crete.

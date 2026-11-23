@@ -1,0 +1,422 @@
+[
+  {
+    "kind": "answer",
+    "entity": "Tiye",
+    "change": "origin",
+    "detail": "Both. Her father Tywin, a common Sherden soldier, really did save Ramesses III's life about two years before the marriage (when Tiye was about 13). The deed won the family the standard rewards and an audience with the king, nothing more. Her mother Olenna, a servant in the royal khener, turned the audience into a bed: she placed her daughter where the king would see her again and over the next two years worked her into a marriage at about 15. The court tells the soldier's story because it flatters the king. The truth is the handmaid's.",
+    "ref_id": "q-8518cf12",
+    "characters": [
+      "Tiye",
+      "Tywin",
+      "Olenna",
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-1",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "answer",
+    "entity": "Sherden",
+    "change": "landholding",
+    "detail": "In Egypt. Sherden families such as Tiye's hold heritable plots of about 3 to 5 arouras in Middle Egypt, near the harem-town of Mer-wer at the mouth of the Fayum. (Mild anachronism: such plots are documented in the Wilbour Papyrus of Ramesses V's reign.)",
+    "ref_id": "q-fc8dfe3b",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-2",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Tiye",
+    "change": "family class",
+    "detail": "Tiye's father's family are hereditary Sherden plot-holders in Middle Egypt near Mer-wer, and service passes from father to son. Before the match they were well-off farmers in service, not nobles. Her 'common birth' is therefore soldier-class and of Sardinian descent, not peasant. Her newly rich kin keep Sherden-farmer manners, which the old families sneer at.",
+    "ref_id": "",
+    "characters": [
+      "Tiye",
+      "Tywin"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-3",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Tiye",
+    "change": "birth year",
+    "detail": "Tiye was born around 1190 BCE, in the first year of the War of Succession. She married Ramesses III around 1175 at about 15, when Isis had been Great Royal Wife for the better part of a decade and Aegon was a small child.",
+    "ref_id": "",
+    "characters": [
+      "Tiye"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-4",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Tywin",
+    "change": "deed and reward",
+    "detail": "Tywin, then a common Sherden soldier, saved Ramesses III's life about two years before Tiye's marriage (around 1177). In return he received gold of valour given in public, captives, and extra fields. This rescue is the family's public story and the source of its new gold and land. Whether he is alive in 1160 remains open.",
+    "ref_id": "",
+    "characters": [
+      "Tywin",
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-5",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Olenna",
+    "change": "career",
+    "detail": "Olenna served in the royal khener at Pi-Ramesses, not in a temple harem. For a time she was a servant in the Great Royal Wife's own apartments, so Tiye is the daughter of Isis's own former servant. She climbed from handmaiden to an overseer of the women's household, and Tiye came to the king's notice through that office. She is the true author of the match. Whether she is alive in 1160 remains open.",
+    "ref_id": "",
+    "characters": [
+      "Olenna",
+      "Isis",
+      "Tiye"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-6",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Tiye",
+    "change": "the match",
+    "detail": "Tiye was not asked about her marriage and learned of it as a done deal. She knows the match was her mother's work, not only her father's reward, and she knows her family's present wealth is the price paid for her at fifteen. She loves and relies on her surviving parent but quietly cannot forgive them. Her lie is 'my family is the only ally I have'; the parent's lie is 'we gave her a better life.' Each uses the other, which makes that parent the conspiracy's natural first recruit and also its likeliest betrayer.",
+    "ref_id": "",
+    "characters": [
+      "Tiye",
+      "Tywin",
+      "Olenna"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-7",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Tiye",
+    "change": "public story vs truth",
+    "detail": "The court knows Tiye as the soldier's daughter, given as a reward for a deed. Few know the match was engineered by her mother, the khener servant.",
+    "ref_id": "",
+    "characters": [
+      "Tiye",
+      "Olenna",
+      "Tywin"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-8",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Isis",
+    "change": "personal contempt for Tiye",
+    "detail": "Isis's contempt for Tiye's birth is personal, because Tiye's mother Olenna once served in Isis's own apartments. Whether Isis knows or remembers this is left to the document's proposed open questions.",
+    "ref_id": "",
+    "characters": [
+      "Isis",
+      "Tiye",
+      "Olenna"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-9",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Khener at Pi-Ramesses",
+    "change": "new fact",
+    "detail": "The royal khener is a staffed institution and a career ladder, not just a set of wives. It has overseers, clerks, chantresses, pantry and wardrobe officers, and gatekeepers whose wives live inside. A common-born woman can climb it, as Olenna did. Tiye has lived there since about age 15, alongside Isis's sworn Tyrian household.",
+    "ref_id": "",
+    "characters": [
+      "Olenna",
+      "Tiye"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-10",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Tiye",
+    "change": "conspiracy network",
+    "detail": "Tiye inherits her mother's people inside the khener whether or not Olenna is alive: the pantry chief, the clerk, and the gate-wives (wives of the men at the harem gate). These overlooked staff are the inside core of the conspiracy. Outside the walls her reach runs through her brother's frontier command and her surviving parent's rank.",
+    "ref_id": "",
+    "characters": [
+      "Tiye",
+      "Olenna"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-11",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Tiye's brother",
+    "change": "new character",
+    "detail": "Tiye has a brother, not yet named, who commands archers on the Nubian frontier, modelled on Binemwese. His age relative to Tiye and how he came to his command are not established. His command ties Tiye's family to the Nubian nobility that controls the gold mines, though the exact relationship is undefined.",
+    "ref_id": "",
+    "characters": [
+      "Tiye's brother",
+      "Tiye"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-12",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Harem conspiracy",
+    "change": "design",
+    "detail": "The plot pairs an attack inside the khener with an outside rising. At the agreed signal, a letter from Tiye inside the khener tells her brother to stir up his Nubian frontier garrison. The southern trouble draws attention and loyal troops away from Pi-Ramesses at the moment of the killing.",
+    "ref_id": "",
+    "characters": [
+      "Tiye",
+      "Tiye's brother",
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-13",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Pentawer",
+    "change": "kept ignorant of plot",
+    "detail": "Tiye deliberately keeps Pentawer ignorant of the conspiracy, both so that no one can ever call him a parricide and because she wants him to stay the innocent she was at fifteen. She calls this protection; in fact she is raising a king who does not know what his throne cost. This mirrors Isis shielding Aegon. (Divergence: the historical Pentawer was tried as a conspirator.)",
+    "ref_id": "",
+    "characters": [
+      "Pentawer",
+      "Tiye"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-tiye-14",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Tiye",
+    "change": "lover and father's command",
+    "detail": "If Tiye's lover is a rising Sherden soldier, is he a man under her father Tywin's command, and does Tywin know?",
+    "ref_id": "",
+    "characters": [
+      "Tiye",
+      "Tywin"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-15",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "tiye",
+    "change": "",
+    "detail": "Which of Tywin and Olenna is alive in 1160, and what rank does the survivor hold?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-16",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "tiye",
+    "change": "",
+    "detail": "At which battle did Tywin save the king? The Year 8 Delta battle (~1177) fits; a Year 11 Libyan war (~1174) would fall after the marriage.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-17",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "tiye",
+    "change": "",
+    "detail": "Did Tywin know Olenna was working the match, or does he believe his deed earned it?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-18",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "tiye",
+    "change": "",
+    "detail": "Does Isis know, or remember, that Tiye is the daughter of her own former servant?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-19",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "tiye",
+    "change": "",
+    "detail": "What did Tiye feel for Ramesses III when she married him, and what does she feel now?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-20",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "tiye",
+    "change": "",
+    "detail": "Once Pentawer is crowned, does the brother stay loyal, or set a price of his own?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-21",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "tiye",
+    "change": "",
+    "detail": "Does the brother's southern revolt draw one of the older princes away from Pi-Ramesses?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-22",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "tiye",
+    "change": "",
+    "detail": "Does Pentawer truly not know about the plot, or does he choose not to ask?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-23",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "tiye",
+    "change": "",
+    "detail": "Isis's refusal to grant Tiye a rank becomes unbearable once both know the secret: the servant's daughter is about to displace her mother's mistress.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-24",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "tiye",
+    "change": "",
+    "detail": "Someone who learns the handmaid's version of the match, perhaps the Littlefinger figure, uses it to shame Pentawer's reign: \"a throne bought by a serving-woman's scheming.\"",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-25",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "tiye",
+    "change": "",
+    "detail": "If Tywin commands the Sherden, Jon's training on Crete is in the hands of Pentawer's grandfather. That would be Tiye's quiet lever for keeping the youngest prince away.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-26",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "tiye",
+    "change": "",
+    "detail": "The signal letter to the brother is the one piece of the plot that might travel by hand rather than through the guild, whose oath never lets a record leak. A surviving letter would be evidence.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-27",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "tiye",
+    "change": "",
+    "detail": "The surviving parent, the likeliest betrayer, sells Tiye out after the coup to protect the fortune her marriage bought.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-28",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "tiye",
+    "change": "",
+    "detail": "After the coup the old families strike at Tiye's kin first, as they did at the Woodvilles, so the fate of her family measures her power.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-29",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "tiye",
+    "change": "",
+    "detail": "The Assyrian princess arrives at about fifteen, unasked, and Tiye has to decide whether to treat her as Isis treated Tiye.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-30",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "tiye",
+    "change": "",
+    "detail": "Pentawer learns what his throne cost, and from whom, and turns his mother's \"protection\" back on her.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-tiye-31",
+    "created_at": "2026-11-20T04:51:19+00:00"
+  }
+]

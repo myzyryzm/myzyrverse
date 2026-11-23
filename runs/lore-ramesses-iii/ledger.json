@@ -1,0 +1,459 @@
+[
+  {
+    "kind": "lore",
+    "entity": "Ramesses III",
+    "change": "reign redated",
+    "detail": "Overrides earlier canon. Ramesses III's accession moves back to about 1190–1189 BCE, so the story's opening in 1160 falls around Year 29–30 of his reign, not Year 25. Setnakhte therefore took the throne around 1190, and the War of Succession and the old king's reign (1210–~1190) both end earlier. (Divergence: historically he reigned c. 1186/1185–1154/1153.)",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III",
+      "Setnakhte"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-1",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Ramesses III",
+    "change": "wars of the reign",
+    "detail": "He fought three real wars, all defensive. The first Libyan war came in Year 5 (~1185 on the new reckoning). The Sea Peoples war came in Year 8, now dated ~1182 (overriding ~1177 everywhere canon states it, including the Greek oral tradition and Ramesses III reputation entries). The second Libyan war came in Year 11 (~1179). The decisive Year 8 fighting was the Delta war at the river mouths: archers on the banks, ship-to-ship fighting inside the mouths, and Greek ship-crews taken captive. In Egypt the war is remembered as a defeat of northern invaders won at great cost. None of the wars extended Egypt's reach.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Tywin",
+    "change": "date of deed",
+    "detail": "Tywin saved Ramesses III's life in 1182, during the Year 8 war against the Sea Peoples. This overrides the earlier dating of about 1177, 'about two years before Tiye's marriage'.",
+    "ref_id": "",
+    "characters": [
+      "Tywin",
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-3",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "answer",
+    "entity": "Tywin",
+    "change": "which battle",
+    "detail": "Tywin saved the king in the Year 8 war against the Greek Sea Peoples, now dated ~1182. Whether it was in the Delta river-mouth fighting or a northern land action is still open.",
+    "ref_id": "lore-tiye-17",
+    "characters": [
+      "Tywin",
+      "Ramesses III"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-4",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Captive colonies",
+    "change": "new fact",
+    "detail": "After the Year 5 and Year 11 Libyan wars and the Year 8 Delta war, Ramesses III settled thousands of captives in garrison towns and forts, in the Delta and along the coast from Gaza northward. They include Meshwesh herdsmen and Greek ship-crews taken at the river mouths. Their sons serve as soldiers bound to the king personally, not to the throne, and owe everything to the king who defeated their fathers. They can therefore change sides when he dies. The Greek captives' sons are Egyptian-raised cousins of the overseas raiders whose songs make Pharaoh the villain. The colonies are separate from the Sherden.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-5",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "answer",
+    "entity": "Greek Sea Peoples",
+    "change": "fate of captured Greeks",
+    "detail": "They were settled, not killed or enslaved. Ramesses III settled captured Greek ship-crews from the Year 8 Delta war, with the Libyan captives, in garrison colonies in the Delta and along the coast from Gaza northward. Their sons live in Egypt now as soldiers bound to him personally.",
+    "ref_id": "lore-greek-sea-peoples-19",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-6",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Sherden",
+    "change": "attitudes",
+    "detail": "Author's correction: the Sherden look down on the Medjay but do not despise them. They do not despise the settled captive colonies either.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-7",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Ramesses III's Sed jubilee",
+    "change": "new fact",
+    "detail": "Ramesses III's Sed jubilee falls in the story's opening season, around his thirtieth regnal year. It is held to renew his kingship before the Assyrian war. Its demands drain the state stores that feed the Deir el-Medina tomb crews: gods carried in procession, statues, feasts and gifts to the temples. Officials who dare not spoil the king's festival hide the shortfall from him. The strike's grievance is therefore real, even though hidden instigators fan it. (Divergence: historically the strike came in Year 29 and the jubilee in Year 30, slightly compressed here.)",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-8",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Harem conspiracy",
+    "change": "timing",
+    "detail": "The conspirators strike when the Assyrian war is ready to launch, and the muster itself does Tiye's work. The heir is sent ahead or sent to gather troops or ships. Isis is in Tyre arranging the Tyrian half of the alliance. Loyal generals are with the vanguard. The treasury and granaries are committed to the campaign, and the nobles' grievance peaks because they have just paid for it. The king is surrounded by armed men, some of whom can be bought. After the killing the war is called off, the army already assembled hails Pentawer, and the stores gathered for the march north pay for the Assyrian marriage instead. No princes are purged.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III",
+      "Tiye",
+      "Pentawer",
+      "Aegon",
+      "Isis"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-9",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Isis",
+    "change": "location at the coup",
+    "detail": "At the time of the coup Isis is in Tyre arranging the Tyrian half of the Assyrian war alliance.",
+    "ref_id": "",
+    "characters": [
+      "Isis"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-10",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "answer",
+    "entity": "Isis",
+    "change": "where during the coup",
+    "detail": "Partial answer: Isis is in Tyre during the coup, arranging the Tyrian half of the alliance for the Assyrian war. Which of her children, if any, is with her is still open.",
+    "ref_id": "q-7c4a81a7",
+    "characters": [
+      "Isis"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-11",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Aegon",
+    "change": "location at the coup",
+    "detail": "When the coup strikes, Aegon as heir has been sent ahead with the war muster or sent off to gather troops or ships for the Assyrian campaign, so he is away from Pi-Ramesses.",
+    "ref_id": "",
+    "characters": [
+      "Aegon"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-12",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Ramesses III",
+    "change": "state of mind",
+    "detail": "In 1160 he sees every war he has won as defensive and lesser, a border held rather than a monument. He wants the Assyrian war as the one war of conquest his reign has lacked, the proof that will put him level with Ramesses II before his reign is judged. He does not doubt his alliance with Isis. He still sees Tiye as the girl of fifteen he married and has not noticed her shrewdness. He is blind to the overlooked staff of his own khener, to the granary shortfall his officials hide, and to the guild node that carries the conspirators' messages alongside his own.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III",
+      "Isis",
+      "Tiye"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-13",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Captive colonies",
+    "change": "allegiance after the coup",
+    "detail": "After Ramesses III's death, do the captive colonies side with Pentawer, with Isis's sons, or with whoever pays?",
+    "ref_id": "",
+    "characters": [
+      "Pentawer"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-14",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Harem conspiracy",
+    "change": "army's acclamation",
+    "detail": "Does the assembled army hail Pentawer willingly, as Antipater delivered Macedon to Alexander, or does a general have to be bought to deliver it?",
+    "ref_id": "",
+    "characters": [
+      "Pentawer"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-15",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Assyrian war plan",
+    "change": "stage at the killing",
+    "detail": "How far had the Assyrian war gone when Ramesses III was killed: was the army still mustering, or already marching?",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-16",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Ramesses III's Sed jubilee",
+    "change": "location",
+    "detail": "Is Ramesses III's Sed jubilee held at Pi-Ramesses or at Thebes?",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-17",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Timeline",
+    "change": "ripple of redating",
+    "detail": "With accession moved back to ~1190–1189, what are the new dates for the War of Succession, the old king's reign, the hidden heir's birth (formerly ~1184, now in tension with an accession around 1190), Isis's marriage window (formerly ~1185–1182) and Tiye's birth 'in the first year of the War' (formerly ~1190)?",
+    "ref_id": "",
+    "characters": [
+      "Setnakhte",
+      "Isis",
+      "Tiye"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-18",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Tiye",
+    "change": "gap between deed and marriage",
+    "detail": "Tywin's rescue is now in 1182, but the settled answer to Tiye's origin puts it about two years before her marriage, when she was about 13 (marriage ~1175). Does the marriage move earlier, or is the gap now about seven years, with Tiye about 8 at the time of the rescue and Olenna working the match over years?",
+    "ref_id": "",
+    "characters": [
+      "Tiye",
+      "Tywin",
+      "Olenna"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-19",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "Did he fight in the War of Succession, and does he know first-hand what his father's official history erased?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-20",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "Was there a northern land battle in Year 8 as well as the Delta-mouth fighting, and did he command it in person?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-21",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "In which battle did Tywin save his life, and does the king know Olenna engineered the match?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-22",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "Has he ever considered passing over Aegon for a younger son, and does anyone at court know?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-23",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "How does he regard Jon's choice to train with the Sherden?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-24",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "How does he see Tiye and Pentawer in 1160?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-25",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "Does the Deir el-Medina strike reach his ears before the jubilee, or before his death?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-26",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "MAYBE proposal, not canon: his temple walls show northern cities he never took, copied from Ramesses II's reliefs. The Assyrian war is his attempt to make the walls true, and whoever knows the reliefs are false holds a weapon.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-27",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "Life debt. The man who saved his life fathers the woman who ends it. The court's flattering version of the match becomes the cover for the plot.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-28",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "The embassy. If Babylon and Elam bicker openly at his table, he looks like a host who cannot keep order. Humiliated, he pushes the war harder and faster.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-29",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "The node. The guild node at Pi-Ramesses relays his last orders for the muster and his death notice within days, word for word and without comment.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-30",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "Bound to a person. A captive colony's sons, sworn to him personally, must choose at his death. A Greek-descended soldier who hails Pentawer could be the face of that choice.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-31",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "Jon and the raider songs. On his road Jon hears raider bards sing of the Delta war with his father as the villain, and has to decide what kind of man his father was.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-32",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "The trap shaped to the victim. The festival and the muster are both monuments to his legacy, and the plotters use both, as Set's chest was cut to Osiris's measure. This works without mapping Isis onto the goddess.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-33",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "MAYBE question. If his sons carry court names taken from Ramesses II's sons, Aegon's court name could be a reminder of the greater prince he fails to be.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-34",
+    "created_at": "2026-11-21T16:54:44+00:00"
+  }
+]

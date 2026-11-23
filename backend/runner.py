@@ -11,7 +11,7 @@ from __future__ import annotations
 import asyncio
 import os
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Callable
 
 from . import config, logbus
 
@@ -20,6 +20,33 @@ DISALLOWED_BUILTINS = [
     "Bash", "BashOutput", "KillShell", "Write", "Edit", "MultiEdit",
     "NotebookEdit", "Task", "TodoWrite", "ExitPlanMode",
 ]
+
+# The tools a write_guard unlocks. Everything else in DISALLOWED_BUILTINS stays blocked.
+WRITE_TOOLS = ("Edit", "Write")
+
+# Given the file_path of an Edit or Write, return a reason to refuse it, or None to allow it.
+WriteGuard = Callable[[str], "str | None"]
+
+
+def write_hook(guard: WriteGuard):
+    """A PreToolUse hook that approves or refuses each Edit/Write by its path.
+
+    The write tools are left out of allowed_tools, so this hook is the only thing that can
+    approve a write: if it is ever not consulted, the call falls to "ask", which a headless
+    CLI refuses. Other tools get no opinion ({}), so allowed_tools decides for them.
+    """
+    async def gate(input_data: dict, *_: Any) -> dict:  # also passed tool_use_id and context
+        name = input_data.get("tool_name", "")
+        if name not in WRITE_TOOLS:
+            return {}
+        path = str((input_data.get("tool_input") or {}).get("file_path") or "")
+        reason = guard(path)
+        return {"hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny" if reason else "allow",
+            "permissionDecisionReason": reason or "inside the editable folders",
+        }}
+    return gate
 
 
 @dataclass
@@ -88,7 +115,10 @@ async def run_agent(
     add_dirs: list[str | os.PathLike] | None = None,
     max_turns: int = 80,
     model: str | None = None,
+    write_guard: WriteGuard | None = None,
 ) -> AgentResult:
+    """Without write_guard, every write tool is blocked. With it, Edit and Write are available
+    (if the node lists them) and each call is approved or refused by write_guard(file_path)."""
     settings = config.NODE_SETTINGS[node]
     model = model or settings["model"]
     if config.FAKE_LLM:
@@ -96,13 +126,14 @@ async def run_agent(
 
         logbus.log(run_id, f"{node}: FAKE_LLM response ({model})")
         await asyncio.sleep(0.3)
-        r = fake_result(node, prompt, output_schema)
+        r = fake_result(node, prompt, output_schema, write_guard)
         r.model = model
         return r
 
     from claude_agent_sdk import (
         AssistantMessage,
         ClaudeAgentOptions,
+        HookMatcher,
         ResultMessage,
         TextBlock,
         ToolUseBlock,
@@ -114,19 +145,26 @@ async def run_agent(
     os.environ.pop("ANTHROPIC_API_KEY", None)
 
     tools = list(settings["tools"])
+    allowed, disallowed, hooks = tools, DISALLOWED_BUILTINS, None
+    if write_guard is not None:
+        allowed = [t for t in tools if t not in WRITE_TOOLS]
+        disallowed = [t for t in DISALLOWED_BUILTINS if t not in WRITE_TOOLS]
+        # on_failure="block": a hook that crashes refuses the write instead of letting it through.
+        hooks = {"PreToolUse": [HookMatcher(hooks=[write_hook(write_guard)], on_failure="block")]}
     options = ClaudeAgentOptions(
         system_prompt=system_prompt,
         model=model,
         effort=settings["effort"],
-        allowed_tools=tools,
+        allowed_tools=allowed,
         tools=tools,
-        disallowed_tools=DISALLOWED_BUILTINS,
-        permission_mode="default",  # fail closed: only allow-listed tools run
+        disallowed_tools=disallowed,
+        permission_mode="default",  # fail closed: only allow-listed (or hook-approved) tools run
         setting_sources=[],  # don't inherit user/project CLAUDE.md or settings
         max_turns=max_turns,
         cwd=str(cwd or config.ROOT),
         add_dirs=[str(d) for d in (add_dirs or [])],
         output_format={"type": "json_schema", "schema": output_schema} if output_schema else None,
+        hooks=hooks,
     )
 
     logbus.log(run_id, f"{node}: started ({model}, effort {settings['effort']})")

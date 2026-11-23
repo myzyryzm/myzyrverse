@@ -1,0 +1,275 @@
+[
+  {
+    "id": "antiquarian-1",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "Sword-right, not birthright",
+    "pitch": "",
+    "affects": [
+      "Sherden",
+      "Tiye",
+      "Tywin",
+      "Jon",
+      "Aegon",
+      "Pentawer",
+      "nobility"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Nobody is born Sherden. A man becomes Sherden only by passing the corps' sword course and final trial. The corps' weapon is a long, tapering bronze sword that thrusts and cuts, not a hooked khopesh [1, 2, 4]. Sons of Sherden households have the edge: they handle a wooden practice blade, then their father's sword, from childhood, and learn the corps' footwork at home. Families outside the corps have to buy that childhood. They pay a retired Sherden swordmaster to board and train their son for years before the formal course, and they commission his blade. A full-length cast blade takes far more bronze than a dagger or khopesh, so a proper Sherden sword is family capital. This is why the corps fills with three kinds of boy: Sherden sons, rich sons and royal sons. It mirrors the way Egyptian chariotry was an upper-class service because only the upper classes could afford it [3]. A Sherden son who fails the trial keeps his family's farm but not the name, and serves in an ordinary company.",
+        "refs": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This follows the author's note and replaces the \"service passes from father to son\" line in factions.md, along with \"hereditary\" in Tiye's family entry. Her family become a Sherden household whose father earned the name, not a hereditary line. It also leans toward answering the open weapon question in favour of a long sword. Calling it a \"broadsword\" would be anachronistic: the historical blade is long and narrow. Divergence: historically, Sherden land and status did pass down the generations [5].",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does a Sherden's service-land (historically five arouras) stay with his widow and sons if no son passes the trial, or go back to the crown?",
+        "answer": "the service land was only given to the initial Sherden foreigners. subsequent members are well paid"
+      },
+      {
+        "q": "Is there a cap on how many paying outsiders the corps admits each intake, and who decides it?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "sherden land and status should NOT pass down through generations",
+    "also_from": [
+      "historian",
+      "mythographer"
+    ]
+  },
+  {
+    "id": "mythographer-2",
+    "researcher": "mythographer",
+    "kind": "world",
+    "title": "The King's Body ends at the khener gate",
+    "pitch": "",
+    "affects": [
+      "Sherden",
+      "Ramesses III",
+      "Harem conspiracy",
+      "Khener at Pi-Ramesses",
+      "Medjay",
+      "Purple guild"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The corps has three duties: the King's Body, the close guard around Pharaoh's person, at audiences and in his chariot; the Eyes, who watch officials, carry sealed orders and make quiet arrests (the secret service, slower than the guild's nodes but able to act); and the Fist, Sherden-trained officers spread through the regular chariot and infantry divisions to stiffen the line. Paying recruits, such as princes and nobles' sons, serve a set term and then go back to court or army posts. This makes Sherden graduates an old-boys network running through the officer corps. Career men, mostly Sherden-born, stay in for life. The oath binds the guard to the king's person, but the king's person is the one thing it cannot follow everywhere: the Body stops at the harem gate, which the khener's own gatekeepers keep. This is the Kingsguard's blind spot built into the institution [33]. The Praetorian question then hangs over the coup: once the person they swore to protect is dead, the corps exists to serve whoever holds the throne [39, 40].",
+        "refs": [
+          33,
+          39,
+          40
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Fits the canon of a khener staffed by its own gatekeepers and gate-wives as the conspiracy's inside core, and the guild's 'we carried; we do not judge' neutrality. Defines Sherden functions without settling the super-soldier question.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why did the Eyes miss a plot run through the khener staff: blindness, disdain for women's-house servants, or an Eye who was bought?",
+        "answer": "Tiye's lover, "
+      },
+      {
+        "q": "Does the corps as a body accept Pentawer the next morning, Praetorian-style, or does it split?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "historian",
+      "antiquarian"
+    ]
+  },
+  {
+    "id": "historian-3",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "The oath is to the seat, not the man",
+    "pitch": "",
+    "affects": [
+      "Sherden",
+      "Jon",
+      "Pentawer",
+      "Tiye",
+      "Harem conspiracy",
+      "Purple guild"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "A Sherden swears to the living Horus on the throne, not to a named king. The corps prides itself on this: on the night a king dies, it kneels to whoever is crowned and does not avenge the dead, much as the Varangians knelt to Tzimiskes over Nikephoros's body [23]. The rule is what makes a foreign-born corps trustworthy, because it has no faction of its own to serve [23]. It is also why every faction at court quietly courts the corps' commanders. Whoever is crowned first inherits the swords, as the Praetorians' buyers and Ramesses III's strongholds 'bound in my name' show [15, 25].",
+        "refs": [
+          15,
+          23,
+          25
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This explains why the corps does not crush the coup once Pentawer is crowned, matching the guild's 'We carried; we do not judge.' It also binds every serving Sherden, Jon included, to his half-brother by oath. That gives Jon's open question of why he does not come home a ready answer without settling it.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does Jon's oath bind him to Pentawer, and does breaking it make him an outlaw to his own corps?",
+        "answer": ""
+      },
+      {
+        "q": "Is there a price for the corps' kneeling, such as a coronation gift of gold that Pentawer's backers must pay, as the Praetorians and Janissaries demanded?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-3",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "The Sherden creed: the sword is the one thing nobody gave you",
+    "pitch": "",
+    "affects": [
+      "Sherden",
+      "Tywin",
+      "Tiye",
+      "Tiye's brother",
+      "Pentawer",
+      "Medjay",
+      "Ramesses III"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Sherden-born men, Tywin first among them if he lives, share a creed: worth is skill, not birth. Since the author's note leaves them no inherited seat, their pride rests entirely on the sword their fathers put in their hands. They hide from themselves that this head start was a gift too. The creed makes them despise paying princes, look down on the Medjay, and stay quietly sympathetic to the capable over the merely born. That is the argument Amenmesse made and the argument Tiye's cause makes for Pentawer. For Tywin the creed is also a lie about his own house: he believes his sword won his daughter's marriage, when Olenna engineered it.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This replaces the present canon's 'hereditary Sherden plot-holders' and father-to-son service with the author's skill-gate, which is a deliberate override. It echoes Ramesses III's buried sympathy for capable younger claimants and the canon theme of ability against birth from the War of Succession.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do Sherden-born families keep the Mer-wer land plots now that service is no longer inherited, or must each generation earn the land again with the sword?",
+        "answer": ""
+      },
+      {
+        "q": "Does Tiye share her father's creed, or see it as one more story men tell about what women paid for?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-3",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "Two blades, two meanings",
+    "pitch": "",
+    "affects": [
+      "Sherden",
+      "Jon",
+      "Aegon",
+      "Ramesses III",
+      "nobility"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "In this Egypt the khopesh is the king's blade, the weapon he holds in every smiting scene on the temple walls. By 1160 most fighting men use it as a badge of rank or a ceremonial piece rather than as a battle weapon [4]. The long sword is the guard's blade: foreign in origin, still seen as hired steel, and carried by men who fight on foot beside the king's chariot [1, 6]. Old Egyptian families and the chariot officers wear the khopesh. Sherden wear the long sword. A prince who takes the long sword is choosing his father's guard over the old families' badge, and everyone at court reads it that way.",
+        "refs": [
+          1,
+          3,
+          4,
+          6
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This keeps the khopesh as \"the normal Egyptian weapon\" in prestige while making the long sword the better fighting tool. Divergence: historically, ordinary Egyptian infantry fought mainly with the bow, spear and axe, and the khopesh may already have been fading from combat use by c. 1300 [3, 4].",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does Ramesses III himself carry a khopesh in public, or has he taken up the long sword to honour the guard that saved him?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-1",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "Aegon quit before he could lose",
+    "pitch": "",
+    "affects": [
+      "Aegon",
+      "Ramesses III",
+      "Isis",
+      "Jon",
+      "Sherden"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Aegon's indifference to soldiering is not laziness. It is a defence he built in his first season of royal Sherden training. Paid teachers could not close the gap between him and Sherden-born boys who had held the sword since they could walk, and next to them he was plainly outclassed. He chose to look like someone who didn't care rather than someone who tried and failed, and the drink and purple are part of that act. His lie is 'I never wanted it.' What wounds him is not his father's contempt. It is watching anyone who started with less than him, Jon above all, succeed at the one test he dodged.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Fits canon: Aegon's unfitness, his father's contempt for his lack of martial interest, and Isis blaming his companions instead of him. The author's note makes the sword a skill-gate, which gives his failure a concrete cause without inventing a plot event.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Did Aegon finish his Sherden service, or was he quietly withdrawn and his failure covered up?",
+        "answer": ""
+      },
+      {
+        "q": "Do any Sherden instructors or recruits from his intake still remember him, and despise him or pity him?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  }
+]

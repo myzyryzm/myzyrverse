@@ -1,5 +1,6 @@
 import type {
-  AppConfig, Hook, LedgerEntry, MetricsView, OpenQuestion, RunMeta, RunState, StoryEvent, TimelineItem, TimelinesView,
+  AppConfig, Command, Hook, LedgerEntry, MetricsView, OpenQuestion, RunMeta, RunState, StoryEvent, TimelineItem,
+  TimelinesView,
 } from "./types";
 
 async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
@@ -74,4 +75,10 @@ export const api = {
   timeline: () => req<TimelineItem[]>("GET", "/timeline"),
   manuscript: () => req<{ text: string }>("GET", "/manuscript"),
   metrics: () => req<MetricsView>("GET", "/metrics"),
+
+  commands: () => req<{ running: string | null; commands: Command[] }>("GET", "/commands"),
+  command: (id: string) => req<Command>("GET", `/commands/${enc(id)}`),
+  runCommand: (text: string, model: string) => req<Command>("POST", "/commands", { text, model }),
+  cancelCommand: (id: string) => req("POST", `/commands/${enc(id)}/cancel`),
+  undoCommand: (id: string) => req<Command>("POST", `/commands/${enc(id)}/undo`),
 };

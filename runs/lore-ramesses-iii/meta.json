@@ -15,11 +15,23 @@
     "psychologist": "claude-opus-5-5",
     "historian": "claude-opus-5-5",
     "mythographer": "claude-opus-5-5",
-    "research_editor": "claude-opus-5-5"
+    "research_editor": "claude-opus-5-5",
+    "loremaster": "claude-opus-5-5",
+    "archivist": "claude-opus-5-5"
   },
-  "characters_present": [],
+  "characters_present": [
+    "Ramesses III",
+    "Isis",
+    "Aegon",
+    "Tiye",
+    "Pentawer",
+    "Tywin",
+    "Setnakhte",
+    "Jon",
+    "Helen"
+  ],
   "order": null,
-  "status": "draft",
+  "status": "reverted",
   "created_at": "2026-11-19T05:04:44+00:00",
-  "committed_at": null
+  "committed_at": "2026-11-21T16:54:44+00:00"
 }

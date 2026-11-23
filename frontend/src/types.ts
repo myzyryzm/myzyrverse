@@ -209,6 +209,53 @@ export interface ModelOption {
   label: string;
 }
 
+// ---------------- command bar ----------------
+
+export type CommandStatus = "running" | "done" | "error" | "cancelled" | "undone";
+
+/** One diff line; segs are [text, highlighted] pieces, highlighted = the words that changed. */
+export interface DiffLine {
+  op: " " | "-" | "+";
+  segs: [string, 0 | 1][];
+}
+
+export interface DiffHunk {
+  header: string;
+  lines: DiffLine[];
+}
+
+export interface CommandChange {
+  path: string;
+  kind: "modified" | "added" | "deleted";
+  /** A field of a run's working state (what the Sandbox shows), not a file. */
+  in_progress: boolean;
+  added: number;
+  removed: number;
+  truncated: boolean;
+  /** Left out in the command list; present on a single command. */
+  hunks?: DiffHunk[];
+}
+
+export interface Command {
+  id: string;
+  text: string;
+  model: string;
+  status: CommandStatus;
+  started_at: string;
+  ended_at: string | null;
+  undone_at?: string;
+  summary: string;
+  error: string | null;
+  cost_usd: number | null;
+  num_turns: number | null;
+  warnings: string[];
+  denied: { path: string; reason: string }[];
+  changes: CommandChange[];
+  can_undo: boolean;
+  cancelling: boolean;
+  log?: LogLine[];
+}
+
 export interface NewRunPrefill {
   type: RunType;
   target_event_id?: string;

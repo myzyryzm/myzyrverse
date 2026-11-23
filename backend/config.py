@@ -62,6 +62,9 @@ NODE_SETTINGS: dict[str, dict] = {
     "writer": {"model": FABLE, "effort": "high", "tools": []},
     "grand_critic": {"model": OPUS, "effort": "high", "tools": []},
     "archivist": {"model": OPUS, "effort": "high", "tools": []},
+    # The command bar's agent. The only node that may write, and only through runner's write_guard;
+    # no web tools, since it reads web-derived research text while it can edit files.
+    "commander": {"model": OPUS, "effort": "medium", "tools": ["Read", "Grep", "Glob", "Edit", "Write"]},
 }
 for _name, _s in NODE_SETTINGS.items():
     _s["model"] = os.environ.get(f"MODEL_{_name.upper()}", _s["model"])

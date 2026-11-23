@@ -270,6 +270,41 @@
       "ended": "2026-11-19T05:07:02+00:00",
       "outcome": "paused:human_gate_ledger",
       "duration_ms": 36174
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-11-20T04:51:19+00:00",
+      "gate": "human_gate_ledger",
+      "kept": 31,
+      "dropped": 0,
+      "added_by_user": 0,
+      "answered": 0,
+      "by_kind": {
+        "answer": {
+          "kept": 2,
+          "dropped": 0
+        },
+        "lore": {
+          "kept": 12,
+          "dropped": 0
+        },
+        "new_question": {
+          "kept": 9,
+          "dropped": 0
+        },
+        "hook": {
+          "kept": 8,
+          "dropped": 0
+        }
+      }
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-20T04:51:19+00:00",
+      "started": "2026-11-20T04:51:19+00:00",
+      "ended": "2026-11-20T04:51:19+00:00",
+      "outcome": "finished",
+      "duration_ms": 17
     }
   ]
 }

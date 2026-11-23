@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
+import ModelSelect from "./ModelSelect";
 import type { AppConfig, NewRunPrefill, RunMeta, RunState, RunType, StoryEvent } from "../types";
-import { GATE_LABELS, NODE_LABELS, RESEARCHER_LABELS, RUN_TYPE_LABELS, shortModel, slug } from "../util";
+import { GATE_LABELS, NODE_LABELS, RESEARCHER_LABELS, RUN_TYPE_LABELS, slug } from "../util";
 
 interface Props {
   config: AppConfig | null;
@@ -22,21 +23,6 @@ const DEFAULT_RESEARCHERS: Record<RunType, string[]> = {
   plan_arc: ["historian", "psychologist"],
   lore: ["antiquarian", "psychologist"],
 };
-
-/** Model picker for one agent. Always lists the current value, so a model set by a MODEL_<NODE>
- *  override (not in the list) still shows. */
-function ModelSelect({ config, node, value, onChange, disabled }: {
-  config: AppConfig; node: string; value: string; onChange: (m: string) => void; disabled?: boolean;
-}) {
-  const options = config.available_models;
-  return (
-    <select className="small" value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}
-            aria-label={`Model for ${NODE_LABELS[node] ?? node}`} title={`Model for ${NODE_LABELS[node] ?? node}`}>
-      {value && !options.some((m) => m.id === value) && <option value={value}>{shortModel(value)}</option>}
-      {options.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
-    </select>
-  );
-}
 
 export default function ControlDeck(p: Props) {
   const [creating, setCreating] = useState(false);
