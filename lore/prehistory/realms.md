@@ -15,7 +15,7 @@
 - The city is laid out as it was before Alexander's causeway: the royals and rich merchant families live on the island, everyone else on the mainland. What the mainland city looks like is undecided.
 
 ## Cyprus
-- Its role is undecided. It might be the purple guild's base.
+- Its role is undecided. It might be the Rylit guild's base.
 
 ## Greece (the Mycenaean world)
 - Home of the Sea Peoples: broken palaces of Cyclopean masonry, and raiders.

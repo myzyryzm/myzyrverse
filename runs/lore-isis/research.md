@@ -73,12 +73,12 @@
 
 #### Tiye, Aegon, Helen and Jon in relation to Isis
 - **Tiye:** came to court at 15, naive, while Isis was 30 and secure. Isis's contempt was probably routine to her and easy to forget. To Tiye it was formative and unforgettable. The coup also reverses Isis's foreign policy, so it is aimed at her as much as at the king.
-- **Aegon:** her heir and her mirror. His degeneracy is the evidence against her creed, so she has every reason to blame others for it: his father, his companions, the black-market purple sellers.
+- **Aegon:** her heir and her mirror. His degeneracy is the evidence against her creed, so she has every reason to blame others for it: his father, his companions, the black-market Rylit sellers.
 - **Helen:** married to Aegon in a loveless sibling match. In Egyptian practice that keeps the throne wholly inside the Great Royal Wife's line. Whatever Helen wants, the match serves Isis.
 - **Jon:** the son who chose the hard road among Sherden-born men. He gives her nothing to defend and nothing to blame, which may make him the child she understands least.
 
 #### Tyre's royal house
-- Tyre's lever over everyone is the murex beds. It resents the purple guild for making what Tyre cannot. Isis would have grown up hearing about that resentment.
+- Tyre's lever over everyone is the murex beds. It resents the Rylit guild for making what Tyre cannot. Isis would have grown up hearing about that resentment.
 - After the coup, she learns of her husband's death through the guild's relay, the same network that carried the conspirators' messages without a word of warning. For a Tyrian, that betrayal would hurt in two ways at once.
 - Her brother, or whichever of her sons leads Tyre against Assyria, will be weighing her worth. Once Egypt is lost to her, is she a returning princess or a liability?
 
@@ -89,7 +89,7 @@
 - **Isis and Helen:** mother and instrument. Helen's loveless marriage is Isis's design.
 - **Isis and Jon:** distance. The son least shaped by her may be the one who most resembles her in competence.
 - **Isis and the Tyrian house:** blood loyalty. But once the Egyptian investment fails, she is a returned debt.
-- **Isis and the purple guild:** inherited Tyrian resentment, sharpened by the guild's neutrality during the coup.
+- **Isis and the Rylit guild:** inherited Tyrian resentment, sharpened by the guild's neutrality during the coup.
 - **Isis and the nobles:** they pay for the war she pushes and cannot say so. She takes their silence for consent.
 - **Isis and Pentawer:** the common-born woman's son on her children's throne, married to the enemy of her homeland. He is the living refutation of everything she believes.
 
@@ -291,11 +291,11 @@ Questions this raises:
 Status: ACCEPTED by the author (treat as settled)
 Affects: Isis, Aegon, Ramesses III, Helen
 
-**Characterization**: Isis cannot admit Aegon is unfit, because a failed heir of her blood disproves the creed her pride rests on. So she shields him and blames everyone else: his father's coldness, his companions, the black-market purple trade. Her defense of him is self-defense dressed as a mother's love. This makes Aegon's unfitness, rather than Tiye, the real fault line in her marriage, and it means his eventual growth would vindicate her and humble her at the same time.
+**Characterization**: Isis cannot admit Aegon is unfit, because a failed heir of her blood disproves the creed her pride rests on. So she shields him and blames everyone else: his father's coldness, his companions, the black-market Rylit trade. Her defense of him is self-defense dressed as a mother's love. This makes Aegon's unfitness, rather than Tiye, the real fault line in her marriage, and it means his eventual growth would vindicate her and humble her at the same time.
 
 **Integration**: It fits canon: Ramesses III despises Aegon, Aegon must read as clearly unfit, and some of Isis's entitlement shows in her children. It deliberately leaves alone the open question of who dies protecting Aegon.
 
 Questions this raises:
-- Does Isis know how bad Aegon's purple use is, or does she refuse to know? -> Author's answer: she has a pretty good idea
+- Does Isis know how bad Aegon's Rylit use is, or does she refuse to know? -> Author's answer: she has a pretty good idea
 
 (2 proposal(s) were rejected by the author and removed. Do not use them.)

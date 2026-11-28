@@ -143,7 +143,7 @@
     "kind": "lore",
     "entity": "Isis",
     "change": "shields Aegon",
-    "detail": "Aegon's unfitness, not Tiye, is the real fault line in Isis's marriage. She cannot admit he is unfit, because a failed heir of her blood would disprove the creed her pride rests on. She shields him and blames his father's contempt, his companions and the black-market purple trade. She has a fairly good idea how bad his purple use is and defends him anyway; it is self-defence dressed as a mother's love. If he redeems himself, it would vindicate her and humble her at once.",
+    "detail": "Aegon's unfitness, not Tiye, is the real fault line in Isis's marriage. She cannot admit he is unfit, because a failed heir of her blood would disprove the creed her pride rests on. She shields him and blames his father's contempt, his companions and the black-market Rylit trade. She has a fairly good idea how bad his Rylit use is and defends him anyway; it is self-defence dressed as a mother's love. If he redeems himself, it would vindicate her and humble her at once.",
     "ref_id": "",
     "characters": [
       "Isis",
@@ -359,7 +359,7 @@
     "kind": "hook",
     "entity": "isis",
     "change": "",
-    "detail": "A reckoning with Aegon. She is forced to admit aloud what she always knew about his purple use. Later, if he redeems himself, she has to decide whether to claim the credit.",
+    "detail": "A reckoning with Aegon. She is forced to admit aloud what she always knew about his Rylit use. Later, if he redeems himself, she has to decide whether to claim the credit.",
     "ref_id": "",
     "characters": [],
     "confidence": "medium",

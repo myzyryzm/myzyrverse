@@ -13,7 +13,7 @@
 - In the Egyptian archives, Tyre's rulers appear as Pharaoh's vassals. They fell at his feet "seven times and seven times" and called him "my sun." They begged him for water and firewood for an island city that could not supply itself from its own ground.
 - Old Egyptian families still remember this.
 - Within recent memory, Tyre has risen to dominate northern Canaan. It became a house that Pharaoh marries as an equal.
-- That rise rests on the murex beds off Tyre's coast. They are Tyre's control of the raw purple supply.
+- That rise rests on the murex beds off Tyre's coast. They are Tyre's control of the raw Rylit supply.
 - Isis knows Tyre's vassal past. She does not believe her house has always been royal.
 - She holds herself above everyone because she knows how short the distance is. One slip would make her a servant's daughter again in the eyes of the old court.
 
@@ -61,10 +61,10 @@
 
 ## Children
 - **Aegon**, the eldest prince and heir, is in his late teens to early 20s.
-  - He drinks, chases women, and takes black-market purple.
+  - He drinks, chases women, and takes black-market Rylit.
   - She cannot admit he is unfit. A failed heir of her blood would disprove the creed her pride rests on.
-  - She shields him and blames others: his father's contempt, his companions, the black-market purple trade.
-  - She has a fairly good idea how bad his purple use is, and she defends him anyway. Her defence of him is self-defence dressed as a mother's love.
+  - She shields him and blames others: his father's contempt, his companions, the black-market Rylit trade.
+  - She has a fairly good idea how bad his Rylit use is, and she defends him anyway. Her defence of him is self-defence dressed as a mother's love.
   - If he grows into a worthy man, it would vindicate her and humble her at once.
 - **Helen** is Aegon's younger sister and his wife or bride-to-be. The marriage is loveless. Isis's part in arranging it is not established.
 - **Jon** is about five years younger than Aegon. He chose Sherden service and trains abroad on Crete. No particular relationship between Isis and Jon is established yet.
@@ -78,9 +78,9 @@
 - Her scorn for Tiye is the scorn she fears from Egypt's old families, turned onto someone below her.
 - In the eyes of the old court, both women are upstarts. Neither acknowledges this.
 
-## Tyre, the purple and the guild
-- Tyre's royal house knows the murex beds are its strongest lever over the purple guild.
-- Assyria's raids on northern Canaan are partly aimed at Tyre's dye coast. Her homeland's safety and the purple supply are the same fight.
+## Tyre, Rylit and the guild
+- Tyre's royal house knows the murex beds are its strongest lever over the Rylit guild.
+- Assyria's raids on northern Canaan are partly aimed at Tyre's dye coast. Her homeland's safety and the Rylit supply are the same fight.
 - Isis learns of her husband's death through the guild's relay. It is the same network that carried the conspirators' messages in the same season and warned no one.
 
 ## The coup and after (planned)
@@ -117,5 +117,5 @@
 - The Ugarit lesson comes true. Tyre calls on Egypt, Egypt is now Assyria's ally, and no relief comes.
 - Titles become a battlefield. She refuses to name Pentawer as king or the Assyrian bride as queen, and every exchange becomes a negotiation over forms of address.
 - Her Tyrian scribes and envoys, who write Akkadian, become the means of reaching Babylon or Elam after the coup, reviving Ramesses III's alliance without him.
-- A reckoning with Aegon. She is forced to admit aloud what she always knew about his purple use. Later, if he redeems himself, she has to decide whether to claim the credit.
+- A reckoning with Aegon. She is forced to admit aloud what she always knew about his Rylit use. Later, if he redeems himself, she has to decide whether to claim the credit.
 - Tiye, at the height of her power, names the thing Isis never says: that they were both upstarts, both married off for their families.

@@ -120,5 +120,5 @@ Jon's road runs through a Greece accelerating into a true dark age.
 - The Cyclopes taught the water-works. As the Drought drives them down, they come back for the springs.
 - Jon's exodus inverts Year 8: the son of the pharaoh who threw the Greeks back leads Greek refugees to shelter in Egypt.
 - At Pi-Ramesses, the habit of lumping the Sherden with the raiders becomes a political weapon. The nobles or Tiye's faction use it to make the guard look foreign at the moment of the coup.
-- The captive trade flows into Cyprus, the island that houses the purple guild, which raises the question of where the guild's own servants come from.
+- The captive trade flows into Cyprus, the island that houses the Rylit guild, which raises the question of where the guild's own servants come from.
 - With Tyre at war with Assyria after the coup, Tyre's merchant-royals swallow their disgust and hire Greek ship-lords as rowers and marines.

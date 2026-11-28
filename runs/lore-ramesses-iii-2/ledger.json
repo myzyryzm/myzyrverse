@@ -1,0 +1,367 @@
+[
+  {
+    "kind": "lore",
+    "entity": "Ramesses III",
+    "change": "titulary",
+    "detail": "His throne name is Usermaatre-Meryamun, which echoes Ramesses II's Usermaatre. One of his formal names calls him \"great of jubilees\", though he has not yet held a jubilee.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-1",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Ramesses III",
+    "change": "imitation of Ramesses II",
+    "detail": "His imitation of Ramesses II shows in his works, not just his words. He builds at the sites where Ramesses II built, and his memorial temple at Medinet Habu copies the Ramesseum stone for stone. He knows borrowed glory is the only claim he has that does not rest on Setnakhte's sword, so he keeps paying the temples enormous sums.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III",
+      "Setnakhte"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-2",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Ramesses III",
+    "change": "court mockery",
+    "detail": "Behind his back the court mocks him much more cruelly than \"another Ramesses\". He is called a cheap knockoff of the real thing, the Bronze Age equivalent of a market-stall imitation (the author's examples were 'wanna-be Ramesses', 'dollar-store Ramesses', 'Temu Ramesses'). The exact epithets are not set. ",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-3",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Ramesses III",
+    "change": "motive for the Assyrian war",
+    "detail": "Privately he knows all his victories were defensive, won at Egypt's own doors, while Ramesses II made his name abroad. The Assyrian war is his bid to stop being a copy: the one original deed left to him while his body still allows it. That is why the nobles' cost argument cannot reach him. They talk about granaries and silver; he hears that he will die a defender, not a conqueror. His love for Isis is real, and her homeland's danger also hands him the cause he needs. He does not separate the two motives, even in his own mind.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III",
+      "Isis"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-4",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Isis",
+    "change": "view of the war",
+    "detail": "Isis knows the Assyrian war serves Ramesses III's vanity as much as it serves her city, and she does not mind.",
+    "ref_id": "",
+    "characters": [
+      "Isis",
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-5",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Ramesses III",
+    "change": "ignorance of hidden heir",
+    "detail": "Ramesses III does not know that a child of Siptah and Twosret survives.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-6",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Medinet Habu",
+    "change": "new place",
+    "detail": "Ramesses III's House of Millions of Years at Medinet Habu, Thebes, is finished by Year 25 and serves as the court's southern seat. It is a copy of the Ramesseum ringed by fortified walls, with a migdol gate tower, a palace beside it, and private apartments for the king's women in the gate tower. It stands next to Deir el-Medina and to the temples whose granaries are supposed to feed the tomb-builders. When the court comes south, this is where the king is most exposed: far from the Delta garrisons, among Amun's priests, his own builders and the women's quarters. (Divergence: historically it was complete around Year 12.)",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-7",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Royal butlers",
+    "change": "new institution",
+    "detail": "Royal butlers keep the king's cup and his person, carry his errands, sit as judges, and pass the harem gate on business no one questions. Many are foreign-born or the sons of foreigners (Lycian, Libyan, Canaanites with Baal names). Their loyalty belongs to the king who raised them, not to any old family. That makes them the most trusted men at court and the easiest to buy. Their office sits between the Sherden guard outside and the harem women inside. Canaanite-named butlers are natural friends of Isis's Tyrian household.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-8",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Royal butlers",
+    "change": "Greek captives",
+    "detail": "Some of Ramesses III's butlers are captives, or sons of captives, from his Year 8 victory over the Greek Sea Peoples.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-9",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "answer",
+    "entity": "Greek Sea Peoples",
+    "change": "partial answer",
+    "detail": "Partial answer: at least some captured Greeks were kept alive in Egypt. Captives from the Year 8 victory, and their sons, now serve as royal butlers at Ramesses III's court. What happened to the rest (killed, enslaved or settled) is still open.",
+    "ref_id": "lore-greek-sea-peoples-19",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-10",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Ramesses III",
+    "change": "manner of death",
+    "detail": "In the coup several attackers cut Ramesses III down: his throat is cut and a toe is hacked off. The new court orders the embalmers to hide the wounds. They wrap a linen-and-resin false toe and place an amulet inside the throat wound.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III",
+      "Tiye",
+      "Pentawer"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-11",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Ramesses III",
+    "change": "announced cause of death",
+    "detail": "What cause of death does Pentawer's court announce for Ramesses III: a natural death, or murder blamed on someone from Isis's side? The author is leaving this for the story to decide.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III",
+      "Pentawer",
+      "Isis"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-12",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Medinet Habu",
+    "change": "harem staffing",
+    "detail": "Does the khener travel with the king to Thebes, or does Medinet Habu keep a harem staff of its own?",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-13",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Royal family",
+    "change": "formal names",
+    "detail": "Do the princes (Aegon, Jon, possibly Pentawer) carry formal Egyptian names borrowed from Ramesses II's sons, such as Amenherkhepeshef or Khaemwaset, under their household names? If so, does Aegon resent being named for a dead man's son? The author answered 'maybe'.",
+    "ref_id": "",
+    "characters": [
+      "Aegon",
+      "Jon",
+      "Ramesses III"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-14",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "Did he fight in the War of Succession, or witness it?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "answer": "yes",
+    "id": "lore-ramesses-iii-2-15",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "How much of his father's rewritten history does he know to be false?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-16",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "Has he ever seriously considered passing over Aegon, and did anyone see him consider it?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "answer": "no",
+    "id": "lore-ramesses-iii-2-17",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "What does he feel for Tiye and for Pentawer?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-18",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "Where is he killed: in the khener at Pi-Ramesses, or at Medinet Habu during a Theban feast?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "answer": "Medinet Habu",
+    "id": "lore-ramesses-iii-2-19",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "At which battle did Tywin save his life?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "answer": "his first major battle",
+    "id": "lore-ramesses-iii-2-20",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "What exact insults does the court use for him behind his back?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-21",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "Possible Bronze Age forms of the court's insult: \"the plaster Ramesses,\" \"Ramesses of the market stall,\" \"the copy-king.\" One of them could be overheard by a son at the worst moment.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-22",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "The jubilee he claims in his name but has never held could be planned and never reached, and it could become the occasion of his death.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-23",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "A butler at his cup could be the son of a Year 8 Greek captive and serve the villain of his father's songs. Later, Jon could hear those same songs in Greece.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-24",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "He could be killed with the Assyrian war fully prepared and about to march, as Henri IV and Caracalla were. The killers would then pay for peace with a marriage.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-25",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "The embalmers' linen toe could be the 20th Dynasty's founding lie repeated: Setnakhte's son erased by his own son's regime.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-26",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "ramesses iii",
+    "change": "",
+    "detail": "A forged \"voice of the dead king,\" in the manner of the Instruction of Amenemhat, could be produced by Pentawer's regime, by Isis's side, or by both.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-ramesses-iii-2-27",
+    "created_at": "2026-11-28T18:53:53+00:00"
+  }
+]

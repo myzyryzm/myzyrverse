@@ -1,0 +1,378 @@
+[
+  {
+    "kind": "lore",
+    "entity": "Egyptian succession",
+    "change": "new fact",
+    "detail": "In this Egypt the successor is whoever performs the dead king's Opening of the Mouth and seals his tomb. The rite outweighs birth order, as it did for Ay at Tutankhamun's tomb. The embalming season between death and burial is therefore the real interregnum. Whoever holds the body, the embalmers and the tomb holds the strongest claim. A rival who arrives later can reverse that claim only by force and by erasing his predecessor's memory, as Horemheb did to Ay. The custom is public and sacred, and everyone at court knows the stakes.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-egypt-politics-1",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Harem conspiracy",
+    "change": "rationale",
+    "detail": "Because of succession by burial, Tiye needs the older princes away from Thebes at the king's death, not dead. Their absence through the embalming and burial is enough to put Pentawer on the throne. The contest is over the body and the rite, not over the news, which the guild relays at once.",
+    "ref_id": "",
+    "characters": [
+      "Tiye",
+      "Pentawer",
+      "Aegon",
+      "Jon"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-egypt-politics-2",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "The nobility",
+    "change": "turncoat houses",
+    "detail": "The core of the noble faction comes from families whose fathers changed sides in the War of Succession: first to the southern crown or away from it, then to Setnakhte. They live inside an official history that erased what they did, and they owe their offices to that erasure. Privately they see regicide as precedent, not sacrilege: 'We made this dynasty, and we can amend it.' They tell themselves they are restoring ma'at from a king whose wars are chaos. Underneath, they fear being erased, chiselled out as Amenmesse's officials were. A living child of Siptah would expose their own past.",
+    "ref_id": "",
+    "characters": [
+      "Setnakhte"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-egypt-politics-3",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Littlefinger figure",
+    "change": "characterization and role",
+    "detail": "The Littlefinger figure is modelled on Mantel's Cromwell, not the smirking schemer. He is a man of ledgers, ration lists and letters who sees himself as 'the man who keeps Egypt fed whoever wears the crown.' He plays both sides for power but believes his own story: kings come and go, and the granaries last. His blind spot is thinking that being indispensable protects him, when a king's favour is all he really holds. He facilitates the harem conspiracy, or is one of its main actors. His office and his birth remain unset.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-egypt-politics-4",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Egyptian law",
+    "change": "treason punishment",
+    "detail": "Treason is punished by unmaking, not only by death. A royal commission of treasury overseers, standard-bearers, butlers and clerks hears the case. The convicted are entered in the record under 'names of infamy', altered names that curse them. The highborn are allowed to take their own lives, and lesser accomplices lose nose and ears. Together with recarved statues and pruned king lists, this machinery decides who the traitors were, and whoever holds the throne holds it. After the coup it belongs to Pentawer's regime. (Divergence: historically it was used against Tiye's side.)",
+    "ref_id": "",
+    "characters": [
+      "Pentawer",
+      "Tiye"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-egypt-politics-5",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Deir el-Medina strike",
+    "change": "timing",
+    "detail": "In this universe the tomb-builders' strike and the murder of Ramesses III both fall around Year 25 or soon after. (Divergence: historically the strike was in Year 29 and the murder around Year 32.) The strike happens next door to Medinet Habu, under the temples whose granaries are supposed to feed the strikers.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-6",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Egyptian succession",
+    "change": "",
+    "detail": "Can a burial performed by a usurper be contested later, for example by a reburial like Setnakhte's of Seti II, and would that let Aegon or another claimant undo Pentawer's claim?",
+    "ref_id": "",
+    "characters": [
+      "Pentawer",
+      "Aegon"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-7",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Harem conspiracy",
+    "change": "",
+    "detail": "Whom does Pentawer's regime formally blame for Ramesses III's death, and enter in the record under names of infamy?",
+    "ref_id": "",
+    "characters": [
+      "Pentawer",
+      "Ramesses III"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-8",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Names of infamy",
+    "change": "",
+    "detail": "Does anyone keep the true names of those the new regime curses and erases: a guild archivist, a Theban house, a single scribe?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-9",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Littlefinger figure",
+    "change": "",
+    "detail": "Does the Littlefinger figure regard Tiye as a fellow climber or as a tool?",
+    "ref_id": "",
+    "characters": [
+      "Tiye"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-10",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Harem conspiracy",
+    "change": "",
+    "detail": "Now that the killing is at Medinet Habu, what does the Nubian rising signalled by Tiye's letter actually do? It might draw Theban troops south into Nubia, be aimed at the gold and the southern administration rather than the guard, or keep the Delta garrisons and the northern court busy far from the killing.",
+    "ref_id": "",
+    "characters": [
+      "Tiye"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-11",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Rylit guild",
+    "change": "",
+    "detail": "With Ramesses III dying at Thebes, which node relays the death? It could be the court's node travelling south with the court, a separate Theban node, or the news could ride north first and buy the conspirators days.",
+    "ref_id": "",
+    "characters": [
+      "Ramesses III"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-12",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "Tywin",
+    "change": "",
+    "detail": "Canon has Tywin saving Ramesses III at 'his first major battle' and dates the rescue to about 1177, two years before Tiye's marriage, but Ramesses III also fought in the War of Succession (1190–1185). Does 'first major battle' mean his first as king (the Year 8 Delta battle), the first Libyan war (around 1180), or his first battle in the War of Succession, which would break the two-year timeline?",
+    "ref_id": "",
+    "characters": [
+      "Tywin",
+      "Ramesses III",
+      "Tiye"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-13",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "Does this Egypt keep the historical paired vizierate (North and South), and who holds each office in 1160?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-14",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "Why is the court at Medinet Habu when the king is killed: a festival, a first jubilee, or the strike?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-15",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "Where is Ramesses III's tomb being cut, and who controls the embalmers and the crews who must finish it?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-16",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "What offices does Aegon hold as heir, and who runs them in his name?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-17",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "What office gives the Littlefinger figure his reach: treasury, granaries, or something else?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-18",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "Where does the High Priest of Amun stand on the coup, and is the high priesthood already passing from father to son?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-19",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "Are the temple granaries full while the crown's run short, as the strike would suggest?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-20",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "new_question",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "Who governs Nubia for the crown, and how do that office, the gold family and Tiye's brother relate?",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-21",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "\"Great of jubilees\" with no jubilee held: the court goes south to Medinet Habu for his first. The festival suspends routine and fills the walls with strangers, and he dies before the celebration that would have made the name true.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-22",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "The tomb-builders who must finish the king's tomb are the men on strike. Under succession by burial, whoever pays the crews decides who seals the tomb.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-23",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "An embalmer who wrapped the false toe and placed the amulet is a living witness. The body itself is evidence that the new court must keep sealed.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-24",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "The Sherden King's Body stopped at the khener gate and failed its oath. The next morning, under that same oath, it guards Pentawer, while Jon is a Sherden recruit on Crete.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-25",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "A Canaanite-named butler, friend of Isis's household, sits on the commission that assigns names of infamy. He must decide whether to curse his friends or himself.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-26",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "The coup at Thebes, with Amun's priests nearby and a Nubian rising, replays Amenmesse's southern crown. Aegon, stranded in the north with the Delta, looks like a new Seti II.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-27",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "Medinet Habu is a stone-for-stone copy of the Ramesseum. Pentawer inherits a southern seat built as an imitation and a court that already has insults ready.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-28",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  },
+  {
+    "kind": "hook",
+    "entity": "egypt politics",
+    "change": "",
+    "detail": "The turncoat houses' greatest fear is a living child of Siptah. The coup's own allies would have every reason to hunt the hidden heir before anyone else finds them.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-egypt-politics-29",
+    "created_at": "2026-11-28T19:12:46+00:00"
+  }
+]

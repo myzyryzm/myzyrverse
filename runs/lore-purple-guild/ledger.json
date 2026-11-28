@@ -1,9 +1,9 @@
 [
   {
     "kind": "lore",
-    "entity": "Purple guild",
+    "entity": "Rylit guild",
     "change": "nature and base",
-    "detail": "The purple guild is a religious college based on Cyprus (Alashiya). Its own cult is rooted in the Minoan goddess, and it is bound to no single kingdom's priesthood, Egyptian or otherwise. It no longer reveres Knossos and keeps no pilgrimage rights or caretakers in the ruins where the Sherden train. Its name will be a Minoan-derived title and is not yet chosen.",
+    "detail": "The Rylit guild is a religious college based on Cyprus (Alashiya). Its own cult is rooted in the Minoan goddess, and it is bound to no single kingdom's priesthood, Egyptian or otherwise. It no longer reveres Knossos and keeps no pilgrimage rights or caretakers in the ruins where the Sherden train. Its name will be a Minoan-derived title and is not yet chosen.",
     "ref_id": "",
     "characters": [],
     "confidence": "high",
@@ -13,7 +13,7 @@
   },
   {
     "kind": "lore",
-    "entity": "Purple guild",
+    "entity": "Rylit guild",
     "change": "monopoly on processing",
     "detail": "The guild holds the only working method for turning raw murex secretion into the draw. It does all processing itself and none of it on the mainland, obtaining the raw material from Tyre through trade. It works in lamplit, windowless vault-workshops, seals the liquor in closed jars, and stores the draw dried to powder in the dark. This overrides the earlier proposals of a Tyrian royal dark-workshop and of the catch being split on Tyre's shore.",
     "ref_id": "",
@@ -25,9 +25,9 @@
   },
   {
     "kind": "lore",
-    "entity": "The purple",
+    "entity": "Rylit",
     "change": "the draw and grades",
-    "detail": "The potency lies in the gland secretion before light touches it. The guild's 'purple' is the nearly colourless, unsunned draw. Sunlight does not destroy the potency; it changes it. A dose for drinking is graded by how little light the draw has seen. Weapon- and armour-working uses the raw precursor, not the finished dye. The recreational low-dose psychedelic is the sunned dregs, nearly spent.",
+    "detail": "The potency lies in the gland secretion before light touches it. The guild's 'Rylit' is the nearly colourless, unsunned draw. Sunlight does not destroy the potency; it changes it. A dose for drinking is graded by how little light the draw has seen. Weapon- and armour-working uses the raw precursor, not the finished dye. The recreational low-dose psychedelic is the sunned dregs, nearly spent.",
     "ref_id": "",
     "characters": [],
     "confidence": "high",
@@ -38,8 +38,8 @@
   {
     "kind": "lore",
     "entity": "Tyre",
-    "change": "control of the purple supply",
-    "detail": "Tyre controls the purple supply through the murex beds off its coast, worked by divers and trap-setters with baited wicker traps on floats, the snails kept alive in seawater pools. Tyre's dominance over northern Canaan rests on this access. Its daylight dye yards make the dye it sells. The dependence is mutual: the guild needs Tyre's beds, and Tyre cannot make nodes. Tyre's royal house knows the supply is its strongest lever over the guild and resents the guild for making what Tyre cannot.",
+    "change": "control of the Rylit supply",
+    "detail": "Tyre controls the Rylit supply through the murex beds off its coast, worked by divers and trap-setters with baited wicker traps on floats, the snails kept alive in seawater pools. Tyre's dominance over northern Canaan rests on this access. Its daylight dye yards make the dye it sells. The dependence is mutual: the guild needs Tyre's beds, and Tyre cannot make nodes. Tyre's royal house knows the supply is its strongest lever over the guild and resents the guild for making what Tyre cannot.",
     "ref_id": "",
     "characters": [],
     "confidence": "high",
@@ -51,7 +51,7 @@
     "kind": "lore",
     "entity": "Assyria",
     "change": "raids target dye coast",
-    "detail": "Assyria's raids on northern Canaan are partly aimed at Tyre's dye coast, where the purple supply comes from.",
+    "detail": "Assyria's raids on northern Canaan are partly aimed at Tyre's dye coast, where the Rylit supply comes from.",
     "ref_id": "",
     "characters": [],
     "confidence": "high",
@@ -63,7 +63,7 @@
     "kind": "lore",
     "entity": "Nodes",
     "change": "formation",
-    "detail": "Candidates enter the guild in youth from good families, which compete for places as they do for the House of Life. Formation is a 10–14 year ladder of rising doses and House-of-Life style training (hieratic, Akkadian, the guild's script and protocols) with formal examinations between stages. Rank names are placeholders. A novice entering at 16–18 becomes a node at about 28–32, and no child ever links. The ladder ends in a final, dangerous dose: some do not survive it and others come out unable to link. Those who fail keep their standing and become guild archivists, envoys, temple scribes or provincial voices. This replaces magic.md's 'takes children young and feeds them purple until they gain powers'.",
+    "detail": "Candidates enter the guild in youth from good families, which compete for places as they do for the House of Life. Formation is a 10–14 year ladder of rising doses and House-of-Life style training (hieratic, Akkadian, the guild's script and protocols) with formal examinations between stages. Rank names are placeholders. A novice entering at 16–18 becomes a node at about 28–32, and no child ever links. The ladder ends in a final, dangerous dose: some do not survive it and others come out unable to link. Those who fail keep their standing and become guild archivists, envoys, temple scribes or provincial voices. This replaces magic.md's 'takes children young and feeds them Rylit until they gain powers'.",
     "ref_id": "",
     "characters": [],
     "confidence": "high",
@@ -85,7 +85,7 @@
   },
   {
     "kind": "lore",
-    "entity": "Purple guild",
+    "entity": "Rylit guild",
     "change": "oath and inviolability",
     "detail": "The guild swears to carry every message for every paying crown and never to reveal one. The oath is truly kept: not even the record of who wrote to whom is sold. A node who reveals a message is put to death by the guild itself. Relay is word for word, and a node who alters a message disgraces the whole college. Unlike ordinary envoys, nodes are never detained or harmed, because every court needs them. Kings pay heavily to keep a node at court. Nodes are very valuable.",
     "ref_id": "",
@@ -97,7 +97,7 @@
   },
   {
     "kind": "lore",
-    "entity": "Purple guild",
+    "entity": "Rylit guild",
     "change": "allegiance",
     "detail": "The guild serves whoever holds Egypt's throne. After the coup it serves Pentawer.",
     "ref_id": "",
@@ -111,7 +111,7 @@
   },
   {
     "kind": "lore",
-    "entity": "Purple guild",
+    "entity": "Rylit guild",
     "change": "role in the conspiracy",
     "detail": "The conspirators use the guild's network. In the same season the guild carries their traffic and Ramesses III's own messages and warns no one. Its stance afterward is 'We carried; we do not judge.' When Ramesses III dies, the Pi-Ramesses node relays the news, and Isis and the Assyrian court both learn of it through the guild. After the coup, the guild's supply runs through a Tyre at war with Egypt's new ally, Assyria.",
     "ref_id": "",
@@ -127,7 +127,7 @@
   },
   {
     "kind": "lore",
-    "entity": "Recreational purple",
+    "entity": "Recreational Rylit",
     "change": "new fact",
     "detail": "The pleasure trade in sunned dregs is a black market. The cheap stuff is weak, the strong stuff rare, and a bad batch dangerous. The guild sees recreational use as a profanation of its sacrament and keeps account of who has profaned it.",
     "ref_id": "",
@@ -140,8 +140,8 @@
   {
     "kind": "lore",
     "entity": "Aegon",
-    "change": "purple use",
-    "detail": "Aegon's party purple is the black-market sunned dregs. He is high on them the night his protector dies; the death is not necessarily an overdose. Years of abuse leave him scarred.",
+    "change": "Rylit use",
+    "detail": "Aegon's party Rylit is the black-market sunned dregs. He is high on them the night his protector dies; the death is not necessarily an overdose. Years of abuse leave him scarred.",
     "ref_id": "",
     "characters": [
       "Aegon"
@@ -167,7 +167,7 @@
   },
   {
     "kind": "answer",
-    "entity": "Purple guild",
+    "entity": "Rylit guild",
     "change": "answered",
     "detail": "It is a religious college with its own cult rooted in the Minoan goddess, independent of any kingdom's priesthood, including Egypt's. It is based on Cyprus (Alashiya). Its name will be a Minoan-derived title and has not yet been chosen.",
     "ref_id": "q-6bc4a38e",
@@ -181,7 +181,7 @@
     "kind": "answer",
     "entity": "Cyprus",
     "change": "answered",
-    "detail": "Cyprus is the purple guild's base. The college moved there after Knossos fell because the island already had murex works and copper wealth and stands between the great powers. All processing of the draw happens there, under the guild.",
+    "detail": "Cyprus is the Rylit guild's base. The college moved there after Knossos fell because the island already had murex works and copper wealth and stands between the great powers. All processing of the draw happens there, under the guild.",
     "ref_id": "q-92a0a058",
     "characters": [],
     "confidence": "high",
@@ -191,7 +191,7 @@
   },
   {
     "kind": "answer",
-    "entity": "Purple",
+    "entity": "Rylit",
     "change": "answered",
     "detail": "Minoan palace priestesses on Crete (Keftiu) discovered it around 1800 BCE by drinking the unripened gland liquor as a visionary sacrament. The power to communicate across distance emerged generations later among the oldest, lifelong-dosed priestesses. Tyre's Melqart's-dog myth is a later civic claim. Tyre controls the raw supply through its murex beds, and its rise rests on that, but only the guild can process the draw.",
     "ref_id": "q-883fda59",
@@ -215,7 +215,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "What is the guild's Minoan-derived name?",
     "ref_id": "",
@@ -227,7 +227,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "What are the final names of the ranks: Novice/Listener/Regency/Voice/Node, or Candidate/Adept/Node?",
     "ref_id": "",
@@ -239,7 +239,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "If only nodes can link, how do Listeners, Regency and Voices practise relay?",
     "ref_id": "",
@@ -251,7 +251,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "How far does a node's link reach?",
     "ref_id": "",
@@ -264,7 +264,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "How is entry decided: hereditary houses, sponsorship, aptitude testing, or a mix?",
     "ref_id": "",
@@ -276,7 +276,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Do royal younger children ever enter the guild?",
     "ref_id": "",
@@ -289,7 +289,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "In what form does the raw material cross from Tyre to the guild: live snails, cut glands, or something else?",
     "ref_id": "",
@@ -301,7 +301,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Which murex species is the guild's prize?",
     "ref_id": "",
@@ -313,7 +313,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Do the shades of the draw correspond to different powers, or only to different strengths?",
     "ref_id": "",
@@ -325,7 +325,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Does fully ripened dye on finished cloth have any effect on dyers or wearers?",
     "ref_id": "",
@@ -338,7 +338,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Where do the recreational dregs leak from, and who runs the black market?",
     "ref_id": "",
@@ -350,7 +350,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Does the guild formally ban recreational use, or only scorn it?",
     "ref_id": "",
@@ -362,7 +362,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Who supplies the precursor for weapon-working, and does the guild control that trade?",
     "ref_id": "",
@@ -374,7 +374,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Do the Sherden super-soldier injections, if real, draw on the draw, and does the guild know?",
     "ref_id": "",
@@ -386,9 +386,9 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
-    "detail": "Did the purple priesthood know about or work with Knossos's griffin-keepers?",
+    "detail": "Did the Rylit priesthood know about or work with Knossos's griffin-keepers?",
     "ref_id": "",
     "characters": [],
     "confidence": "medium",
@@ -398,7 +398,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Is the guild's neutrality real, or does it quietly favour whoever protects Cyprus?",
     "ref_id": "",
@@ -410,7 +410,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Can a king have a node recalled or replaced?",
     "ref_id": "",
@@ -423,7 +423,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Do nodes retire, and what remains of them?",
     "ref_id": "",
@@ -435,7 +435,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Is the Senior Node the node posted at Pi-Ramesses, or someone else?",
     "ref_id": "",
@@ -447,7 +447,7 @@
   },
   {
     "kind": "new_question",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "How many nodes exist, and which courts hold one?",
     "ref_id": "",
@@ -459,7 +459,7 @@
   },
   {
     "kind": "hook",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "The founding legend. Two long-dosed Minoan priestesses first hear each other across the sea, between Knossos and the Chrysi dye-beds.",
     "ref_id": "",
@@ -471,9 +471,9 @@
   },
   {
     "kind": "hook",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
-    "detail": "A forgotten shrine. The guild has abandoned Knossos, but an oldest shrine of the purple cult could lie sealed in the ruins for Jon to stumble on.",
+    "detail": "A forgotten shrine. The guild has abandoned Knossos, but an oldest shrine of the Rylit cult could lie sealed in the ruins for Jon to stumble on.",
     "ref_id": "",
     "characters": [],
     "confidence": "medium",
@@ -483,7 +483,7 @@
   },
   {
     "kind": "hook",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "News reaches Jon first. A node relays the coup to Crete long before any ship could, and Jon hears his father is dead from a stranger's mouth.",
     "ref_id": "",
@@ -495,7 +495,7 @@
   },
   {
     "kind": "hook",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "The Assyrian channel. The guild may be the channel through which the Assyrian marriage was negotiated before the coup, carried word for word and never revealed.",
     "ref_id": "",
@@ -507,7 +507,7 @@
   },
   {
     "kind": "hook",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "\"We carried; we do not judge.\" Isis or Jon learns the guild carried the conspiracy. Isis pushes Tyre to squeeze the supply in punishment, even if that blinds her own children's allies.",
     "ref_id": "",
@@ -519,7 +519,7 @@
   },
   {
     "kind": "hook",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Tiye's weapon. Tiye sends her orders through the guild precisely because she knows its fidelity means it will not interfere.",
     "ref_id": "",
@@ -531,7 +531,7 @@
   },
   {
     "kind": "hook",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Executing its own. The guild executes one of its own for revealing a message, and the audience at court sees the oath's price.",
     "ref_id": "",
@@ -543,7 +543,7 @@
   },
   {
     "kind": "hook",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "Breaking the monopoly. The guild secretly seeds beds on Cyprus or in Crete's old dye coves, a silkworm-theft move that could end Tyre's hold.",
     "ref_id": "",
@@ -555,7 +555,7 @@
   },
   {
     "kind": "hook",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "The cutoff clock. An Assyrian raid on the dye coast puts a countdown on how long the guild's stored draw lasts.",
     "ref_id": "",
@@ -567,7 +567,7 @@
   },
   {
     "kind": "hook",
-    "entity": "purple guild",
+    "entity": "Rylit guild",
     "change": "",
     "detail": "A death at the final dose. Someone tied to a main character dies at the final dose, revealing the toll behind the guild's prestige.",
     "ref_id": "",

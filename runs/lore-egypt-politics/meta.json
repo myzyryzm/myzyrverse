@@ -16,11 +16,19 @@
     "historian": "claude-opus-5-5",
     "mythographer": "claude-opus-5-5",
     "research_editor": "claude-opus-5-5",
-    "loremaster": "claude-opus-5-5"
+    "loremaster": "claude-opus-5-5",
+    "archivist": "claude-opus-5-5"
   },
-  "characters_present": [],
+  "characters_present": [
+    "Ramesses III",
+    "Isis",
+    "Tiye",
+    "Pentawer",
+    "Aegon",
+    "Setnakhte"
+  ],
   "order": null,
-  "status": "draft",
+  "status": "committed",
   "created_at": "2026-11-20T04:52:59+00:00",
-  "committed_at": null
+  "committed_at": "2026-11-28T19:12:46+00:00"
 }

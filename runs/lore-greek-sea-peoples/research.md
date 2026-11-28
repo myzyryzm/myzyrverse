@@ -63,7 +63,7 @@ The local source folder is empty, so nothing here is cited. The history below is
 **Competing obligations:**
 - Feeding the crew versus keeping oaths of guest-friendship to the coastal towns he once traded with.
 - His own household versus the band. A warlord who stops raiding is replaced.
-- Honouring the old gods, who failed, versus whatever answers now: purple-dregs visions, Drought omens, foreign gods.
+- Honouring the old gods, who failed, versus whatever answers now: Rylit-dregs visions, Drought omens, foreign gods.
 
 **Pressure points:** One empty season breaks him. His men stay only as long as the hulls come home full. He is the most frightened man on his own ship. What would turn him is land to farm and a granary that is truly open to him. That is exactly what Ramesses II once offered the first Sherden.
 

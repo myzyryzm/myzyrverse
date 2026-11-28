@@ -68,7 +68,7 @@ There are no local notes on griffins, because the source folder is empty. This s
 #### The griffin (as a character)
 - It should not be written as a loyal dog. Give it animal psychology: hunger, territory, and a debt-bond with the one who fed or freed it.
 - **Want:** to survive, and perhaps to find others of its kind. **Need, in story terms:** a flock. Jon's column of refugees becomes a substitute flock it neither chose nor fully accepts.
-- **Pressure points:** famine (the Drought is shrinking prey), captivity, and purple, if it has ever been dosed with it.
+- **Pressure points:** famine (the Drought is shrinking prey), captivity, and Rylit, if it has ever been dosed with it.
 - **Its "worst act":** it eats people or their livestock. It does not need a justification, but Jon will supply one for it.
 
 #### Implied: Jon's Sherden drillmaster or commander
@@ -255,7 +255,7 @@ Affects: Jon, the griffin, Knossos, Crete, the Sherden
 Questions this raises:
 - Is there one griffin or a small remnant population (a mated pair, eggs, a mother and chick)? -> Author's answer: one for right now
 - Are the griffins fully wingless, or do they have stunted wings good for gliding and leaping but not true flight? -> Author's answer: wingless
-- Are griffins purely natural, or does purple play a part, either as an old Minoan breeding practice or as the reason they are so long-lived? -> Author's answer: natural
+- Are griffins purely natural, or does Rylit play a part, either as an old Minoan breeding practice or as the reason they are so long-lived? -> Author's answer: natural
 
 ### Earned through one voice: the eagle-hunter bond (Historian)
 Status: ACCEPTED by the author (treat as settled)
@@ -264,7 +264,7 @@ Affects: Jon, the griffin, Jon's exodus
 
 **Plot**: Jon finds an orphaned chick or an injured juvenile, perhaps after the Sherden or raiders kill the adults, and no one else can get near it. As the eagle hunters do, he hoods it, keeps it close and talks or sings to it until it knows only his voice. The full bond takes years, about the length of an eagle's training, so it grows in step with his exodus: at first a mouth to feed and a danger to the refugees, by the end a real ally.
 
-**Characterization**: The taming can be a Bucephalus moment. Jon tames it not by strength but by noticing what frightens it, the way Alexander saw the horse shying at its own shadow. Possible triggers include the smell of purple-worked bronze or the Sherden's horns. This sets Jon apart from the brute-force culture of Sherden training and shows early the kind of leader he will become.
+**Characterization**: The taming can be a Bucephalus moment. Jon tames it not by strength but by noticing what frightens it, the way Alexander saw the horse shying at its own shadow. Possible triggers include the smell of Rylit-worked bronze or the Sherden's horns. This sets Jon apart from the brute-force culture of Sherden training and shows early the kind of leader he will become.
 
 **Plot**: The eagle hunters' custom of setting the bird free after about a decade gives the arc a possible ending. At the close of the saga Jon has to let it go, hiding so it won't follow him home. That suits a grimdark-but-not-nihilist tone.
 
@@ -302,7 +302,7 @@ Affects: The griffin, The Drought and its beasts, Cyclopes, Jon, The Steppe
 
 Questions this raises:
 - Is there a griffin legend among the steppe peoples, and does Jon meet anyone on the steppe or in Anatolia who recognises the creature? -> Author's answer: griffins are exceedingly rare nowadays but not extinct/mythological status
-- Does the griffin's sensitivity to the Drought come from purple, or is it natural to the species? -> Author's answer: natural; griffin's are completely natural
+- Does the griffin's sensitivity to the Drought come from Rylit, or is it natural to the species? -> Author's answer: natural; griffin's are completely natural
 
 ### The tomb of the last griffin-rider (Mythographer)
 Status: ACCEPTED by the author (treat as settled)

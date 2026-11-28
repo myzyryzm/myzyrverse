@@ -1,0 +1,302 @@
+[
+  {
+    "id": "antiquarian-3",
+    "researcher": "antiquarian",
+    "kind": "characterization",
+    "title": "A king who is copying a dead man",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Aegon",
+      "Jon",
+      "Pentawer",
+      "Setnakhte"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Ramesses III's obsession with legacy is visible everywhere, not only stated. His throne name echoes Usermaatre. One of his formal names claims he is \"great of jubilees\" although he has not yet held one. He builds where Ramesses II built and copies the Ramesseum stone for stone. He gave his sons the names of Ramesses II's sons [1, 4, 5, 17]. Courtiers who see this mockingly call him \"another Ramesses\". He knows it, and goes on paying the temples enormous sums [10], because a borrowed glory is the only claim he has that does not rest on Setnakhte's sword.",
+        "refs": [
+          1,
+          4,
+          5,
+          10,
+          17
+        ],
+        "note": "it should be worse than \"another ramesses\". like \"wanna be ramesses\", \"dollar store ramesses\", \"temu ramesses\", etc."
+      },
+      {
+        "label": "integration",
+        "text": "This deepens canon's existing note that he idolizes Ramesses II and that his history was curated. The princes' household names (Aegon, Jon) can stand, with formal Egyptian names copied from Ramesses II's sons sitting beneath them.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do the princes carry formal names borrowed from Ramesses II's sons, such as Amenherkhepeshef or Khaemwaset, and does Aegon resent being named for a dead man's son?",
+        "answer": "maybe"
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "mythographer"
+    ]
+  },
+  {
+    "id": "psychologist-1",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "The legitimist who doesn't believe in legitimacy",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Aegon",
+      "Jon",
+      "Isis",
+      "Setnakhte"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "In public Ramesses III is the strictest defender of birth order at court, because privately he believes in the opposite. Since he cannot set Aegon aside without endorsing Amenmesse, he punishes anyone who praises a younger son over the heir. That includes himself: he never praises Jon in company. His harshness toward Aegon is the anger of a man trapped inside his father's founding story, turned on the person who embodies the trap. He tells himself he is guarding Ma'at, when in fact he is guarding his father's lie.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This turns the canon's 'buried sympathy for capable younger claimants' and 'dread beneath contempt' into visible behaviour. It does not settle whether Aegon ends on the throne. It also makes Isis's shielding and Ramesses's grinding two halves of the same refusal to face the truth.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does anyone at court (Isis, the node, an old officer) see through his legitimism to what he really believes?",
+        "answer": ""
+      },
+      {
+        "q": "Does he ever say the forbidden thought aloud, even once, to anyone?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-3",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "A defender who needs his Kadesh",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Isis",
+      "the nobility",
+      "Assyria",
+      "Tyre"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Ramesses III privately knows that all his victories were defensive. He beat invaders at Egypt's own doors, while his idol made his name abroad. The Assyrian war is his bid to stop being a copy, and the one original deed left to him while his body still allows it. That is why the nobles' argument about cost cannot reach him: they talk about granaries, and what he hears is that he will die a defender, not a conqueror. His love for Isis is real, but her homeland's danger also gives him the cause he has been waiting for, and he does not separate the two motives even in his own mind.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This is consistent with the Assyrian war plan, Isis's motives, and the nobles' cost grievance, and it explains why he will not compromise with them. His exact age remains open; the urgency works whether he is aging or only feels the clock.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does Isis know that the war serves his vanity as much as her city, and does she mind?",
+        "answer": "she knows and she doesnt mind"
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "historian"
+    ]
+  },
+  {
+    "id": "psychologist-2",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "Pentawer: the son he won't let himself love",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Pentawer",
+      "Tiye",
+      "Aegon"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Ramesses III keeps Pentawer at a distance out of fear, not contempt. A younger, sharper son of a soldier's daughter is exactly the claimant his sympathies lean toward, so warmth toward the boy feels to him like the first step toward another Amenmesse. Tiye reads the distance as scorn for her birth. Pentawer, if he notices it, reads it as indifference. The king who seems to have the least regard for Tiye's son may privately rate him higher than the heir.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This fits the canon that Tiye keeps Pentawer ignorant of the plot, and it mirrors the parallel between Isis shielding Aegon and Tiye shielding Pentawer. It sharpens the tragedy of the coup without changing it: Tiye kills a man whose coldness she misread. Pentawer's age relative to the princes stays open.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does Pentawer actually show the ability his father fears, or is Ramesses projecting it onto a child?",
+        "answer": ""
+      },
+      {
+        "q": "Does Tiye ever learn, after the coup, that the distance was not contempt?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-1",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "Medinet Habu: the fortress-temple at Thebes",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Tiye",
+      "Khener at Pi-Ramesses",
+      "Deir el-Medina",
+      "Pi-Ramesses node",
+      "Harem conspiracy"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Ramesses III's House of Millions of Years at Medinet Habu is more than a tomb-temple. It is his Theban seat, a copy of the Ramesseum ringed by walls, with a palace beside it and private apartments for the king's women in the migdol gate tower [1, 6, 15]. It stands next door to Deir el-Medina and the temples whose granaries were supposed to feed the tomb-builders [7, 8]. Whenever the court comes south, Thebes is where the king is most exposed: far from the Delta garrisons, among Amun's priests, his own builders, and women's quarters run by staff out of Pi-Ramesses.",
+        "refs": [
+          1,
+          6,
+          7,
+          8,
+          13,
+          14,
+          15
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Canon places the khener and the guild node at Pi-Ramesses. Historically the conspiracy struck at Medinet Habu during a Theban feast [13, 14]. Using this would give the court a second, southern seat. It would bring the strike and the killing into the same city without settling where the killing happens.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does the khener travel with the king to Thebes, or does Medinet Habu keep a harem staff of its own?",
+        "answer": "maybe"
+      },
+      {
+        "q": "Is Medinet Habu finished by Year 25 in this world? Historically it was complete around Year 12.",
+        "answer": "yes"
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-2",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "The king's butlers",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Tiye",
+      "Isis's Tyrian household",
+      "Sherden",
+      "Harem conspiracy"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The king's cup and his person are kept by royal butlers. They are often foreign-born or the sons of foreigners: a Lycian, a Libyan, Canaanites with Baal names [12, 13]. They carry the king's errands, sit as judges, and pass the harem gate on business no one questions. Their loyalty belongs to the king who raised them, not to any old family. That makes them the most trusted men at court and the easiest to buy. Their office sits between the Sherden guard outside and the harem women inside.",
+        "refs": [
+          12,
+          13
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Historically butlers sat on both sides of the plot, as accused and as judges [12, 13]. This would give canon a ready-made inside-court office that is neither Sherden nor Medjay. It fits Isis's Tyrian household, since Canaanite-named butlers would be Tyre's natural friends.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Are any of Ramesses III's butlers captives or sons of captives from his Year 8 victory over the Greeks?",
+        "answer": "yes"
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "historian-3",
+    "researcher": "historian",
+    "kind": "plot",
+    "title": "The linen toe",
+    "pitch": "",
+    "affects": [
+      "Ramesses III",
+      "Tiye",
+      "Pentawer",
+      "Isis",
+      "Official history"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "Ramesses III is cut down by several hands: his throat is cut and a toe is hacked off [3, 20]. The new court announces a peaceful death and orders the embalmers to hide the wounds, so they wrap a linen-and-resin toe and place an amulet inside the throat wound, as the real embalmers did [3, 20]. The embalmers are the only people outside the conspiracy who know the truth. Their silence, or one of them breaking it, can later become Isis's proof, as the regime remakes Ramesses III's death the way Setnakhte's erasers remade the war.",
+        "refs": [
+          1,
+          3,
+          20
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This follows the real forensic findings and the canon theme of curated official history. It does not decide where Isis is during the coup. Divergence: historically, the trials made the murder public record [1].",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is the death announced as natural, or blamed on outside scapegoats?",
+        "answer": "leave this open, could be blamed on someone on the Isis \"side\" or could be natural, the story will tell "
+      },
+      {
+        "q": "Who among the embalmers keeps the secret, and who do they tell?",
+        "answer": "doesnt necessarily tell anyone, leave this open"
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  }
+]

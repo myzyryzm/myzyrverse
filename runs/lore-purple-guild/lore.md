@@ -1,6 +1,6 @@
-# The Purple Guild
+# The Rylit Guild
 
-The purple guild is a priestly college based on Cyprus (Alashiya). It holds the only working method for turning the raw secretion of the murex dye-snail into the draw, the substance that gives nodes their power. Its finished members, the **nodes**, link mind to mind across any distance and relay the messages of kings word for word. That makes the guild the eastern Mediterranean's fastest channel of information, in a world where words travel fast and people travel slowly.
+The Rylit guild is a priestly college based on Cyprus (Alashiya). It holds the only working method for turning the raw secretion of the murex dye-snail into the draw, the substance that gives nodes their power. Its finished members, the **nodes**, link mind to mind across any distance and relay the messages of kings word for word. That makes the guild the eastern Mediterranean's fastest channel of information, in a world where words travel fast and people travel slowly.
 
 The guild's power was discovered on Minoan Crete, not in Tyre. Today, though, it depends on Tyre for its raw material. It is sworn to serve every paying crown and to belong to none.
 
@@ -8,7 +8,7 @@ Its name is not yet chosen. It will be a title derived from Minoan.
 
 ## Discovery on Minoan Crete
 
-- **First use.** Purple's power was first noticed on Minoan Crete (Keftiu, to the Egyptians) around 1800 BCE. There, purple was a temple sacrament long before it was a trade good.
+- **First use.** Rylit's power was first noticed on Minoan Crete (Keftiu, to the Egyptians) around 1800 BCE. There, Rylit was a temple sacrament long before it was a trade good.
   - The palace priestesses dyed with murex.
   - In sanctuary rites they drank low doses of the gland liquor before it had ripened, as a visionary sacrament.
 - **Visions came first; the shared voice came later.** The ability to communicate across distance appeared generations afterward, among the oldest priestesses, who had drunk the liquor all their lives.
@@ -30,7 +30,7 @@ Its name is not yet chosen. It will be a title derived from Minoan.
 
 ## The fall of Knossos and the move to Alashiya
 
-- **Escape by sea.** When Knossos fell, one to two centuries before the story, the purple priesthood survived. Its people could leave by sea, carrying the method in their heads.
+- **Escape by sea.** When Knossos fell, one to two centuries before the story, the Rylit priesthood survived. Its people could leave by sea, carrying the method in their heads.
   - The griffin-keepers did not survive. Their knowledge was never written down, and their animals went feral on Ida.
 - **Why Cyprus.** The college moved east and settled on Cyprus. Cyprus already had its own murex works and copper wealth, and it stands between the great powers.
 - **Its cult today.**
@@ -53,7 +53,7 @@ Its name is not yet chosen. It will be a title derived from Minoan.
 ### The draw (the guild)
 
 - **What the draw is.** The potency lies in the gland secretion *before* light touches it.
-  - The guild's purple is not purple at all. It is the nearly colourless draw, unsunned.
+  - The guild's Rylit is not purple at all. It is the nearly colourless draw, unsunned.
   - Sunlight does not simply destroy the potency. It **changes** it.
 - **Who processes it.** All processing of the draw is done by the guild, and none of it on the mainland. The guild obtains its raw material from Tyre through trade.
   - The accepted proposals originally placed a Tyrian royal dark-workshop on the island and split the catch on Tyre's shore. The author's note overrides both.
@@ -61,7 +61,7 @@ Its name is not yet chosen. It will be a title derived from Minoan.
   - It seals the liquor in closed jars.
   - It stores the draw dried to powder in the dark.
 - **Grades.** The strength of a dose for drinking is graded by how little light the draw has seen.
-- **Weapon-working.** Purple worked into weapons and armour uses the raw precursor, not the finished dye. This overrides the earlier wording that weapons used sunned purple.
+- **Weapon-working.** Rylit worked into weapons and armour uses the raw precursor, not the finished dye. This overrides the earlier wording that weapons used sunned Rylit.
 - **The recreational grade.** Sunned dregs, nearly spent, are the low-dose psychedelic sold for pleasure.
 
 ### Tyre's hold on the supply
@@ -72,12 +72,12 @@ Its name is not yet chosen. It will be a title derived from Minoan.
   - The dependence is mutual. The guild needs Tyre's beds; Tyre cannot make what the guild makes.
 - **Assyria.** Assyria's raids on northern Canaan are partly aimed at the dye coast.
 
-## Recreational purple
+## Recreational Rylit
 
 - **The trade.** The pleasure trade in sunned dregs is a black market.
   - The cheap stuff is weak and the strong stuff is rare.
   - A bad batch is dangerous.
-- **Aegon.** Aegon's party purple is these dregs.
+- **Aegon.** Aegon's party Rylit is these dregs.
   - He is high on them the night someone dies protecting him. That death is not necessarily an overdose.
   - Years of abuse leave him scarred.
 - **The guild's view.** To the guild, a prince playing with scraps of its sacrament is a profanation. The guild keeps account of who has profaned it.
@@ -169,7 +169,7 @@ The accepted material describes Regency and Voice candidates doing relay and dis
 - **Aegon** comes to the guild after the coup and asks for help.
   - He is refused at first and has to earn a hearing.
   - Meeting a node shows him the substance he played with turned into discipline instead of escape.
-  - Getting sober is his first deliberate act. Isis's fury over the early death focuses on the purple.
+  - Getting sober is his first deliberate act. Isis's fury over the early death focuses on the Rylit.
 
 ## Contradictions at the guild's core
 
@@ -190,7 +190,7 @@ The accepted material describes Regency and Voice candidates doing relay and dis
 
 ## Canon conflicts
 
-- **magic.md says the guild "takes children young and feeds them purple until they gain powers."** The accepted material makes entry in youth but node rank adult-only, after 10–14 years, with a final dose.
+- **magic.md says the guild "takes children young and feeds them Rylit until they gain powers."** The accepted material makes entry in youth but node rank adult-only, after 10–14 years, with a final dose.
   - Option A: rewrite the magic.md line to match.
   - Option B: keep "takes children young" as describing entry age only, and add that no one links before adulthood.
 - **magic.md says the guild "may be religious… or independent. Its base may be Cyprus or Egypt."** Now settled: a religious college independent of any kingdom, based on Cyprus. Update magic.md and close q-6bc4a38e and q-92a0a058.
@@ -215,7 +215,7 @@ The accepted material describes Regency and Voice candidates doing relay and dis
 - Who supplies the precursor for weapon-working, and does the guild control that trade?
 - Do the Sherden super-soldier injections, if real, draw on the draw, and does the guild know?
 - Did the Minoan priestesses keep the sacrament from the Mycenaean conquerors, or did the wanax's men take it over?
-- Did the purple priesthood know about or work with Knossos's griffin-keepers?
+- Did the Rylit priesthood know about or work with Knossos's griffin-keepers?
 - Why does a cult rooted in the Minoan goddess no longer revere Knossos?
 - Does anyone in Tyre's royal house know the guild's version of the origin?
 - Does the author want to keep the Melqart's dog myth as Tyre's origin story?
@@ -229,7 +229,7 @@ The accepted material describes Regency and Voice candidates doing relay and dis
 ## Hooks
 
 - **The founding legend.** Two long-dosed Minoan priestesses first hear each other across the sea, between Knossos and the Chrysi dye-beds.
-- **A forgotten shrine.** The guild has abandoned Knossos, but an oldest shrine of the purple cult could lie sealed in the ruins for Jon to stumble on.
+- **A forgotten shrine.** The guild has abandoned Knossos, but an oldest shrine of the Rylit cult could lie sealed in the ruins for Jon to stumble on.
 - **News reaches Jon first.** A node relays the coup to Crete long before any ship could, and Jon hears his father is dead from a stranger's mouth.
 - **The Assyrian channel.** The guild may be the channel through which the Assyrian marriage was negotiated before the coup, carried word for word and never revealed.
 - **"We carried; we do not judge."** Isis or Jon learns the guild carried the conspiracy. Isis pushes Tyre to squeeze the supply in punishment, even if that blinds her own children's allies.
@@ -240,4 +240,4 @@ The accepted material describes Regency and Voice candidates doing relay and dis
 - **The cutoff clock.** An Assyrian raid on the dye coast puts a countdown on how long the guild's stored draw lasts.
 - **A death at the final dose.** Someone tied to a main character dies at the final dose, revealing the toll behind the guild's prestige.
 - **The prince at the door.** Aegon stands refused at the guild's door, scarred by years of the dregs, and has to earn the hearing a node once gave up everything to deserve.
-- **The griffin's fear.** The thing that frightens Jon's griffin in its Bucephalus moment could be the smell of purple-worked bronze, the raw precursor in Sherden weapons.
+- **The griffin's fear.** The thing that frightens Jon's griffin in its Bucephalus moment could be the smell of Rylit-worked bronze, the raw precursor in Sherden weapons.

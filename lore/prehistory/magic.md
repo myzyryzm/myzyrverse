@@ -4,7 +4,7 @@
 - Magic works mysteriously, as in GRRM: nothing systematized, no wizards casting spells, no fire from the hands, no Jedi.
 - The magic comes from the substance that makes **Tyrian purple**. Separately, mythical creatures exist.
 
-## The purple
+## Rylit
 - The substance that makes Tyrian purple dye, which comes in a few shades.
 - **Low doses:** a psychedelic, taken recreationally.
 - **High doses, over time:** powers. They are subtle, never spell-casting. Only one power is defined so far: people who have it can communicate with one another across distance. More powers will be added.
@@ -12,19 +12,19 @@
 - **Massive injected doses:** cause physical transformation.
 - When it was discovered is undecided.
 
-## The purple guild *(name undecided)*
+## The Rylit guild *(name undecided)*
 - Modeled on Dune's Spacing Guild, except that it controls the flow of **information** rather than travel.
-- Takes children young and feeds them purple until they gain powers. Trained members work like **payphones**.
+- Takes children young and feeds them Rylit until they gain powers. Trained members work like **payphones**.
 - In this world, information travels fast and people travel slowly, like the era after the telephone but before the car.
 - **Its own entity.** It may be religious (tied to the Egyptian priesthood, for example) or independent. Its base may be Cyprus or Egypt.
 
 ## Werewolves
-- Created by an experiment: **wolf's blood plus purple, injected into a human**.
+- Created by an experiment: **wolf's blood plus Rylit, injected into a human**.
 - They live in mainland Greece, along with ordinary wolves.
 - Mythic echo: King Lycaon of Arcadia, whom Zeus turned into a wolf.
 
 ## Super soldiers *(undecided)*
-- The Sherden may inject captured Greek and Sea Peoples warriors with purple (see factions.md).
+- The Sherden may inject captured Greek and Sea Peoples warriors with Rylit (see factions.md).
 - A darker turn: most die or go mad, and the survivors become monsters.
 
 ## Cyclopes

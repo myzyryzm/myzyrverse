@@ -35,7 +35,7 @@ Ages are approximate and still in flux. The children should all be around coming
 - Named for the real prince who was tried for the harem conspiracy.
 
 ## Aegon, the Eldest Prince, son of Ramesses III and Isis (late teens to early 20s)
-- The heir, and a party boy: women, drink, maybe drugs (low-dose purple is a psychedelic; see magic.md).
+- The heir, and a party boy: women, drink, maybe drugs (low-dose Rylit is a psychedelic; see magic.md).
 - Never took his schooling or his military training seriously. An early-Tyrion type.
 - Must come across as **clearly unfit to rule**. His father despises his lack of martial interest, and the two are at odds.
 - Arc: the screw-up who falls flat on his face, has to live with what he caused, and grows into someone who succeeds. At present he is the likely king at the end *(open)*.

@@ -76,14 +76,14 @@ Your source folder has no notes yet; it holds only an empty placeholder file. Ev
 **Competing obligations:**
 - the guild's ancient oath to serve every king equally;
 - personal loyalty to Egypt, if the Master was trained under Ramesses II's or Merneptah's patronage;
-- the guild's survival, which now depends on the purple supply and therefore on Tyre.
+- the guild's survival, which now depends on the Rylit supply and therefore on Tyre.
 
 No single act can honour all three.
 
 **Pressure points:**
 - A message that would destroy the guild if it were carried, and destroy it if it were refused.
 - A node they personally trained who begins to lose herself.
-- Learning that the supply of purple, which is the guild's life, is in one king's hands.
+- Learning that the supply of Rylit, which is the guild's life, is in one king's hands.
 
 **What turns them:** proof that a throne means to own the guild outright rather than use it.
 
@@ -120,7 +120,7 @@ An adult woman, perhaps in her late thirties, from a respected scribal or noble 
 - Is quietly drawn to the Littlefinger figure, the only person who talks to her as a mind rather than a mouth.
 
 #### The King of Tyre (Isis's brother, if the author keeps him)
-**Want:** Tyre's independence, and its purple beds untouchable. **Need:** allies who stay with Tyre because they want to, not because Tyre holds the supply.
+**Want:** Tyre's independence, and its Rylit beds untouchable. **Need:** allies who stay with Tyre because they want to, not because Tyre holds the supply.
 
 **The lie:** "Everyone needs what I sell, so no one can afford to let me fall."
 
@@ -133,7 +133,7 @@ An adult woman, perhaps in her late thirties, from a respected scribal or noble 
 - Assyrian raids reaching the dye coast.
 - The guild deciding to grow its own supply elsewhere, for example on Cyprus or Crete.
 
-**Worst act, and the justification:** he squeezes the guild's supply to force its favour, for instance by slowing deliveries until the guild leans his way. "They call it neutrality, but it is only my purple in their mouths."
+**Worst act, and the justification:** he squeezes the guild's supply to force its favour, for instance by slowing deliveries until the guild leans his way. "They call it neutrality, but it is only my Rylit in their mouths."
 
 **Friction:**
 - Treats Isis as an asset.
@@ -161,7 +161,7 @@ The coup forces her to choose between them.
 **Friction:**
 - Looks down on Tiye.
 - Expects the guild to defer to her.
-- Resents Aegon for being dissolute, and Aegon's purple use most of all, because he burns her house's treasure as a toy.
+- Resents Aegon for being dissolute, and Aegon's Rylit use most of all, because he burns her house's treasure as a toy.
 
 #### Tiye
 **Want:** her son on the throne, and never again to be ranked by birth. **Need:** a place where her worth is not up for negotiation, which no throne can give her.
@@ -207,13 +207,13 @@ The coup forces her to choose between them.
 
 **The lie:** "It only matters if I take it seriously."
 
-**How purple fits:** low-dose purple is his escape. That puts him at the shallow end of the same substance the guild treats with reverence.
+**How Rylit fits:** low-dose Rylit is his escape. That puts him at the shallow end of the same substance the guild treats with reverence.
 
 **Pressure points:**
 - The death of the person protecting him.
 - A guild node who looks at him with neither awe nor contempt, just weariness.
 
-**What turns him:** finding out what years of discipline with purple make of a person, and that he has been playing with the same thing.
+**What turns him:** finding out what years of discipline with Rylit make of a person, and that he has been playing with the same thing.
 
 **Worst act, and the justification:** the absence that gets his protector killed. "I was not supposed to matter that night."
 
@@ -345,8 +345,8 @@ The coup forces her to choose between them.
 
 ### Keftiu discovered it; Tyre only sells it (Antiquarian)
 Status: ACCEPTED by the author (treat as settled)
-Purple's power was first noticed in Minoan Crete, where purple was a temple sacrament long before it was a trade good. Tyre's beach-dog legend is a later story that claims the discovery for Tyre and hides the older truth.
-Affects: Purple guild, Tyre, Isis, Crete, Knossos, Jon
+Rylit's power was first noticed in Minoan Crete, where Rylit was a temple sacrament long before it was a trade good. Tyre's beach-dog legend is a later story that claims the discovery for Tyre and hides the older truth.
+Affects: Rylit guild, Tyre, Isis, Crete, Knossos, Jon
 
 **World**: Proposed timeline:
 - **~1800 BCE:** Minoan palace-priestesses begin dyeing with murex. Low doses of the unripened gland liquor are drunk in sanctuary rites as a visionary sacrament.
@@ -361,10 +361,10 @@ Questions this raises:
 - Did the Minoan priestesses keep the sacrament from the Mycenaean conquerors at Knossos, or did the wanax's men take it over? (unanswered)
 - Does anyone in Tyre's royal house know the guild's version of the origin? (unanswered)
 
-### Light-sealed purple: why dyers are not mages (Antiquarian)
+### Light-sealed Rylit: why dyers are not mages (Antiquarian)
 Status: ACCEPTED WITH CHANGES by the author (settled once the author's changes below are applied)
 The real chemistry gives a magic rule: the gland liquor turns purple only when light and air reach it. Once it has 'ripened' in daylight it is only dye. The potent material is liquor that has never seen the sun.
-Affects: Purple guild, Tyre, Cyprus, Aegon
+Affects: Rylit guild, Tyre, Cyprus, Aegon
 
 **World**: The dye trade deliberately ripens everything in sunlight, so a Tyrian dyer handles purple all day without effect. The guild works the other way:
 - it processes in lamplit, windowless vault-workshops;
@@ -372,19 +372,19 @@ Affects: Purple guild, Tyre, Cyprus, Aegon
 - it stores it dried to powder in the dark.
 The three species give different 'shades' of potency. As a proposal, banded-murex liquor, which in reality ripens without light, is unstable and hard to keep potent, while spiny-murex liquor keeps best in the dark. That would make the spiny murex the guild's prize.
 
-**Plot**: Aegon's recreational purple is a black-market product. Someone scrapes unripened liquor at a dye works before it reaches the sun. The cheap stuff is weak, the strong stuff rare, and one bad batch is dangerous. This gives the death that happens while Aegon is off getting high a traceable supply chain.
+**Plot**: Aegon's recreational Rylit is a black-market product. Someone scrapes unripened liquor at a dye works before it reaches the sun. The cheap stuff is weak, the strong stuff rare, and one bad batch is dangerous. This gives the death that happens while Aegon is off getting high a traceable supply chain.
 Author's note: the death is not necessarily an overdose
 
 **Integration**: This explains how canon's 'low doses are a psychedelic' and 'high doses over time give powers' can live alongside an ordinary luxury-dye industry. It is a fantasy rule built on real photochemistry, and the author should know the chemistry has no such property.
 
 Questions this raises:
-- Does weapon-working (canon's purple-strengthened bronze) need the unripened liquor too, or can ordinary ripened dye do it? (unanswered)
+- Does weapon-working (canon's Rylit-strengthened bronze) need the unripened liquor too, or can ordinary ripened dye do it? (unanswered)
 - Which species is the guild's prize: the spiny murex, as proposed, or another? (unanswered)
 
 ### The Alashiya House: an exalted, neutral college (Antiquarian)
 Status: ACCEPTED WITH CHANGES by the author (settled once the author's changes below are applied)
-After Knossos fell, the purple college moved to Cyprus. Cyprus already had its own murex works and copper wealth, and stood between the great powers. Today the guild is a priestly college as honoured as the House of Life, and its nodes are treated as more inviolable than any king's envoy.
-Affects: Purple guild, Cyprus, Ramesses III, Assyria, Babylon and Elam, Tyre
+After Knossos fell, the Rylit college moved to Cyprus. Cyprus already had its own murex works and copper wealth, and stood between the great powers. Today the guild is a priestly college as honoured as the House of Life, and its nodes are treated as more inviolable than any king's envoy.
+Affects: Rylit guild, Cyprus, Ramesses III, Assyria, Babylon and Elam, Tyre
 
 **World**: The guild is elite and highly respected. Its members carry the standing that Egypt gives the 'messenger of the king in every foreign land', and its schools are run like the House of Life, temple-attached and training scribes, diplomats and priests. Kings pay heavily to keep a node at court.
 
@@ -397,7 +397,7 @@ Its great achievement is that real envoys could be detained for years or abused,
 **Integration**: This answers canon question q-6bc4a38e (religious or independent; Cyprus or Egypt) with 'a religious college independent of Egypt, based in Cyprus', and gives Cyprus its role (q-92a0a058). It is a proposal only. Cypriot purple workshops are historical. The guild's inviolability reverses the real Late Bronze Age pattern, in which messengers had no secure immunity.
 
 Questions this raises:
-- What is the guild called? A Minoan-derived title, or an Egyptian or Akkadian rendering of 'House of Purple'? -> Author's answer: minoan derived title
+- What is the guild called? A Minoan-derived title, or an Egyptian or Akkadian rendering of 'House of Rylit'? -> Author's answer: minoan derived title
 - Is guild neutrality real, or does it quietly favour whoever protects Cyprus? (unanswered)
 
 Author's note on this proposal: whatever
@@ -405,7 +405,7 @@ Author's note on this proposal: whatever
 ### The long road to node (Antiquarian)
 Status: ACCEPTED by the author (treat as settled)
 Nobody becomes a node quickly. Candidates spend many years on graduated doses alongside scribal and diplomatic training, and reach node rank only as grown adults.
-Affects: Purple guild, Nodes, Pi-Ramesses, Tyre
+Affects: Rylit guild, Nodes, Pi-Ramesses, Tyre
 
 **World**: Proposed stages:
 - **Entry:** candidates are selected and enter in youth, often sons and daughters of good families who bring prestige to their houses.
@@ -415,32 +415,32 @@ Affects: Purple guild, Nodes, Pi-Ramesses, Tyre
 
 **Characterization**: Nodes are seasoned professionals, not prodigies. They are trained to relay a king's words exactly, as royal messengers delivered oral messages alongside tablets. Their pride lies in fidelity. A node who alters a message disgraces the whole college.
 
-**Integration**: Canon's magic notes say the guild 'takes children young and feeds them purple until they gain powers'. This proposal follows the author's note instead: entry can start young, but node rank takes years of ingestion and training and is held only by adults. The magic notes should be updated to match.
+**Integration**: Canon's magic notes say the guild 'takes children young and feeds them Rylit until they gain powers'. This proposal follows the author's note instead: entry can start young, but node rank takes years of ingestion and training and is held only by adults. The magic notes should be updated to match.
 
 Questions this raises:
 - How many candidates wash out, and what happens to those who fail: honourable posts as guild scribes, or something darker? (unanswered)
 - Can a node be recalled or replaced if a king distrusts them? (unanswered)
 
-### The Unsunned Draw: how purple is harvested (Psychologist)
+### The Unsunned Draw: how Rylit is harvested (Psychologist)
 Status: ACCEPTED by the author (treat as settled)
-The potency lies in the gland secretion before light touches it. Secretion that develops in the sun becomes the dye Tyre sells. Secretion drawn and sealed in darkness, still nearly colourless, is what the guild ingests. So the guild's purple is not purple at all.
-Affects: Purple guild, King of Tyre, Isis, Tyre, Assyria, Aegon
+The potency lies in the gland secretion before light touches it. Secretion that develops in the sun becomes the dye Tyre sells. Secretion drawn and sealed in darkness, still nearly colourless, is what the guild ingests. So the guild's Rylit is not purple at all.
+Affects: Rylit guild, King of Tyre, Isis, Tyre, Assyria, Aegon
 
 **World**: **Harvest.** Divers and trap-setters work the beds off Tyre's coast, and the snails are kept alive in seawater pools. In the dye yards, glands are opened in daylight and the secretion is left to turn colour.
 
 **The guild's share.** A separate royal workshop on Tyre's island opens glands at night or under heavy awnings. It seals the clear secretion in stoppered alabaster or faience vessels and ships it to the guild under seal.
 
-**Grades.** Ingestion strength is graded by how little light the draw has seen. Weapon-working uses the sunned purple. The sunned dregs, nearly spent, are the recreational low dose.
+**Grades.** Ingestion strength is graded by how little light the draw has seen. Weapon-working uses the sunned Rylit. The sunned dregs, nearly spent, are the recreational low dose.
 
 **Characterization**: The King of Tyre knows the dark workshop is his strongest lever: it is how he holds the guild's lifeline. Isis grew up knowing it too, which explains part of her entitlement.
 
-Aegon's party purple is the dregs. Guild nodes see a prince playing with scraps of their sacrament.
+Aegon's party Rylit is the dregs. Guild nodes see a prince playing with scraps of their sacrament.
 
 **Plot**: Assyria's raids on northern Canaan are partly aimed at the dye coast. After the coup, the guild's supply runs through a Tyre at war with Egypt's new ally. The guild faces a choice: lean toward Tyre, or try to grow beds elsewhere, on Cyprus or in Crete's old Minoan dye coves.
 
 **Integration**: - **Settles some open questions:** Tyre controls the supply, and the discovery was made with the dye.
 - **Real basis:** the colour change in sunlight is real; the different potency of the unsunned secretion is invented.
-- **Possible link:** if bronze or iron takes purple, purple-worked weapons could use the sunned grade, which ties into the Sherden question.
+- **Possible link:** if bronze or iron takes Rylit, Rylit-worked weapons could use the sunned grade, which ties into the Sherden question.
 
 Questions this raises:
 - Is the dark workshop staffed by guild members or by Tyrian royal servants? (unanswered)
@@ -452,7 +452,7 @@ Author's note on this proposal: tyre rose to power because it has access to this
 ### The Long Ingestion: what it costs to become a node (Psychologist)
 Status: ACCEPTED by the author (treat as settled)
 Nodes are adults who spend ten years or more on graded doses and discipline: memorisation, voice exercises, fasting. Most never link. Those who do pay with a thinning sense of self. Show this through the Senior Node as a POV.
-Affects: Senior Node, Purple guild, Littlefinger figure, Tiye
+Affects: Senior Node, Rylit guild, Littlefinger figure, Tiye
 
 **World**: **Stages.**
 - Novice: an adult scribe, taking small doses.
@@ -476,14 +476,14 @@ Questions this raises:
 - Is the guild celibate, or can nodes keep families? -> Author's answer: celibate
 - Do former nodes retire, and what remains of them when they do? (unanswered)
 
-### Aegon's Scraps: purple as shame and later as a turning point (Psychologist)
+### Aegon's Scraps: Rylit as shame and later as a turning point (Psychologist)
 Status: ACCEPTED WITH CHANGES by the author (settled once the author's changes below are applied)
-Aegon is high on dregs purple the night his protector dies. Later in his arc, a node who has given years to the substance he toyed with becomes a key figure in his growth.
+Aegon is high on dregs Rylit the night his protector dies. Later in his arc, a node who has given years to the substance he toyed with becomes a key figure in his growth.
 Affects: Aegon, Senior Node, Isis, Ramesses III, Someone dies protecting Aegon
 
 **Characterization**: Aegon's shame is not only that he was absent but what he was absent for: a toy made from his mother's house's treasure. Getting sober becomes his first deliberate act. Meeting a node shows him the same substance turned into discipline instead of escape.
 
-**Plot**: Early on, the death happens while he is lost in a purple haze somewhere he should not be. Isis's fury focuses on the purple. After the coup, Aegon asks the guild for help. He is refused at first, because the guild keeps account of who has profaned it, and he has to earn a hearing.
+**Plot**: Early on, the death happens while he is lost in a Rylit haze somewhere he should not be. Isis's fury focuses on the Rylit. After the coup, Aegon asks the guild for help. He is refused at first, because the guild keeps account of who has profaned it, and he has to earn a hearing.
 
 **Integration**: This ties the planned early death to the magic system without settling who dies (that question stays open). It suits Aegon's planned arc from screw-up to someone who succeeds.
 
@@ -496,7 +496,7 @@ Author's note on this proposal: his years of abuse of the drug scars him. that's
 ### Two products from one harvest: dye made in daylight, the draught made in the dark (Historian)
 Status: ACCEPTED WITH CHANGES by the author (settled once the author's changes below are applied)
 The magic is in the gland's raw precursor before light ever touches it. Daylight turns it into dye and destroys the potency. Tyre's sunlit dye works and the guild's sealed, lightless draught-houses are two branches of the same catch.
-Affects: The purple, The purple guild, Tyre, magic.md
+Affects: Rylit, The Rylit guild, Tyre, magic.md
 
 **World**: Harvest cycle: fishers set baited wicker traps on floats over the deep murex beds. On shore the catch is split. The commercial share goes to open-air works, where glands are salted, boiled down in tin vessels and turned to color in sunlight, which is real Bronze Age practice. The guild's share, the best glands, is cut out by lamplight or before dawn, sealed in lidded jars and never exposed to the sun, because in this world light 'kills' the potency just as it fixes the dye. Ten thousand animals for a gram of dye means the draught is just as scarce, which helps explain why there are so few nodes.
 
@@ -505,18 +505,18 @@ Affects: The purple, The purple guild, Tyre, magic.md
 **Integration**: This fits the existing low-dose, high-dose and weapon-working tiers in magic.md without settling them. It also makes the guild depend on Tyre's beds while Tyre depends on the guild's method, which bears on the open question of whether Tyre controls the supply.
 
 Questions this raises:
-- Does daylight completely destroy the draught's potency, or only weaken it, so that the cheap 'sun-touched' purple sold for recreation is the weak version? -> Author's answer: changes it
+- Does daylight completely destroy the draught's potency, or only weaken it, so that the cheap 'sun-touched' Rylit sold for recreation is the weak version? -> Author's answer: changes it
 - Do the shades correspond to different powers, or only to different strengths? (unanswered)
-- Is purple worked into weapons made from the raw precursor or from the finished dye? -> Author's answer: precursor
+- Is Rylit worked into weapons made from the raw precursor or from the finished dye? -> Author's answer: precursor
 
 Author's note on this proposal: modify
 
 ### Born in the Knossos palace priesthood, scattered when Knossos fell (Historian)
 Status: ACCEPTED WITH CHANGES by the author (settled once the author's changes below are applied)
-Purple was discovered on Minoan Crete around 1800 BCE, as the archaeology suggests. Palace priestesses taking the raw precursor in rites found the visions first and the shared 'voice' later. That priesthood is the guild's root.
-Affects: The purple guild, Crete (Mount Ida), Knossos, Griffin, Jon, Cyprus
+Rylit was discovered on Minoan Crete around 1800 BCE, as the archaeology suggests. Palace priestesses taking the raw precursor in rites found the visions first and the shared 'voice' later. That priesthood is the guild's root.
+Affects: The Rylit guild, Crete (Mount Ida), Knossos, Griffin, Jon, Cyprus
 
-**Plot**: Proposed stages. (1) Middle Minoan period, c. 1800 BCE: dye workshops like Pefka and the snail tanks on Chrysi serve the palaces, and priestesses take the dark precursor at festivals for visions. (2) Generations later, two senior priestesses, each dosed for decades, find they can hear each other between Knossos and the Chrysi beds. The communication power is a discovery of old age and long practice, not of youth. (3) The rite becomes a secret discipline of the palace cult, kept alongside the griffin-keepers already in canon. (4) When Knossos falls, the purple priesthood survives because, unlike the griffin-keepers, its people can leave by sea and carry the method in their heads. It moves east, to Alashiya (Cyprus) or Ugarit.
+**Plot**: Proposed stages. (1) Middle Minoan period, c. 1800 BCE: dye workshops like Pefka and the snail tanks on Chrysi serve the palaces, and priestesses take the dark precursor at festivals for visions. (2) Generations later, two senior priestesses, each dosed for decades, find they can hear each other between Knossos and the Chrysi beds. The communication power is a discovery of old age and long practice, not of youth. (3) The rite becomes a secret discipline of the palace cult, kept alongside the griffin-keepers already in canon. (4) When Knossos falls, the Rylit priesthood survives because, unlike the griffin-keepers, its people can leave by sea and carry the method in their heads. It moves east, to Alashiya (Cyprus) or Ugarit.
 
 **World**: Tyre's dog-and-murex myth becomes Tyre's own claim to have discovered purple. The guild tells it differently and quietly knows it is false, which gives the two a lasting quarrel over prestige.
 Author's note: no idea what the fuck that is.
@@ -533,13 +533,13 @@ Author's note on this proposal: no idea what the fuck the dog and murex myth is
 ### The node ladder: years of drinking and training, finished as adults (Historian)
 Status: ACCEPTED by the author (treat as settled)
 Entrants come of age from respected families. They spend about a decade climbing graded stages of dose and discipline, modeled on Jesuit formation, and become nodes only in their late twenties or thirties.
-Affects: The purple guild, The purple
+Affects: The Rylit guild, Rylit
 
 **World**: A suggested ladder (names are placeholders), modeled on Jesuit formation. **Novice** (~2 years): scribal and language training, oaths, and low ceremonial doses. **Listener** (~3–4 years): steadily rising doses, learning to tell signal from vision, and paired practice with a senior over short distances. **Regency** (~2 years): posted to a provincial temple or port as a junior relay under supervision. **Voice** (~3 years): long-distance work, protocol, and memorizing the Compact's forms. **Node**: full rank, taken on with final oaths and given a court posting. Total time is 10–14 years, so a novice entering at 16–18 becomes a node at about 28–32.
 
 **Characterization**: Nodes are mature, highly educated adults. They are diplomats and archivists as much as relays, and they are confident in their standing. Some fail to reach node rank and finish as temple scribes or provincial voices. That is a respectable career, but in guild houses it is felt as a quiet disappointment.
 
-**Integration**: This replaces the prehistory line saying the guild 'takes children young and feeds them purple.' Under the author's note, no node is a child and the power is never instant. Keep the 'payphone' function from magic.md as the role of the finished node.
+**Integration**: This replaces the prehistory line saying the guild 'takes children young and feeds them Rylit.' Under the author's note, no node is a child and the power is never instant. Keep the 'payphone' function from magic.md as the role of the finished node.
 
 Questions this raises:
 - Is entry by family (hereditary houses), by sponsorship from nobles and royals (like the Sherden), by testing for aptitude, or a mix? (unanswered)
@@ -549,7 +549,7 @@ Questions this raises:
 ### The long ingestion: a ladder of years to node (Mythographer)
 Status: ACCEPTED by the author (treat as settled)
 Becoming a node is a career of a decade or more: years of controlled doses and training, ranked like the Arcanum or the maester's chain. Only adults ever reach node rank, and the ladder ends in a final, dangerous dose.
-Affects: Purple guild, Nobility, Pi-Ramesses, Tyre
+Affects: Rylit guild, Nobility, Pi-Ramesses, Tyre
 
 **World**: Proposed ladder, adapted from the Arcanum's three ranks and the maester's earned links:
 1. Candidates: well-born entrants who begin measured doses and study scripts, languages and the protocols of relaying.
@@ -571,7 +571,7 @@ Questions this raises:
 ### The sworn line: neutrality tested by the coup (Mythographer)
 Status: ACCEPTED by the author (treat as settled)
 The guild's sacred oath is to carry every message for every paying crown and never reveal one, enforced the way Eleusis punished disclosure. The harem conspiracy puts that oath under strain.
-Affects: Purple guild, Tiye, Ramesses III, Littlefinger figure, Pentawer, Isis, Jon
+Affects: Rylit guild, Tiye, Ramesses III, Littlefinger figure, Pentawer, Isis, Jon
 
 **World**: The oath, adapted from the Eleusinian secrecy law and the maesters' service to any lord: a node who reveals a message is put to death by the guild itself. Courts accept this, and that acceptance is the basis of the guild's prestige. Kings trust it because it has no king.
 

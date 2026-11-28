@@ -211,6 +211,101 @@
       "ended": "2026-11-21T17:21:34+00:00",
       "outcome": "paused:human_gate_outline",
       "duration_ms": 118641
+    },
+    {
+      "kind": "regenerate",
+      "t": "2026-11-28T18:55:00+00:00",
+      "gate": "human_gate_outline",
+      "has_notes": true
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-28T18:57:24+00:00",
+      "node": "loremaster",
+      "model": "claude-opus-5-5",
+      "session_id": "8943848d-8efa-4ab0-a83c-2bbaa8ba4e62",
+      "cost_usd": 0.6988572000000001,
+      "duration_ms": 143549,
+      "duration_api_ms": 144691,
+      "num_turns": 1,
+      "web_searches": 0,
+      "input_tokens": 46114,
+      "output_tokens": 16075,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 46641
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-28T18:57:24+00:00",
+      "started": "2026-11-28T18:55:00+00:00",
+      "ended": "2026-11-28T18:57:24+00:00",
+      "outcome": "paused:human_gate_outline",
+      "duration_ms": 144515
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-11-28T19:08:12+00:00",
+      "gate": "human_gate_outline",
+      "doc": "lore_doc",
+      "edited": true,
+      "chars_before": 23306,
+      "chars_after": 23157,
+      "similarity": 0.997
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-28T19:08:46+00:00",
+      "node": "archivist",
+      "model": "claude-opus-5-5",
+      "session_id": "4eafe5c0-32dd-4d9e-a909-8590bc74c4ff",
+      "cost_usd": 0.5256084,
+      "duration_ms": 33554,
+      "duration_api_ms": 35587,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 54036,
+      "output_tokens": 3999,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 55071
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-28T19:08:46+00:00",
+      "started": "2026-11-28T19:08:12+00:00",
+      "ended": "2026-11-28T19:08:46+00:00",
+      "outcome": "paused:human_gate_ledger",
+      "duration_ms": 34245
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-11-28T19:12:46+00:00",
+      "gate": "human_gate_ledger",
+      "kept": 29,
+      "dropped": 1,
+      "added_by_user": 0,
+      "answered": 0,
+      "by_kind": {
+        "lore": {
+          "kept": 6,
+          "dropped": 0
+        },
+        "new_question": {
+          "kept": 15,
+          "dropped": 1
+        },
+        "hook": {
+          "kept": 8,
+          "dropped": 0
+        }
+      }
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-28T19:12:46+00:00",
+      "started": "2026-11-28T19:12:46+00:00",
+      "ended": "2026-11-28T19:12:46+00:00",
+      "outcome": "finished",
+      "duration_ms": 36
     }
   ]
 }

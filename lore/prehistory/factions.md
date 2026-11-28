@@ -11,7 +11,7 @@
 - They look down on the Medjay.
 - Their training may take place abroad, possibly on Crete.
 - **Possible dark secret** *(undecided)*: a super-soldier program.
-  - They abduct Greek and Sea Peoples warriors, or take them in battle, and inject them with purple.
+  - They abduct Greek and Sea Peoples warriors, or take them in battle, and inject them with Rylit.
   - Most die or go mad. The survivors become monsters, like the Mountain after his transformation.
 
 ## The Medjay
@@ -28,7 +28,7 @@
 ## The nobility
 - See politics.md. A Nubian noble family controls the Nubian gold mines (realms.md).
 
-## The purple guild *(name undecided)*
+## The Rylit guild *(name undecided)*
 - Controls the flow of information. See magic.md.
 
 ## The Sea Peoples

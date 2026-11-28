@@ -219,7 +219,7 @@ Author's note on this proposal: sherden land and status should NOT pass down thr
 
 ### The King's Body ends at the khener gate (Mythographer)
 Status: ACCEPTED by the author (treat as settled)
-Affects: Sherden, Ramesses III, Harem conspiracy, Khener at Pi-Ramesses, Medjay, Purple guild
+Affects: Sherden, Ramesses III, Harem conspiracy, Khener at Pi-Ramesses, Medjay, Rylit guild
 
 **World**: The corps has three duties: the King's Body, the close guard around Pharaoh's person, at audiences and in his chariot; the Eyes, who watch officials, carry sealed orders and make quiet arrests (the secret service, slower than the guild's nodes but able to act); and the Fist, Sherden-trained officers spread through the regular chariot and infantry divisions to stiffen the line. Paying recruits, such as princes and nobles' sons, serve a set term and then go back to court or army posts. This makes Sherden graduates an old-boys network running through the officer corps. Career men, mostly Sherden-born, stay in for life. The oath binds the guard to the king's person, but the king's person is the one thing it cannot follow everywhere: the Body stops at the harem gate, which the khener's own gatekeepers keep. This is the Kingsguard's blind spot built into the institution. The Praetorian question then hangs over the coup: once the person they swore to protect is dead, the corps exists to serve whoever holds the throne.
 

@@ -3,7 +3,7 @@
     "kind": "lore",
     "entity": "Griffin",
     "change": "new fact",
-    "detail": "Griffins are real, wholly natural animals in this world: flesh and appetite like a lion or vulture, with no purple in their biology, lifespan or senses. They are not magical, not dragon-like. By 1160 they are exceedingly rare and almost everyone believes them extinct, known only from art, heirlooms and old stories; they are not truly extinct.",
+    "detail": "Griffins are real, wholly natural animals in this world: flesh and appetite like a lion or vulture, with no Rylit in their biology, lifespan or senses. They are not magical, not dragon-like. By 1160 they are exceedingly rare and almost everyone believes them extinct, known only from art, heirlooms and old stories; they are not truly extinct.",
     "ref_id": "",
     "characters": [],
     "confidence": "high",
@@ -75,7 +75,7 @@
     "kind": "lore",
     "entity": "Griffin",
     "change": "senses the Drought",
-    "detail": "Griffins naturally sense the Drought's beasts before people can and react to them: crest raised, refusing a road, slipping off to hunt. This is a natural trait of the species, not purple.",
+    "detail": "Griffins naturally sense the Drought's beasts before people can and react to them: crest raised, refusing a road, slipping off to hunt. This is a natural trait of the species, not Rylit.",
     "ref_id": "",
     "characters": [],
     "confidence": "high",
@@ -139,7 +139,7 @@
     "kind": "lore",
     "entity": "Jon's griffin",
     "change": "bond and temperament",
-    "detail": "Jon's griffin trusts Jon alone. No refugee, family member or the Medjay farm boy ever wins its trust. The bond grows slowly through daily handling and Jon's voice, in the manner of eagle-hunters adapted to a cat-like animal. Early in the journey it is a mouth to feed and a danger to everyone near it, and it becomes a real ally only as it grows. It is never ridden and never dosed with purple. It will eat refugees' animals and, if starving, may take a person, and Jon will defend it ('I am the only one who can keep it alive').",
+    "detail": "Jon's griffin trusts Jon alone. No refugee, family member or the Medjay farm boy ever wins its trust. The bond grows slowly through daily handling and Jon's voice, in the manner of eagle-hunters adapted to a cat-like animal. Early in the journey it is a mouth to feed and a danger to everyone near it, and it becomes a real ally only as it grows. It is never ridden and never dosed with Rylit. It will eat refugees' animals and, if starving, may take a person, and Jon will defend it ('I am the only one who can keep it alive').",
     "ref_id": "",
     "characters": [
       "Jon"
@@ -299,7 +299,7 @@
     "kind": "new_question",
     "entity": "Jon's griffin",
     "change": "",
-    "detail": "What frightens the griffin in Jon's Bucephalus moment: the Sherden horned helmets, the smell of purple-worked bronze, or something else?",
+    "detail": "What frightens the griffin in Jon's Bucephalus moment: the Sherden horned helmets, the smell of Rylit-worked bronze, or something else?",
     "ref_id": "",
     "characters": [
       "Jon"

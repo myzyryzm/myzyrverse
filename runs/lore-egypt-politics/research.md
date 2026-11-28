@@ -131,7 +131,7 @@ Notes on the machinery, kept to what bears on how characters think. No local not
 #### Aegon
 - **Want:** not to be measured at all. **Need:** to discover that he can carry weight, which canon puts after the fall. **Lie:** "Nobody expects anything of me, so nothing I do counts."
 - **In the machinery:** as heir he would historically hold offices and titles, such as army commands and priesthoods, that deputies run in his name. His neglect hands real power to those deputies, and they have every reason to keep him neglectful.
-- **Pressure points:** his father's contempt, his mother's defence (which he may find more humiliating), the purple he cannot do without, and Helen's indifference.
+- **Pressure points:** his father's contempt, his mother's defence (which he may find more humiliating), the Rylit he cannot do without, and Helen's indifference.
 - **Worst act and its justification:** absence. "If it mattered, someone would have made me come."
 
 #### Pentawer
@@ -147,7 +147,7 @@ Notes on the machinery, kept to what bears on how characters think. No local not
 
 #### The Pi-Ramesses node
 - **Want:** to be the pure channel. **Need:** some act of self the oath forbids. **Lie:** "Carrying is not choosing" (canon: 'We carried; we do not judge').
-- **Pressure points:** the family name they gave up at the final dose, if that family sits among the conspirators or the loyalists; and the profane purple trade, which the guild keeps account of, running through the heir's own body.
+- **Pressure points:** the family name they gave up at the final dose, if that family sits among the conspirators or the loyalists; and the profane Rylit trade, which the guild keeps account of, running through the heir's own body.
 
 #### Friction map
 - **Ramesses III ↔ Aegon:** contempt over dread. The father sees Seti II replayed. The son hears the verdict and stops trying.
@@ -265,7 +265,7 @@ Notes on the machinery, kept to what bears on how characters think. No local not
 
 ### Whoever buries the king is king (Historian)
 Status: ACCEPTED by the author (treat as settled)
-Affects: Pentawer, Tiye, Aegon, Isis, Ramesses III, Setnakhte, Purple guild
+Affects: Pentawer, Tiye, Aegon, Isis, Ramesses III, Setnakhte, Rylit guild
 
 **World**: In this Egypt the successor is the one who performs the dead king's Opening of the Mouth and seals his tomb. The rite outweighs birth order, as it did for Ay at Tutankhamun's tomb. The long embalming season between death and burial is therefore the real interregnum. Whoever holds the body, the embalmers and the tomb holds the strongest claim. A rival who arrives later can only reverse it by force and by erasing his predecessor's memory, as Horemheb did to Ay. The custom is public and sacred, and everyone at court knows the stakes.
 

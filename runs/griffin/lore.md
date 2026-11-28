@@ -2,7 +2,7 @@
 
 ## Summary
 - The griffin is a real, natural animal in this world. It is flightless and wingless: a large cat in body and build, with a raptor's head and beak and an upright crest.
-- It was never magical, never ridden, and never touched by purple.
+- It was never magical, never ridden, and never touched by Rylit.
 - It once ranged widely. Men harnessed it for war and for chariot-pulling, and it was the guardian animal of the Minoan palaces.
 - By 1160 most people believe it is extinct. The Throne Room paintings at Knossos and a few old objects are taken to be its only remaining traces.
 - In fact a remnant survives in the high country of Mount Ida on Crete, and perhaps elsewhere. Drought-driven hunger is now pushing it down toward people.
@@ -18,7 +18,7 @@ Nothing in this document contradicts prehistory canon. Four points of contact ar
 ## The animal
 
 ### Settled
-- **Nature:** an ordinary animal of flesh and appetite, like a lion or a vulture. No purple is involved in its biology, lifespan or senses.
+- **Nature:** an ordinary animal of flesh and appetite, like a lion or a vulture. No Rylit is involved in its biology, lifespan or senses.
 - **Build:** a big cat in body, gait and behavior: lion-bodied and heavy-shouldered. The head and beak are those of a carrion raptor. It has an upright crest, like the Throne Room griffins.
 - **No wings, no flight.** Its head is light for its size because it is built like a bird's, and its body has a big cat's power. That combination lets it **leap farther than any lion**: across ravines, from ledge to ledge, and onto walls.
 - **Size:** a grown griffin is the size of a **cave lion**, larger than any lion living in 1160.
@@ -129,7 +129,7 @@ Nothing in this document contradicts prehistory canon. Four points of contact ar
   - The bond grows through daily handling and Jon's voice, in the manner of eagle-hunters, adapted to an animal that is more cat than bird.
   - Early in the journey the griffin is a mouth to feed and a danger to everyone near it. It becomes a real ally only as it grows.
 - **Jon's alone.** No one else ever wins its trust: not refugees, not the Medjay farm boy, not family.
-- **Never ridden, never dosed.** The griffin is not a mount and not a weapon of the purple.
+- **Never ridden, never dosed.** The griffin is not a mount and not a weapon of the Rylit.
 
 ### The finding (proposed)
 - **Age and size at finding:**
@@ -194,7 +194,7 @@ Nothing in this document contradicts prehistory canon. Four points of contact ar
 - Where exactly is it found: a gorge den on Ida, a high cave, or the deep levels under the Knossos ruins?
 - Do the Sherden on Crete already know that griffins survive on Ida, and have they kept it secret?
 - Does the finding take place during the Minotaur trial, or on a separate exercise?
-- Is the fear-trigger in the Bucephalus moment the Sherden's horned helmets, the smell of purple-worked bronze, or something else?
+- Is the fear-trigger in the Bucephalus moment the Sherden's horned helmets, the smell of Rylit-worked bronze, or something else?
 - Who killed the parents: Sherden recruits, villagers, raiders or the Drought's beasts?
 - Does a Sherden-born recruit die in the den, giving Jon's story a death that parallels the one in Aegon's?
 - Was the ancient war of men and griffins against the Cyclopes the event that drove the Cyclopes out of the palaces?
@@ -222,6 +222,6 @@ Nothing in this document contradicts prehistory canon. Four points of contact ar
 - Isis learns of the griffin and wants it for Tyre's war, and Jon resists her for the same reasons he is like her.
 - Jon brings a living *srf* to Pi-Ramesses, built beside griffin-painted Avaris. It evokes Ahmose's griffin axe and the expulsion of foreign rulers, and it arrives just as an Assyrian princess sits beside the throne.
 - Egyptian priests insist on verifying the animal, Apis-fashion, which makes the temples kingmakers.
-- Someone tries to dose the griffin with purple to make a war-beast of it, and the natural animal suffers for it.
+- Someone tries to dose the griffin with Rylit to make a war-beast of it, and the natural animal suffers for it.
 - A full-grown griffin draws a war chariot for the first time in centuries.
 - At the end of the arc, Jon sets the griffin free, as the eagle-hunter does, and hides so it will not follow him home.
