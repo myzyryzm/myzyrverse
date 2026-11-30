@@ -39,6 +39,8 @@ export const api = {
     researchers: string[]; target_event_id: string; models: Record<string, string>;
     /** design runs: an existing entity's id, or a new entity */
     entity_id?: string; entity?: Partial<EntityDraft>;
+    /** design runs: the image stages to run after the spec (sketch, concept); empty = text only */
+    image_stages?: string[];
   }) => req<RunMeta>("POST", "/runs", body),
   deleteRun: (id: string) => req("DELETE", `/runs/${enc(id)}`),
   runState: (id: string) => req<RunState>("GET", `/runs/${enc(id)}/state`),
@@ -47,7 +49,8 @@ export const api = {
     req("POST", `/runs/${enc(id)}/resume`, { edits, models }),
   retry: (id: string) => req("POST", `/runs/${enc(id)}/retry`),
   cancel: (id: string) => req("POST", `/runs/${enc(id)}/cancel`),
-  regenerate: (id: string, notes: string) => req("POST", `/runs/${enc(id)}/regenerate`, { notes }),
+  /** `back` (image gate only): return to the spec or style guide instead of writing a new prompt. */
+  regenerate: (id: string, notes: string, back = false) => req("POST", `/runs/${enc(id)}/regenerate`, { notes, back }),
   revert: (id: string) => req<{ warnings: string[] }>("POST", `/runs/${enc(id)}/revert`),
   restore: (id: string) => req("POST", `/runs/${enc(id)}/restore`),
   adoptLore: (id: string, file: string) => req<RunMeta>("POST", `/runs/${enc(id)}/adopt`, { file }),

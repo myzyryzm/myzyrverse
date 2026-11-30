@@ -9,6 +9,7 @@ import Sandbox from "./components/Sandbox";
 import Timeline from "./components/Timeline";
 import type { AppConfig, NewRunPrefill, RunMeta, RunState } from "./types";
 import { errMsg } from "./util";
+import { pruneUnsent, saveUnsent } from "./unsent";
 
 export default function App() {
   const [config, setConfig] = useState<AppConfig | null>(null);
@@ -27,7 +28,14 @@ export default function App() {
   const gateEdits = useRef<() => Record<string, unknown>>(() => ({}));
   const registerEdits = useCallback((fn: () => Record<string, unknown>) => { gateEdits.current = fn; }, []);
   const hasUnsavedEdits = useCallback(() => Object.keys(gateEdits.current()).length > 0, []);
-  const onCommandChanged = useCallback(() => setEpoch((e) => e + 1), []);
+  const openRun = useRef(runState);
+  openRun.current = runState;
+  const onCommandChanged = useCallback(() => {
+    // The open run's unsent edits go with the remount (the command bar warned about this); other runs'
+    // saved edits are dropped on their own if the command changed that run.
+    if (openRun.current) saveUnsent(openRun.current, null);
+    setEpoch((e) => e + 1);
+  }, []);
 
   const bump = useCallback(() => setVersion((v) => v + 1), []);
   const notify = useCallback((msg: string) => {
@@ -40,7 +48,7 @@ export default function App() {
   }, [notify]);
 
   useEffect(() => {
-    api.runs().then(setRuns).catch((e) => notify(errMsg(e)));
+    api.runs().then((r) => { setRuns(r); pruneUnsent(r.map((m) => m.id)); }).catch((e) => notify(errMsg(e)));
   }, [version, notify]);
 
   const refreshRun = useCallback(async () => {
@@ -117,7 +125,8 @@ export default function App() {
                                                  brief: `Plan the path to: ${ev.title}\n\n${ev.description}` })} />
         </section>
         <section className="col sandbox">
-          <Sandbox key={`${selected ?? "none"}:${epoch}`} runState={runState} registerEdits={registerEdits} act={act} />
+          {/* Keyed on the run whose state is loaded (not the one just picked), so a fresh Sandbox always starts from its own run. */}
+          <Sandbox key={`${runState?.meta.id ?? "none"}:${epoch}`} runState={runState} registerEdits={registerEdits} act={act} />
         </section>
         <section className="col deck">
           <ControlDeck config={config} runs={runs} selected={selected} onSelect={setSelected}

@@ -316,6 +316,20 @@ def _visual_fold(exclude_run: str | None = None) -> dict:
             "assets": {k: v for k, v in assets.items() if v.get("ref_id") in ents}}
 
 
+def _entity_images(entity_id: str, spec_hash: str, assets: dict[str, dict]) -> list[dict]:
+    """An entity's pictures in canon, newest design run first. The latest run's images of a role are the
+    current ones; earlier runs' are superseded. `stale` is derived, never stored: the image was made
+    from a spec (its own or an inherited one) that has changed since."""
+    mine = [a for a in assets.values() if a.get("ref_id") == entity_id and a.get("role") != "style_sample"]
+    latest: dict[str, str] = {}
+    for a in mine:  # the fold is in commit order, so the last run seen per role is the newest
+        latest[a.get("role") or ""] = a["run_id"]
+    return [{"asset_id": a["asset_id"], "role": a.get("role") or "", "run_id": a["run_id"],
+             "superseded": latest[a.get("role") or ""] != a["run_id"],
+             "stale": bool((a.get("depicts") or {}).get("spec_hash")) and a["depicts"]["spec_hash"] != spec_hash}
+            for a in reversed(mine)]
+
+
 def entities(exclude_run: str | None = None) -> list[dict]:
     """Every entity with its own spec (or None), its resolved spec and that spec's hash; a style entity
     also carries its guide (`style`, with the sample asset ids that are still in canon)."""
@@ -326,9 +340,10 @@ def entities(exclude_run: str | None = None) -> list[dict]:
         resolved = visual.resolve(eid, ents, specs)
         own = specs.get(eid)
         guide = styles.get(eid)
+        h = visual.spec_hash(resolved)
         out.append({**e, "spec": {k: v for k, v in own.items() if k != "source_run"} if own else None,
                     "spec_run": own["source_run"] if own else None,
-                    "resolved": resolved, "spec_hash": visual.spec_hash(resolved),
+                    "resolved": resolved, "spec_hash": h, "images": _entity_images(eid, h, fold["assets"]),
                     "style": {**guide, "samples": [s for s in guide["samples"] if s in fold["assets"]]} if guide else None})
     return out
 

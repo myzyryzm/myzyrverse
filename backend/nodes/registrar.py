@@ -1,6 +1,7 @@
 """Registrar: turns a design or style run's approved result into ledger rows. Code only, no LLM.
 
-Design runs: the entity and its visual spec. Style runs: the style entity, its guide and one
+Design runs: the entity, its visual spec and one `asset` row per image picked at the last image
+stage (the locked concept). Style runs: the style entity, its guide and one
 `asset` row per picked sample. The archivist is not used for these runs: restating a structured
 spec as free-text lore would give canon two records of the same look. The author can still add
 lore, questions or hooks at the ledger gate by hand.
@@ -26,7 +27,12 @@ async def registrar(state: RunState) -> dict:
         summary = guide["summary"] or f"Style guide for {entity['name']}."
     else:
         spec = visual.clean_spec(state.get("visual_spec"))
-        rows = visual.ledger_rows(entity, spec, known.get(entity["id"]))
+        # The picks of the last image stage go to canon with the spec: the locked concept, or the chosen
+        # sketches when the run stopped at sketches.
+        stages = state.get("image_stages") or []
+        images = _picked(state, stages[-1]) if stages else []
+        resolved = visual.resolve_draft(entity, spec, list(known.values()))
+        rows = visual.ledger_rows(entity, spec, known.get(entity["id"]), images, visual.spec_hash(resolved))
         summary = spec["summary"] or f"Visual spec for {entity['name']}."
     logbus.log(state.get("run_id"), f"registrar: {len(rows)} ledger row(s) for {entity['id']}")
     return {

@@ -32,11 +32,27 @@ ASPECTS = ("1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:
 # literally ("museum painting" gave a framed canvas with a plaque), so the clause names what not to add.
 NO_EXTRAS = ("No frame, border, canvas edge, mount, plaque, caption, signature, watermark, logo or any "
              "lettering anywhere in the image.")
+# A design image shows the subject alone so the design can be judged: nothing else in the frame. Phase 0:
+# "concept sketch" came back as a pencil drawing, so the clause says how it is rendered.
+DESIGN_FORMAT = ("The subject alone, shown whole with nothing cropped, in three-quarter view, standing or resting "
+                 "naturally, centred, against a plain, even light-grey background with a soft contact shadow under it. "
+                 "Even neutral daylight, no dramatic lighting. Rendered realistically in full colour with true "
+                 f"materials, not as a drawing or sketch on paper. No scenery, no other figures or objects. {NO_EXTRAS}")
 STAGES: dict[str, dict] = {
     "sample": {"role": "style_sample", "tier": "premium", "n": 2, "size": "1K", "aspect": "4:3",
                "label": "Style samples",
                "format": f"One finished image that fills the whole frame edge to edge. {NO_EXTRAS}"},
+    # Design runs. Sketches are cheap and several, to choose a design from; the concept is the one
+    # premium image of the chosen design that goes to canon with the spec.
+    "sketch": {"role": "sketch", "tier": "mid", "n": config.SKETCH_BATCH, "size": "1K", "aspect": "3:4",
+               "label": "Concept sketches", "format": DESIGN_FORMAT},
+    "concept": {"role": "concept", "tier": "premium", "n": 1, "size": "2K", "aspect": "3:4",
+                "label": "Locked concept", "format": DESIGN_FORMAT},
 }
+# The stages each visual run type may run, in order. Kits and marks are text canon only: there is no one
+# figure to draw.
+DESIGN_STAGES = ("sketch", "concept")
+DESIGN_IMAGE_TYPES = ("archetype", "character", "creature", "item")
 
 
 @dataclass

@@ -21,10 +21,13 @@ from ..state import PENDING_RESEARCH_EDIT, PENDING_RESEARCH_REVIEW, RunState
 from .common import build_prompt, call, system_prompt, usage
 
 TASKS = {
-    "antiquarian": "Research the Bronze Age grounding the author needs for this brief. Check the local source folder first, then the web.",
-    "historian": "Find the strongest historical analogues from any era for this brief and show how each could be transformed into this universe.",
-    "mythographer": "Find the most useful analogues from fiction, myth and drama for this brief and show how to transform or subvert them.",
-    "psychologist": "Map the inner lives and frictions of the characters this brief touches.",
+    "antiquarian": ("Research the Bronze Age grounding the author needs for this brief, in the period and places it is "
+                    "about. Check the local source folder first, then the web."),
+    "historian": ("Find the historical analogues from any era that best help build out what this brief describes or "
+                  "leaves open, and show how each one's mechanics could work in this universe."),
+    "mythographer": ("Find the analogues from fiction, myth and drama that best help develop what this brief describes "
+                     "or leaves open, and show how to make each this world's own."),
+    "psychologist": "Map the inner lives and frictions of the characters, or the groups, this brief names.",
 }
 
 LABELS = {

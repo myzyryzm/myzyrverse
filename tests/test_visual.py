@@ -237,7 +237,9 @@ def _finish(client, run_id, spec_patch=None):
 def test_design_flow_over_http(client):
     new_kit = {"type": "kit", "name": "Sherden"}
     assert "needs an entity" in _design(client, "design-x").text
-    assert "image stages are not available" in _design(client, "design-x", new_kit, image_stages=["sketch"]).text
+    assert "text canon only" in _design(client, "design-x", new_kit, image_stages=["sketch"]).text
+    assert "unknown image stages" in _design(client, "design-x", {"type": "archetype", "name": "A"},
+                                             image_stages=["turnaround"]).text
     assert "unknown parent" in _design(client, "design-x", {**ARCH, "id": ""}).text
 
     r = _design(client, "design-kit", new_kit)

@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from backend import app as app_module
-from backend import assets, commands, config, imagegen, lore, metrics, runs
+from backend import assets, commands, config, imagegen, lore, metrics, runs, visual
 from backend.nodes import image_gen as image_gen_node
 from backend.nodes.common import render_canon
 
@@ -262,3 +262,94 @@ def test_caps_refuse_actions_and_stop_generation(client, monkeypatch):
     client.post("/api/runs/style-baroque/regenerate", json={"notes": ""})
     s = _wait(client, "style-baroque")
     assert "MAX_IMAGES_PER_RUN" in s["values"]["image_notice"] and s["values"]["image_count"] == 2
+
+
+# ---------------- the design run with image stages ----------------
+
+def test_design_run_sketches_then_concept_then_commits_the_concept_with_the_spec(client):
+    kit = {"id": "kit-sherden", "type": "kit", "name": "Sherden", "aliases": [], "parents": [], "marks": [], "of": ""}
+    runs.create_run(run_id="design-kit", run_type="design", title="kit", brief="b",
+                    extra={"entity_id": kit["id"], "entity_draft": kit, "image_stages": []})
+    rows = visual.ledger_rows(kit, {"palette": [{"name": "KIT RED", "hex": "#aa0000", "where": "cloak"}],
+                                    "avoid": ["KIT AVOID"]}, None)
+    runs.write_ledger("design-kit", [{**r, "id": f"design-kit-{i}"} for i, r in enumerate(rows, 1)])
+    runs.update_meta("design-kit", status="committed", committed_at="2026-01-01T00:00:01+00:00")
+
+    r = client.post("/api/runs", json={"id": "design-arch", "type": "design", "brief": "b", "researchers": [],
+                                       "entity": {"type": "archetype", "name": "Sherden guard", "parents": ["kit-sherden"]},
+                                       "image_stages": ["concept", "sketch"]})
+    assert r.status_code == 200, r.text
+    assert r.json()["image_stages"] == ["sketch", "concept"]  # always in pipeline order
+    client.post("/api/runs/design-arch/start")
+    s = _wait(client, "design-arch")
+    assert s["next"] == ["human_gate_outline"] and s["next_nodes"] == ["art_director"]
+    client.post("/api/runs/design-arch/resume", json={"edits": {"visual_spec": {**s["values"]["visual_spec"], "build": "MY BUILD"}}})
+    s = _wait(client, "design-arch")
+
+    # sketches: the mid tier, several, from the resolved spec (the kit's palette and avoid list included)
+    assert s["next"] == ["human_gate_image"] and s["values"]["image_stage"] == "sketch"
+    assert s["next_nodes"] == ["art_director"]  # the concept stage follows
+    v = s["values"]
+    sketches = _ok(s, "sketch")
+    assert len(sketches) == config.SKETCH_BATCH and {c["tier"] for c in v["image_candidates"]} == {"mid"}
+    assert "MY BUILD" in v["image_prompt"] and "KIT RED" in v["image_prompt"]
+    assert "plain, even light-grey background" in v["image_prompt"]
+    assert "KIT AVOID" in v["image_prompt"] and "Roman segmented armour" in v["image_prompt"]
+
+    # back to the spec from the image gate: no LLM call, the spec as approved, the sketches kept
+    client.post("/api/runs/design-arch/regenerate", json={"notes": "", "back": True})
+    s = _wait(client, "design-arch")
+    assert s["next"] == ["human_gate_outline"] and s["values"]["visual_spec"]["build"] == "MY BUILD"
+    client.post("/api/runs/design-arch/resume",
+                json={"edits": {"visual_spec": {**s["values"]["visual_spec"], "build": "NEW BUILD"}}})
+    s = _wait(client, "design-arch")
+    assert s["values"]["image_stage"] == "sketch" and "NEW BUILD" in s["values"]["image_prompt"]
+    again = s["values"]["image_fresh"]
+    assert len(again) == config.SKETCH_BATCH and set(sketches) <= set(_ok(s, "sketch"))
+
+    # an edit of one sketch, then pick it: the concept is made from the pick, on the premium tier
+    s = _act(client, "design-arch", op="edit", assets=[again[0]], instruction="longer horns")
+    pick = s["values"]["image_fresh"][0]
+    client.post("/api/runs/design-arch/resume", json={"edits": {"image_selection": [pick]}})
+    s = _wait(client, "design-arch")
+    assert s["next"] == ["human_gate_image"] and s["values"]["image_stage"] == "concept" and s["next_nodes"] == []
+    concept = _ok(s, "concept")
+    assert len(concept) == 1
+    rec = client.get(f"/api/assets/{concept[0]}/record").json()
+    assert rec["tier"] == "premium" and rec["role"] == "concept" and rec["parents"] == [pick]
+    assert rec["references"][0]["as"] == "subject" and "finished version of the design" in rec["prompt"]
+    assert rec["entity_id"] == "arch-sherden-guard" and rec["params"]["size"] == "2K"
+
+    client.post("/api/runs/design-arch/resume", json={"edits": {"image_selection": concept}})
+    s = _wait(client, "design-arch")
+    assert s["next"] == ["human_gate_ledger"]
+    rows = s["values"]["proposed_ledger"]
+    assert [r["kind"] for r in rows] == ["entity", "visual_spec", "asset"]
+    assert rows[2]["data"]["asset_id"] == concept[0] and rows[2]["data"]["role"] == "concept"
+    # a concept can't be kept without the spec it shows
+    bad = [dict(r, accepted=r["kind"] != "visual_spec") for r in rows]
+    assert "keep the spec or style guide" in client.post("/api/runs/design-arch/resume",
+                                                         json={"edits": {"proposed_ledger": bad}}).text
+    client.post("/api/runs/design-arch/resume", json={"edits": {}})
+    s = _wait(client, "design-arch")
+    assert s["values"]["review_status"] == "COMMITTED"
+    assert sorted(p.name for p in (runs.run_dir("design-arch") / "assets").iterdir()) == [f"{concept[0]}.jpg", f"{concept[0]}.json"]
+
+    # canon: the entity carries its concept, current and not stale
+    arch = {e["id"]: e for e in client.get("/api/lore/entities").json()}["arch-sherden-guard"]
+    assert arch["images"] == [{"asset_id": concept[0], "role": "concept", "run_id": "design-arch",
+                               "superseded": False, "stale": False}]
+    assert rows[2]["data"]["depicts"]["spec_hash"] == arch["spec_hash"]
+
+    # the kit's palette changes: the concept, made from the old one, is stale
+    runs.create_run(run_id="design-kit-2", run_type="design", title="kit", brief="b",
+                    extra={"entity_id": kit["id"], "entity_draft": kit, "image_stages": []})
+    rows2 = visual.ledger_rows(kit, {"palette": [{"name": "KIT BLUE", "hex": "#0000aa", "where": "cloak"}]}, kit)
+    runs.write_ledger("design-kit-2", [{**r, "id": f"design-kit-2-{i}"} for i, r in enumerate(rows2, 1)])
+    runs.update_meta("design-kit-2", status="committed", committed_at="2026-12-31T00:00:01+00:00")
+    arch = {e["id"]: e for e in client.get("/api/lore/entities").json()}["arch-sherden-guard"]
+    assert arch["images"][0]["stale"] is True
+
+    # reverting the design run takes its picture out of canon with its spec
+    client.post("/api/runs/design-arch/revert")
+    assert "arch-sherden-guard" not in {e["id"] for e in client.get("/api/lore/entities").json()}

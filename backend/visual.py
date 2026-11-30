@@ -261,6 +261,18 @@ def resolve(entity_id: str, known: dict[str, dict], specs: dict[str, dict]) -> d
     return out
 
 
+def resolve_draft(entity: dict, spec: dict, visuals: list[dict]) -> dict:
+    """A run's draft entity resolved against canon: what its parents and marks establish, then its own
+    spec as it stands in the run. `visuals` is canon's entity list (lore.entities()). This is what an
+    image of the entity must show, and what its images' spec_hash is taken from."""
+    entity = clean_entity(entity)
+    known = {e["id"]: e for e in visuals if e.get("type") != "style"}
+    specs = {k: v["spec"] for k, v in known.items() if v.get("spec") and k != entity["id"]}
+    specs[entity["id"]] = clean_spec(spec)
+    parents = [p for p in entity["parents"] if p in known]
+    return resolve(entity["id"], {**known, entity["id"]: {**entity, "parents": parents}}, specs)
+
+
 # ---------------- rendering ----------------
 
 def render_spec(spec: Any, *, heading: str | None = None) -> str:
@@ -401,8 +413,11 @@ def style_rows(entity: dict, guide: dict, samples: list[dict], existing: dict | 
 
 # ---------------- ledger rows ----------------
 
-def ledger_rows(entity: dict, spec: dict, existing: dict | None) -> list[dict]:
-    """The rows a design run commits: the entity (when new or changed) and its spec, ticked by default.
+def ledger_rows(entity: dict, spec: dict, existing: dict | None, images: list[dict] | None = None,
+                depicts_hash: str = "") -> list[dict]:
+    """The rows a design run commits: the entity (when new or changed), its spec, and one asset row per
+    picked image (`images`: their sidecars), all ticked by default. `depicts_hash` is the hash of the
+    resolved spec the images show, so a later change to the spec or a parent's flags them stale.
 
     Built in code rather than by the archivist so the approved spec reaches canon exactly as approved.
     """
@@ -419,4 +434,7 @@ def ledger_rows(entity: dict, spec: dict, existing: dict | None) -> list[dict]:
                  "detail": spec["summary"] or f"Visual spec for {entity['name']}", "ref_id": entity["id"],
                  "characters": [], "confidence": "high", "source": "ai", "accepted": True,
                  "data": {**spec, "entity_id": entity["id"], "variant": "base", "spec_hash": spec_hash(spec)}})
+    rows += [asset_row(rec, ref_id=entity["id"], name=entity["name"],
+                       depicts={"spec_hash": depicts_hash or spec_hash(spec), "style_hash": ""})
+             for rec in images or []]
     return rows

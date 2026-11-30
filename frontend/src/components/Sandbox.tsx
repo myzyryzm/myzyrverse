@@ -10,6 +10,7 @@ import SpecEditor, { asSpec, useEntities } from "./SpecEditor";
 import StyleGuideEditor, { asStyle } from "./StyleGuideEditor";
 import ImageReview from "./ImageReview";
 import { QuestionsContext, useQuestionMap } from "../questions";
+import { loadUnsent, saveUnsent } from "../unsent";
 
 type TextField = "research_notes" | "chapter_outline" | "lore_doc" | "draft_prose" | "critique_notes" | "summary"
   | "author_research_notes";
@@ -43,6 +44,19 @@ const OUTLINE_FIELD: Partial<Record<RunType, EditableField>> = {
   plan_arc: "arc_plan", lore: "lore_doc", design: "visual_spec", style: "style_guide",
 };
 
+/** The gate edits not yet sent with Resume. Saved per run (see unsent.ts) so switching runs doesn't lose them. */
+interface Unsent {
+  drafts: Partial<Record<TextField, string>>;
+  ledger: LedgerEntry[] | null;
+  arcPlan: ArcPlan | null;
+  spec: VisualSpec | null;
+  guide: StyleGuide | null;
+  selection: string[] | null;
+  entityDraft: EntityDraft | null;
+  chars: string | null;
+  proposals: Proposal[] | null;
+}
+
 interface Props {
   runState: RunState | null;
   registerEdits: (fn: () => Record<string, unknown>) => void;
@@ -58,18 +72,20 @@ export default function Sandbox({ runState, registerEdits, act }: Props) {
     : undefined;
   const canAdopt = runType === "lore" && (gate === "human_gate_ledger" || runState?.meta.status === "committed");
 
-  const [drafts, setDrafts] = useState<Partial<Record<TextField, string>>>({});
-  const [ledger, setLedger] = useState<LedgerEntry[] | null>(null);
-  const [arcPlan, setArcPlan] = useState<ArcPlan | null>(null);
-  const [spec, setSpec] = useState<VisualSpec | null>(null);
-  const [guide, setGuide] = useState<StyleGuide | null>(null);
-  const [selection, setSelection] = useState<string[] | null>(null);
-  const [entityDraft, setEntityDraft] = useState<EntityDraft | null>(null);
+  // Start from the edits left unsent the last time this run was open (App remounts this per run).
+  const [saved] = useState(() => loadUnsent<Unsent>(runState));
+  const [drafts, setDrafts] = useState<Unsent["drafts"]>(saved.drafts ?? {});
+  const [ledger, setLedger] = useState<LedgerEntry[] | null>(saved.ledger ?? null);
+  const [arcPlan, setArcPlan] = useState<ArcPlan | null>(saved.arcPlan ?? null);
+  const [spec, setSpec] = useState<VisualSpec | null>(saved.spec ?? null);
+  const [guide, setGuide] = useState<StyleGuide | null>(saved.guide ?? null);
+  const [selection, setSelection] = useState<string[] | null>(saved.selection ?? null);
+  const [entityDraft, setEntityDraft] = useState<EntityDraft | null>(saved.entityDraft ?? null);
   // The visual canon, for a design run's parents and marks; refetched when the run moves.
   const entities = useEntities([runType === "design", runState?.meta.status, runState?.running]);
-  const [chars, setChars] = useState<string | null>(null);
+  const [chars, setChars] = useState<string | null>(saved.chars ?? null);
   const [tab, setTab] = useState<TabId | null>(null);
-  const [proposals, setProposals] = useState<Proposal[] | null>(null);
+  const [proposals, setProposals] = useState<Proposal[] | null>(saved.proposals ?? null);
   const [reviewAt, setReviewAt] = useState<number | null>(null);
   const [ledgerGroup, setLedgerGroup] = useState<string | null>(null);
   const [flashSrc, setFlashSrc] = useState<number | null>(null);
@@ -92,6 +108,14 @@ export default function Sandbox({ runState, registerEdits, act }: Props) {
       setLedgerGroup(null);
     }
   }, [runState?.running]);
+
+  // Keep the unsent edits in the browser as they are made; forget them once there are none or the run moves on.
+  useEffect(() => {
+    if (!runState) return;
+    const unsent: Unsent = { drafts, ledger, arcPlan, spec, guide, selection, entityDraft, chars, proposals };
+    const any = Object.values(unsent).some((x) => x !== null && (Array.isArray(x) || typeof x !== "object" || Object.keys(x).length > 0));
+    saveUnsent(runState, any ? unsent : null);
+  }, [runState, drafts, ledger, arcPlan, spec, guide, selection, entityDraft, chars, proposals]);
 
   useEffect(() => {
     if (editable) setTab(editable);

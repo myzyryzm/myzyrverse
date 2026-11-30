@@ -149,12 +149,15 @@ def render_run(state: RunState) -> str:
     if state.get("run_type") == "design" and state.get("entity_draft"):
         e = state["entity_draft"]
         lines.append(f"- designs: {e.get('name')} ({visual.TYPE_LABELS.get(e.get('type'), e.get('type'))}, {e.get('id')})")
-    lines += ["", "## Author's brief", state.get("brief") or "(no brief)"]
+    # Tagged, so the brief can't blur into the canon's own headings, and labelled with its authority
+    # (canon_rules: notes > brief > canon > history).
+    lines += ["", "## Author's brief (the author's instructions for this run: what it states is settled, even where it changes canon)",
+              "<brief>", (state.get("brief") or "").strip() or "(no brief)", "</brief>"]
     return "\n".join(lines)
 
 
 def build_prompt(state: RunState, *sections: tuple[str, str], task: str) -> str:
-    parts = [render_canon(state.get("canon") or {}), render_run(state)]
+    parts = [f"<canon>\n{render_canon(state.get('canon') or {})}\n</canon>", render_run(state)]
     for title, body in sections:
         if body and body.strip():
             parts.append(f"# {title}\n\n{body.strip()}")

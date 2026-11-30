@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { api } from "../api";
+import { api, assetUrl } from "../api";
 import type { Entity, Hook, LedgerEntry, OpenQuestion } from "../types";
 import { errMsg } from "../util";
 import { SpecView } from "./SpecEditor";
@@ -116,6 +116,18 @@ export default function CanonBrowser({ initial, onClose, notify }: Props) {
             {e.type === "style"
               ? e.style ? <StyleView guide={e.style} samples={e.style.samples} /> : <p className="muted small-text">No guide yet.</p>
               : e.spec ? <SpecView spec={{ ...e.resolved, summary: e.spec.summary }} /> : <p className="muted small-text">No spec yet.</p>}
+            {/* Its pictures in canon: the current ones only; a stale one was made from a spec that has changed since. */}
+            {(e.images ?? []).some((i) => !i.superseded) && (
+              <div className="thumb-row">
+                {e.images.filter((i) => !i.superseded).map((i) => (
+                  <a key={i.asset_id} href={assetUrl(i.asset_id, "full")} target="_blank" rel="noreferrer"
+                     title={`${i.role} ${i.asset_id}${i.stale ? " (stale: the spec changed after this was made)" : ""}`}>
+                    <img src={assetUrl(i.asset_id)} alt={`${i.role} of ${e.name}`} loading="lazy" />
+                    {i.stale && <span className="tag warn-text">stale</span>}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         ),
       }));

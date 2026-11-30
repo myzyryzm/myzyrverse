@@ -1,0 +1,313 @@
+[
+  {
+    "id": "historian-1",
+    "researcher": "historian",
+    "kind": "plot",
+    "title": "Wolves in the bearers' line",
+    "pitch": "",
+    "affects": [
+      "100 Year Famine",
+      "Old Kingdom Egypt",
+      "Akkadian Empire",
+      "Great Arabia",
+      "drought walkers"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The summit meets on Great Arabian ground under the hosts' sacred terms. Each delegation may bring a fixed number of attendants, and every man is searched for bronze at the landing. The drought walkers pass the search because they carry no weapons: they come in the Egyptian train as oarsmen, bearers and litter-men, and their bodies are the weapon. When the Egyptian envoy speaks a word agreed in advance, they attack outright in the council hall, as Hengist's men did at the unarmed council [28]. The Arabians' own custom works for Egypt, as the Citadel ceremony did for Muhammad Ali: the hall's doors are barred during sessions to keep the talks private, so the Akkadian delegation is shut in with the killers [29]. The massacre is only the opening move. Egyptian ships have been standing off the coast, and they move on the Arabian murex beds the same night, the way the Narvik landings followed the decision to secure the ore [32].",
+        "refs": [
+          28,
+          29,
+          32
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does one Akkadian or Arabian survive the hall, like the rider at the back of the Citadel procession, and whose account of the summit survives to 1160?",
+        "answer": "akkadians are dead you fucking dipshit"
+      },
+      {
+        "q": "Does Akkad believe the Arabian hosts were complicit, since their barred doors trapped its envoys?",
+        "answer": "fuck no that's a terrible fucking idea"
+      }
+    ],
+    "decision": "maybe",
+    "note": "i mean this isnt good but since you cant come up with any good ideas i might as well let this through",
+    "also_from": [
+      "antiquarian",
+      "mythographer"
+    ]
+  },
+  {
+    "id": "antiquarian-3",
+    "researcher": "antiquarian",
+    "kind": "characterization",
+    "title": "The node's cost without the ladder",
+    "pitch": "",
+    "affects": [
+      "Drought walkers",
+      "Arabian desert descendants",
+      "Nodes",
+      "Rylit"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "In canon, nodes link to one another permanently and pay for it with erasure of self, but only after a 10–14 year ladder of rising doses. The walkers got the same link in one injected flood. From then on they hear one another without pause, and every voice outside that chorus grows faint. They stop needing much water or sleep, then stop using their names, then stop speaking aloud to their Egyptian officers. Their turn on their makers is not a decision or a grievance. It is the day they no longer see any difference between an Egyptian, an Akkadian and an Arabian: all are people outside the link. Their Arabian descendants inherit a thin version of this: they endure on little water and have a faint link of their own.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is the walkers' link the same link the guild's nodes use, so that a node could in principle hear a walker's descendant?",
+        "answer": "no connection"
+      },
+      {
+        "q": "Did any walker keep a shred of self, and is that the line the desert descendants come from?",
+        "answer": "no they do not. no idea what the line desert blah blah blah this question is gonna be dropped cuz it's trash"
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "historian",
+      "mythographer",
+      "psychologist"
+    ]
+  },
+  {
+    "id": "antiquarian-1",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "A walker costs a shell-heap",
+    "pitch": "",
+    "affects": [
+      "100 Year Famine",
+      "Old Kingdom Egypt",
+      "Great Arabia",
+      "Rylit",
+      "Drought walkers"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Infusing a person takes the unsunned draw in amounts no dye vat ever needed. If dye already takes on the order of 12,000 snails for 1.5 g [4], one infused soldier uses a season's catch from an entire bed. Egypt's own Levantine beds could make only a few walkers. That is why taking Great Arabia's southern beds was the condition for a corps big enough to end Akkad. The Arabian yards were Al-Khor-style works: intertidal snail grounds, vats, and middens holding millions of crushed shells [2]. Egypt takes them intact, keeps the Arabian divers and vat-masters working under guard, and has scribes count shells and doses the way Merer counted stone loads [20].",
+        "refs": [
+          2,
+          4,
+          20
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "How many walkers could the Levantine beds make before the summit: a handful, or a few dozen?",
+        "answer": ""
+      },
+      {
+        "q": "Did the captured Arabian vat-masters' knowledge of the unsunned draw survive the war, and through whom?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "keep everything before \"The Arabian yards were Al-Khor-style works: intertidal snail grounds, vats, and middens holding millions of crushed shells 2. Egypt takes them intact, keeps the Arabian divers and vat-masters working under guard, and has scribes count shells and doses the way Merer counted stone loads 20.\"",
+    "also_from": []
+  },
+  {
+    "id": "historian-3",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "Egypt dries the land to starve them",
+    "pitch": "",
+    "affects": [
+      "Great Arabia",
+      "drought walkers",
+      "Old Kingdom Egypt",
+      "Arabian desert descendants",
+      "100 Year Famine"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The walkers can go much longer without water than ordinary men; their descendants' tolerance for less water comes from them. So Egypt cannot outlast them in dry country by ordinary pursuit. To drive them deep into Great Arabia, Egyptian generals destroy the water ahead of and around them: wells choked, cisterns broken, irrigation channels cut, date-gardens burned, and salt sown in the fields, as Ashurbanipal boasted of doing in Elam [38]. It is Timur in Sistan and the Huayuankou dikes on a national scale [35, 37]. The work is done just as the century's great drought takes hold [25], so the gardens never come back, and a lush land becomes a desert within a lifetime. The surviving Arabians name the soldiers 'drought walkers' because drought followed wherever they went. They never fully separate the monsters from the army that made the drought chasing them.",
+        "refs": [
+          25,
+          35,
+          37,
+          38
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Were the Arabian murex beds ruined in this war of denial, and is that why by 1160 the world's supply runs through Tyre's beds?",
+        "answer": "they are believed to be empty. "
+      },
+      {
+        "q": "Does any Egyptian record, true or garbled, admit that the wells were broken by Egypt's own hand?",
+        "answer": "maybe idk leave it open"
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-2",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "Egypt renames its own crime",
+    "pitch": "",
+    "affects": [
+      "Old Kingdom Egypt",
+      "The 100 Year Famine",
+      "Drought walkers"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Egypt's defining reflex is that it cannot hold the thought 'we made this.' Before the summit, the court tells itself this is the last war that will close the century. Arabia's halt is not neutrality but a ruling that Egypt must take the beds. Akkad is isfet, chaos, so breaking the truce restores ma'at rather than breaking it. When the walkers turn, the same reflex runs the other way: the court has no place in its story for a weapon that no longer knows it, so it moves the cause from its own workshops to the sky. 'Famine' is the name a guilty survivor gives: a hundred years of hunger that the gods sent and no one made. The origins fade into myth through Egypt's flinching as much as through time.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Replaces the in-world name 'Drought War' used in 'Cyclops War (ancient)', q-e0609000 and griffin-27.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is the renaming a deliberate act by a later Egyptian court, or a slow flinch in common speech that no one ordered?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-3",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "Arabia's clean hands were for sale",
+    "pitch": "",
+    "affects": [
+      "Great Arabia",
+      "Old Kingdom Egypt",
+      "Akkadian Empire",
+      "Arabian descendants"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Great Arabia truly wants peace, and for years it also sold murex to both sides of the arms race. Its peace and its profit were the same thing until the weapons made them different. The communities' lie is 'we only sell; what they make of it is theirs.' Because there is no throne, the halt has to be argued: the bed-holding coast grew rich on the race, while farmers inland, with no beds, gained nothing from it. The halt, when it comes, is real conscience, and it arrives late. Arabia's tragedy is that neutrality protected it only while it was needed, so its best act is the one that makes it a target. The guilt of having armed both sides may also be part of what the descendants inherit.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was the halt unanimous among the communities, or did some coastal beds keep selling to one side?",
+        "answer": ""
+      },
+      {
+        "q": "Did Akkad's survivors come to count Arabia as Egypt's accomplice, since Egypt reached the beds through Arabian ground?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-3",
+    "researcher": "mythographer",
+    "kind": "world",
+    "title": "Hospitality as the desert-born tether",
+    "pitch": "",
+    "affects": [
+      "Arabian desert descendants",
+      "Rylit guild",
+      "Nodes"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Among the descendants, the link the notes describe shows up unpredictably and works only between people who carry it. It needs no ladder, but it also has nothing to hold it in check. The desert peoples know what it once did to the men it came from: it pulled them toward each other and away from everyone else. So a link-bearer is bound to the unlinked by custom. They must share water with the stranger first, swear guest-oaths with unlinked kin, and be called by name aloud each day. Hospitality is their defence against the fade. It is also the exact reverse of the summit, where a host's oath was broken. The Fremen echo is shared water binding a people's awareness together [45], but here the water binds the linked to the unlinked, not to one another. To river peoples it looks like quaint desert courtesy. To the desert it is how a person stays a person.",
+        "refs": [
+          45
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Nodes ('formation' and 'nature and standing'): canon has the link coming only from the guild's 10–14-year ladder, and working only from node to node. This adds an inherited, untrained link outside the guild, as the author's note on the descendants implies. The guild's monopoly on processing the draw is unchanged.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Can a desert link-bearer hear or be heard by a guild node?",
+        "answer": "NO"
+      },
+      {
+        "q": "Does the guild know the desert link exists, and does it want it or fear it?",
+        "answer": "NO NO NO NO NO NO"
+      }
+    ],
+    "decision": "rejected",
+    "note": "u r a fucking idiot. i cant believe you fucked up this instruction so fucking badly",
+    "also_from": []
+  },
+  {
+    "id": "historian-2",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "They hear only each other",
+    "pitch": "",
+    "affects": [
+      "drought walkers",
+      "Old Kingdom Egypt",
+      "Arabian desert descendants",
+      "Rylit guild",
+      "Nodes"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The massive injected dose that makes a drought walker also opens a crude version of the link that guild nodes later use: every walker can hear every other walker. This is the same mechanism that makes them lose touch with humanity. With each fresh dose, the chorus of the other walkers grows louder, and human speech, kinship, pain and the faces of their own officers grow fainter. Today's nodes are 'a little elsewhere'; a walker ends entirely elsewhere. The loss is not a mutiny with a grievance behind it. Like the berserkers [34], they stop being safe to stand beside long before they turn. The first dead are their own handlers and camp-followers, and Egyptian law begins to treat a walker's handlers as answerable for him. Egypt, winning and holding the seized Arabian beds, keeps re-dosing them, and so speeds the loss. The link also explains how the Arabian descendants come to carry their node-like communication: it passed down with the blood.",
+        "refs": [
+          34
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Extends magic.md ('Massive injected doses cause physical transformation') and the Nodes entry (nodes link only to nodes, and the cost is erasure of self). It makes the walkers' link an early, unrefined form of the same faculty, with no change to existing canon.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "After they turn, do the walkers act as one mind through the link, or does each go alone into the dark?",
+        "answer": ""
+      },
+      {
+        "q": "Can a walker's link reach a guild-style mind or an Arabian descendant, or only other walkers?",
+        "answer": ""
+      }
+    ],
+    "decision": "maybe",
+    "note": "keep everything before \"The loss is not a mutiny with a grievance behind it. Like the berserkers 34, they stop being safe to stand beside long before they turn. The first dead are their own handlers and camp-followers, and Egyptian law begins to treat a walker's handlers as answerable for him. Egypt, winning and holding the seized Arabian beds, keeps re-dosing them, and so speeds the loss. The link also explains how the Arabian descendants come to carry their node-like communication: it passed down with the blood.\" "
+  }
+]

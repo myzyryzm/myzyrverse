@@ -64,6 +64,8 @@ export interface Entity extends EntityDraft {
   spec_run: string | null;
   resolved: VisualSpec;
   spec_hash: string;
+  /** Its committed pictures (the locked concept), newest run first. Stale: made from a spec that has since changed. */
+  images: { asset_id: string; role: string; run_id: string; superseded: boolean; stale: boolean }[];
   /** Style entities only, once a guide is committed. */
   style: CommittedStyle | null;
 }
@@ -303,6 +305,8 @@ export interface RunState {
   started: boolean;
   values: RunValues;
   next: string[];
+  /** Identifies the run's current state; it changes whenever the state does. Null before the run starts. */
+  checkpoint: string | null;
   /** LLM nodes that run after Start/Resume, until the next pause; empty while running. */
   next_nodes: string[];
   running: boolean;

@@ -132,7 +132,7 @@ def _fake(node: str, prompt: str, schema: dict | None) -> AgentResult:
             "avoid": ["painted frame or canvas edge", "signature"],
         })
     if node == "art_director":
-        stage = re.search(r"prompt for a (style sample|[a-z ]+?):", prompt)
+        stage = re.search(r"prompt for (?:a|the) ([a-z ]+?):", prompt)
         # The whole style guide or spec section, so a test can see that gate edits reached the prompt.
         doc = re.search(r"^#+ (?:Style guide|Visual spec)[^\n]*\n(.*?)(?=\n\n---\n\n|\Z)", prompt, flags=re.M | re.S)
         notes = re.search(r"^# Author's notes[^\n]*\n(.*?)(?=\n\n---\n\n|\Z)", prompt, flags=re.M | re.S)

@@ -23,14 +23,33 @@ TASKS = {
                "best. Take the subject from the brief; if it names none, choose a scene the visual canon and research "
                "describe well (figures in period dress and gear, in a place, doing something). Render it exactly as the "
                "style guide's treatment and direction say."),
+    "sketch": ("Write the prompt for the concept sketches of this entity: several candidate images the author picks a "
+               "design from. Show the subject alone and whole, exactly as the visual spec describes it: silhouette "
+               "first, then each component with its material and colour, top to bottom, then build and marks. Leave "
+               "nothing in the spec out and add nothing it doesn't say. No setting, no action, no lighting mood: the "
+               "format clause fixes the view, background and light."),
+    "concept": ("Write the prompt for the locked concept of this entity: the one finished image of the design, which "
+                "becomes its canonical picture. The sketches the author picked are attached to the image call, and "
+                "the image model is told to keep their design. Describe the subject alone and whole, exactly as the "
+                "visual spec describes it: silhouette first, then each component with its material and colour, top "
+                "to bottom, then build and marks. No setting, no action, no lighting mood: the format clause fixes "
+                "the view, background and light."),
 }
+# Stages built on the picks of the stage before: those images are sent with the call as references.
+BUILDS_ON = {"concept": "sketch"}
+
+
+def resolved_spec(state: RunState) -> dict:
+    """A design run's spec as an image must show it: what its parents and marks establish, then its own."""
+    return visual.resolve_draft(state.get("entity_draft") or {}, state.get("visual_spec") or {},
+                                (state.get("canon") or {}).get("visuals") or [])
 
 
 def avoid_list(state: RunState) -> list[str]:
     """What the image must not show: the style's avoid list, then (design runs) the entity's."""
     out = list(visual.clean_style(state.get("style_guide")).get("avoid") or [])
     if state.get("run_type") == "design":
-        out += visual.clean_spec(state.get("visual_spec")).get("avoid") or []
+        out += resolved_spec(state).get("avoid") or []
     return list(dict.fromkeys(out))
 
 
@@ -49,7 +68,7 @@ def stage_sections(state: RunState) -> list[tuple[str, str]]:
     elif state.get("visual_spec"):
         entity = state.get("entity_draft") or {}
         sections.append((f"Visual spec of {entity.get('name', 'the entity')} (depict exactly this)",
-                         visual.render_spec(state.get("visual_spec"))))
+                         visual.render_spec(resolved_spec(state))))
     sections.append(("Approved research", state.get("research_notes", "")))
     return sections
 
@@ -63,8 +82,12 @@ async def art_director(state: RunState) -> dict:
     text = (out.get("prompt") or result.text or "").strip()
     if not text:
         raise ValueError("the art director returned no prompt")
+    # A stage built on the one before sends that stage's picks as references (at most 6 a call).
+    usable = {c["id"] for c in state.get("image_candidates") or [] if c.get("status") == "ok"}
+    parents = [a for a in (state.get("image_picks") or {}).get(BUILDS_ON.get(stage, ""), []) if a in usable][:6]
     job = {"job_id": assets.next_job_id(state["run_id"], state), "op": "generate", "n": spec["n"], "tier": spec["tier"],
-           "parents": [], "instruction": "", "by": "art_director", "subject": (out.get("subject") or "").strip()}
-    logbus.log(state.get("run_id"), f"art_director: {stage} prompt written; queued {spec['n']} {spec['tier']} image(s)")
+           "parents": parents, "instruction": "", "by": "art_director", "subject": (out.get("subject") or "").strip()}
+    logbus.log(state.get("run_id"), f"art_director: {stage} prompt written; queued {spec['n']} {spec['tier']} image(s)"
+               + (f" from {', '.join(parents)}" if parents else ""))
     return {"image_prompt": compose(text, stage, avoid_list(state)), "image_jobs": [job], "image_fresh": [],
             "author_notes": "", "usage": usage("art_director", result)}

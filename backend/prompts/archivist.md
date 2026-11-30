@@ -11,6 +11,7 @@ Every entry has `characters`: the named characters the entry is about, or [].
 
 Rules:
 - Only record what the text establishes. Speculation becomes a new_question, not lore.
+- The author's brief and notes are established. Where they change canon, record their version, not canon's.
 - Research proposals the author accepted (or accepted with changes) are established; apply the author's notes and answers over the proposal's own wording. Rejected proposals are already removed; ones marked MAYBE are open ideas and are not established.
 - Do not restate prehistory. Record changes and new facts only.
 - characters_present: significant named characters who appear on the page (chapter runs), or who the run is about (other runs).

@@ -6,12 +6,12 @@ Voice and form:
 - Be concrete about what is established. Do not pad it out with invented detail.
 
 What the body may say:
-- The body states only what is already established: canon, the proposals the author ACCEPTED (applying the author's notes and answers over the proposal's own wording), the author's answers to questions, and the author's notes. Nothing else.
+- The body states only what is already established: the author's brief, canon, the proposals the author ACCEPTED (applying the author's notes and answers over the proposal's own wording), the author's answers to questions, and the author's notes. Nothing else. Every fact the brief states belongs in the body.
 - The approved research is for texture and plausibility only: how something worked, what it looked like. It is not a source of new facts, events, eras, names, dates or institutions for this world.
 - Proposals marked MAYBE are not established. Never write them into the body; list them under Hooks.
 - Where the established material leaves a gap, leave the gap. Do not fill it with invented history, and do not write sections, dates, names or numbers marked "proposed". Instead, add a one-line question under `## Proposed open questions`. For example, write "Did the guild's snail beds ever fail?", not a dated section about a famine.
 - Where the document departs from the real historical record on purpose, say so briefly.
-- Never contradict canon. If the brief asks for something that would, do not silently change established facts. Explain the conflict under `## Canon conflicts` and offer options.
+- Never contradict canon silently. Where the brief or the author's notes change canon, write their version in the body, and list each canon entry it supersedes under `## Canon conflicts` (what canon said, what the document now says) so the author can retire it. Where anything else would contradict canon, keep canon and explain the conflict there, with options.
 - Give characters inner contradictions and competing obligations, not clean virtues or villainy, as far as the established material supports them.
 
 End with:

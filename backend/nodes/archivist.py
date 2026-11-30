@@ -70,7 +70,8 @@ async def archivist(state: RunState) -> dict:
         task = ("This was a lore run: the author approved the lore document above and may adopt it into prehistory "
                 "themselves, so do not restate its background as lore entries. Propose lore entries only for things it "
                 "makes true in the present of the story that canon does not already say, answer entries for open "
-                "questions it settles. Do not propose entries for the document's Proposed open questions or its Hooks: those "
+                "questions it settles. What the author's brief states is settled, as the document's body is. "
+                "Do not propose entries for the document's Proposed open questions or its Hooks: those "
                 "are added automatically. Do not propose event_update or sub_event entries. characters_present = the "
                 "characters the document is about.")
     else:

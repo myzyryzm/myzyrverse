@@ -9,6 +9,9 @@ const RUN_TYPES: RunType[] = ["chapter", "research", "plan_arc", "lore", "design
 const VISUAL_RUNS: RunType[] = ["design", "style"];
 /** What a design run can create; styles come later from style runs. */
 const DESIGN_TYPES: EntityType[] = ["kit", "archetype", "mark", "character", "creature", "item"];
+/** Entity types a design run can draw: one subject to show. Kits and marks are text canon only. */
+const IMAGE_TYPES: EntityType[] = ["archetype", "character", "creature", "item"];
+const DESIGN_STAGES = ["sketch", "concept"];
 const NEW_ENTITY: EntityDraft = { id: "", type: "kit", name: "", aliases: [], parents: [], marks: [], of: "" };
 
 interface Props {
@@ -112,6 +115,9 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
   const idTaken = entities.some((e) => e.id === newId);
   const entityName = entityPick ? entities.find((e) => e.id === entityPick)?.name ?? ""
     : type === "style" ? styleName : newEntity.name;
+  const [makeImages, setMakeImages] = useState(true);
+  const designType = entityPick ? entities.find((e) => e.id === entityPick)?.type : newEntity.type;
+  const canImage = type === "design" && !!designType && IMAGE_TYPES.includes(designType);
   const setEntityType = (t: EntityType) => setNewEntity((e) => ({
     ...e, type: t, of: t === "item" ? e.of : "", ...(t === "mark" ? { parents: [], marks: [] } : {}),
   }));
@@ -141,6 +147,7 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
     const design = !visualRun ? {} : entityPick ? { entity_id: entityPick }
       : type === "style" ? { entity: { type: "style" as const, name: styleName.trim() } }
       : { entity: { ...newEntity, id: newId } };
+    if (type === "design") Object.assign(design, { image_stages: canImage && makeImages ? DESIGN_STAGES : [] });
     return act(() => api.createRun({ id, type, title, brief, pov: type === "chapter" ? pov : "", researchers,
                                      target_event_id: type === "plan_arc" ? targetEvent : "", models: chosen, ...design }),
                (meta) => onDone((meta as RunMeta).id));
@@ -169,7 +176,10 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
         {type === "research" && "Research only, then propose lore changes and answers. No prose. Use it for lore questions and backstories."}
         {type === "plan_arc" && "Propose the chain of milestones leading to a major event. Approved milestones become sub-events."}
         {type === "lore" && "Research → a lore document (backstory, profile, proposal) → lore ledger → commit. Adopt the approved document into prehistory with one click."}
-        {type === "design" && "Research → a visual spec (silhouette, palette, materials, parts, what to avoid) → ledger → commit. The spec becomes visual canon every agent reads. No images yet."}
+        {type === "design" && <>Research → a visual spec (silhouette, palette, materials, parts, what to avoid) → concept sketches you
+          pick, edit or remix → one locked concept made from your pick → ledger → commit. The spec and the concept become visual canon.
+          Sketches and the concept are paid image calls{config?.images ? ` (caps: ${usd(config.images.max_run_usd)} and ${config.images.max_images} images per run, ${usd(config.images.max_day_usd)} a day)` : ""}.
+          {config?.images.fake && " Images are faked right now: nothing is billed."}</>}
         {type === "style" && <>A style guide (treatment and direction) → sample images you pick, edit or remix → ledger → commit.
           Samples are paid image calls{config?.images ? ` (caps: ${usd(config.images.max_run_usd)} and ${config.images.max_images} images per run, ${usd(config.images.max_day_usd)} a day)` : ""}.
           {config?.images.fake && " Images are faked right now: nothing is billed."}</>}
@@ -219,6 +229,17 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
                 id <code>{newId}</code>{idTaken ? ": already exists, pick it above to revise it" : " (permanent: renaming later keeps it)"}
               </span>
             </>
+          )}
+          {canImage ? (
+            <div className="checks">
+              <label>
+                <input type="checkbox" checked={makeImages} onChange={(e) => setMakeImages(e.target.checked)} />
+                Make images: concept sketches, then a locked concept from the one you pick
+              </label>
+              {!makeImages && <span className="muted small-text">Unticked: the run writes the spec only, as text.</span>}
+            </div>
+          ) : (
+            <span className="muted small-text">A {designType === "mark" ? "mark" : "culture kit"} is text only: there is no single subject to draw. Images are made for archetypes, characters, creatures and items.</span>
           )}
         </div>
       )}
@@ -345,6 +366,16 @@ function RunControls({ runState, act, getEdits, config, onSelect }: Props) {
             {backTo === "images"
               ? "These rows are built from the approved guide and your picks. This returns to the image gate to pick again; ledger edits are discarded."
               : "These rows are built from the approved spec. This returns to the outline gate with that spec to edit it again; ledger edits are discarded."}
+          </p>
+        </fieldset>
+      )}
+      {gate === "human_gate_image" && VISUAL_RUNS.includes(s.meta.type) && (
+        <fieldset>
+          <legend>Back to the {s.meta.type === "style" ? "guide" : "spec"}</legend>
+          <button onClick={() => act(() => api.regenerate(id, "", true))}>Change the {s.meta.type === "style" ? "guide" : "spec"}</button>
+          <p className="hint">
+            The images show the {s.meta.type === "style" ? "guide" : "spec"} is wrong? This returns to it for editing. Approving it again
+            makes a new batch from the new text (paid); the images already here stay pickable.
           </p>
         </fieldset>
       )}

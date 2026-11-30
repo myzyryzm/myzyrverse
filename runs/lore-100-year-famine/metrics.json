@@ -4,35 +4,259 @@
   "events": [
     {
       "kind": "llm_call",
-      "t": "2026-11-30T03:12:24+00:00",
+      "t": "2026-11-30T07:29:06+00:00",
       "node": "psychologist",
       "model": "claude-opus-5-5",
-      "session_id": "2f96cae7-a8d0-4bd5-9b7e-272a7b5b4f2c",
-      "cost_usd": 0.9635007,
-      "duration_ms": 146048,
-      "duration_api_ms": 146547,
-      "num_turns": 4,
+      "session_id": "3b4993cb-c94e-4907-875d-3b5a0a8368c0",
+      "cost_usd": 1.0682934,
+      "duration_ms": 168812,
+      "duration_api_ms": 169303,
+      "num_turns": 5,
       "web_searches": 0,
-      "input_tokens": 36123,
-      "output_tokens": 14743,
-      "cache_read_tokens": 119505,
-      "cache_write_tokens": 80177
+      "input_tokens": 35710,
+      "output_tokens": 16475,
+      "cache_read_tokens": 192281,
+      "cache_write_tokens": 87126
     },
     {
       "kind": "llm_call",
-      "t": "2026-11-30T03:13:09+00:00",
+      "t": "2026-11-30T07:29:42+00:00",
       "node": "mythographer",
       "model": "claude-opus-5-5",
-      "session_id": "1a7dae16-b13f-4c83-b851-637a143d4f0c",
-      "cost_usd": 1.3902096,
-      "duration_ms": 190648,
-      "duration_api_ms": 243145,
-      "num_turns": 16,
-      "web_searches": 11,
-      "input_tokens": 189669,
-      "output_tokens": 30046,
-      "cache_read_tokens": 313996,
-      "cache_write_tokens": 100818
+      "session_id": "72965d11-b1df-4376-8e14-a9d5aa9fc816",
+      "cost_usd": 1.4080839,
+      "duration_ms": 205076,
+      "duration_api_ms": 252227,
+      "num_turns": 14,
+      "web_searches": 10,
+      "input_tokens": 181710,
+      "output_tokens": 29337,
+      "cache_read_tokens": 306222,
+      "cache_write_tokens": 104326
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-30T07:31:09+00:00",
+      "node": "historian",
+      "model": "claude-opus-5-5",
+      "session_id": "1b59395c-74e5-4a0a-a0f8-016c1681356e",
+      "cost_usd": 1.7850568000000004,
+      "duration_ms": 292053,
+      "duration_api_ms": 356906,
+      "num_turns": 19,
+      "web_searches": 15,
+      "input_tokens": 243138,
+      "output_tokens": 42299,
+      "cache_read_tokens": 423046,
+      "cache_write_tokens": 120284
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-30T07:31:50+00:00",
+      "node": "antiquarian",
+      "model": "claude-opus-5-5",
+      "session_id": "116534d0-03d2-4d54-a322-b048f286b0b3",
+      "cost_usd": 2.0492556000000004,
+      "duration_ms": 333049,
+      "duration_api_ms": 421726,
+      "num_turns": 26,
+      "web_searches": 19,
+      "input_tokens": 329906,
+      "output_tokens": 54463,
+      "cache_read_tokens": 839160,
+      "cache_write_tokens": 127838
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-30T07:32:14+00:00",
+      "node": "research_editor",
+      "model": "claude-opus-5-5",
+      "session_id": "57d4602c-53be-444f-84cf-58ebe77034fa",
+      "cost_usd": 0.36650150000000004,
+      "duration_ms": 23169,
+      "duration_api_ms": 23364,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 39869,
+      "output_tokens": 2404,
+      "cache_read_tokens": 1844,
+      "cache_write_tokens": 39306
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-30T07:32:14+00:00",
+      "started": "2026-11-30T07:26:16+00:00",
+      "ended": "2026-11-30T07:32:14+00:00",
+      "outcome": "paused:human_gate_research",
+      "duration_ms": 357594
+    },
+    {
+      "kind": "regenerate",
+      "t": "2026-11-30T07:43:42+00:00",
+      "gate": "human_gate_research",
+      "has_notes": true,
+      "notes": "EGYPT DOES NOT SHOW THEM AS A DEMONSTRATION THE DROUGHT WALKERS ATTACK OUTRIGHT FOR THE SUMMIT. THE WALKERS DO NOT TURN ON THEIR MAKERS BECAUSE THERE IS NO WAR THEY TURN BECAUSE THEY LOSE THEIR TOUCH WITH HUMANITY. the arabian descendents can tolerate less water and also have some communication powers (like present day guild nodes do)",
+      "back": false
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-30T07:46:43+00:00",
+      "node": "psychologist",
+      "model": "claude-opus-5-5",
+      "session_id": "0fafea81-15d6-4d64-93ed-e2931b03e476",
+      "cost_usd": 1.0414203,
+      "duration_ms": 180677,
+      "duration_api_ms": 181145,
+      "num_turns": 4,
+      "web_searches": 0,
+      "input_tokens": 35915,
+      "output_tokens": 17578,
+      "cache_read_tokens": 121472,
+      "cache_write_tokens": 82778
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-30T07:48:00+00:00",
+      "node": "mythographer",
+      "model": "claude-opus-5-5",
+      "session_id": "cbe2302f-cac9-4346-a19d-9702e759b1c4",
+      "cost_usd": 1.4774259,
+      "duration_ms": 257601,
+      "duration_api_ms": 296642,
+      "num_turns": 14,
+      "web_searches": 10,
+      "input_tokens": 182690,
+      "output_tokens": 33457,
+      "cache_read_tokens": 412933,
+      "cache_write_tokens": 102655
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-30T07:48:19+00:00",
+      "node": "historian",
+      "model": "claude-opus-5-5",
+      "session_id": "0fafdf86-087e-4046-96a9-3778c421565a",
+      "cost_usd": 1.6665292,
+      "duration_ms": 276617,
+      "duration_api_ms": 343908,
+      "num_turns": 20,
+      "web_searches": 15,
+      "input_tokens": 258800,
+      "output_tokens": 41918,
+      "cache_read_tokens": 529238,
+      "cache_write_tokens": 110316
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-30T07:48:20+00:00",
+      "node": "antiquarian",
+      "model": "claude-opus-5-5",
+      "session_id": "6548eb04-87c7-43e3-9729-9fcad71d09ea",
+      "cost_usd": 1.7827247000000002,
+      "duration_ms": 277696,
+      "duration_api_ms": 360294,
+      "num_turns": 26,
+      "web_searches": 19,
+      "input_tokens": 327797,
+      "output_tokens": 46236,
+      "cache_read_tokens": 724644,
+      "cache_write_tokens": 116551
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-30T07:48:46+00:00",
+      "node": "research_editor",
+      "model": "claude-opus-5-5",
+      "session_id": "03d192a0-446e-4493-bc72-4e71602f22e3",
+      "cost_usd": 0.3658313,
+      "duration_ms": 25469,
+      "duration_api_ms": 26127,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 40327,
+      "output_tokens": 2185,
+      "cache_read_tokens": 1844,
+      "cache_write_tokens": 39764
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-30T07:48:46+00:00",
+      "started": "2026-11-30T07:43:42+00:00",
+      "ended": "2026-11-30T07:48:46+00:00",
+      "outcome": "paused:human_gate_research",
+      "duration_ms": 304564
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-11-30T08:03:09+00:00",
+      "gate": "human_gate_research",
+      "accepted": 3,
+      "maybe": 2,
+      "rejected": 3,
+      "accepted_with_notes": 1,
+      "total": 8,
+      "cut_by_editor": 5,
+      "by_researcher": {
+        "historian": {
+          "maybe": 2,
+          "accepted": 1
+        },
+        "antiquarian": {
+          "accepted": 2
+        },
+        "psychologist": {
+          "rejected": 2
+        },
+        "mythographer": {
+          "rejected": 1
+        }
+      },
+      "by_kind": {
+        "plot": {
+          "maybe": 1
+        },
+        "characterization": {
+          "accepted": 1,
+          "rejected": 2
+        },
+        "world": {
+          "accepted": 2,
+          "rejected": 1,
+          "maybe": 1
+        }
+      },
+      "by_researcher_kind": {
+        "historian": {
+          "plot": {
+            "maybe": 1
+          },
+          "world": {
+            "accepted": 1,
+            "maybe": 1
+          }
+        },
+        "antiquarian": {
+          "characterization": {
+            "accepted": 1
+          },
+          "world": {
+            "accepted": 1
+          }
+        },
+        "psychologist": {
+          "characterization": {
+            "rejected": 2
+          }
+        },
+        "mythographer": {
+          "world": {
+            "rejected": 1
+          }
+        }
+      },
+      "notes_by_researcher": {
+        "antiquarian": 1
+      }
     }
   ]
 }

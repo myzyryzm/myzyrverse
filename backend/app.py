@@ -159,8 +159,9 @@ DOC_KINDS = ("visual_spec", "style_guide")
 def _visual_fields(body: NewRun) -> dict:
     """The meta fields of a design or style run, or a 400 explaining what is wrong with its entity."""
     types = VISUAL_TYPES[body.type]
-    if body.type == "design" and body.image_stages:
-        raise HTTPException(400, "design image stages are not available yet: a design run writes the visual spec only")
+    bad = [s for s in body.image_stages if s not in imagegen.DESIGN_STAGES]
+    if body.type == "design" and bad:
+        raise HTTPException(400, f"unknown image stages {bad}: a design run has {', '.join(imagegen.DESIGN_STAGES)}")
     known = lore.entity_index()
     if body.entity_id:
         if body.entity_id not in known:
@@ -179,6 +180,11 @@ def _visual_fields(body: NewRun) -> dict:
     if pending:
         raise HTTPException(400, f"{pending[0]} is already designing {draft['id']}; finish or delete it first")
     out = {"entity_id": draft["id"], "entity_draft": draft, "image_stages": []}
+    if body.type == "design" and body.image_stages:
+        if draft["type"] not in imagegen.DESIGN_IMAGE_TYPES:
+            raise HTTPException(400, f"a {visual.TYPE_LABELS[draft['type']]} is text canon only: images are made for "
+                                     f"{', '.join(visual.TYPE_LABELS[t] + 's' for t in imagegen.DESIGN_IMAGE_TYPES)}")
+        out["image_stages"] = [s for s in imagegen.DESIGN_STAGES if s in body.image_stages]  # always in pipeline order
     if body.type == "style":
         out.update(style_id=draft["id"], image_stages=list(STYLE_STAGES))
     return out
@@ -235,6 +241,8 @@ class Resume(BaseModel):
 
 class Regenerate(BaseModel):
     notes: str = ""
+    # at an image gate of a design or style run: step back to the spec or guide instead of writing a new prompt
+    back: bool = False
 
 
 def _check_models(models: dict[str, str]) -> None:
@@ -327,6 +335,9 @@ async def run_state(run_id: str):
         "started": bool(st.values),
         "values": values,
         "next": list(st.next or []),
+        # Changes whenever the run's state does: the UI ties unsent gate edits to it, so edits made
+        # against an older state (before a Resume, Regenerate or command) are never sent.
+        "checkpoint": ((st.config or {}).get("configurable") or {}).get("checkpoint_id"),
         "next_nodes": next_nodes,
         "running": _running(run_id),
         "error": ERRORS.get(run_id),
@@ -481,6 +492,11 @@ async def regenerate(run_id: str, body: Regenerate):
                  "style": "style_guide"}.get(meta["type"], "chapter_outline")
         patch = {field: {} if field in ("arc_plan", "visual_spec", "style_guide") else "",
                  "review_status": RESEARCH_APPROVED}
+    elif gate == "human_gate_image" and body.back:
+        # Back to the spec (or style guide): the images showed it needs changing. Approving it again starts
+        # the image stages over from the new text; the images made so far stay listed and pickable.
+        patch = {"image_stage": "", "image_prompt": "", "image_jobs": [], "image_fresh": [], "image_notice": "",
+                 "image_selection": [], "review_status": PENDING_OUTLINE_REVIEW}
     elif gate == "human_gate_image":
         # A new prompt for the stage: the art director runs again with the notes, then image_gen.
         # Earlier candidates stay listed (and pickable).
@@ -500,8 +516,16 @@ async def regenerate(run_id: str, body: Regenerate):
         patch = {"proposed_ledger": [], "summary": "", "review_status": status}
     else:
         raise HTTPException(400, f"cannot regenerate at {gate}")
-    patch.update(author_notes=notes, canon=lore.build_canon(run_id))
-    metrics.record(run_id, "regenerate", gate=gate, has_notes=bool(notes))
+    pass_notes = notes
+    if gate == "human_gate_research" and notes:
+        # Corrections to the research hold for the rest of the run, not one pass: append them to the
+        # author's research notes (never cleared; every later node reads them, the editor included).
+        kept = (v.get("author_research_notes") or "").strip()
+        if f"\n\n{notes}\n\n" not in f"\n\n{kept}\n\n":  # skip only a whole repeated note
+            patch["author_research_notes"] = f"{kept}\n\n{notes}".strip()
+        pass_notes = ""
+    patch.update(author_notes=pass_notes, canon=lore.build_canon(run_id))
+    metrics.record(run_id, "regenerate", gate=gate, has_notes=bool(notes), notes=notes, back=body.back)
     await _graph().aupdate_state(_cfg(run_id), patch, as_node=gate)
     logbus.log(run_id, f"regenerate at {gate}" + (f" with notes: {notes[:80]}" if notes else ""))
     _launch(run_id, None)

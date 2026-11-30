@@ -234,6 +234,54 @@ def test_regenerate_research_clears_proposals(client):
     assert s["values"]["research_proposals_cut"] == []
 
 
+def test_research_regenerate_notes_accumulate_and_reach_every_later_node(client, monkeypatch):
+    from backend import fakes, metrics
+
+    prompts = []
+    real = fakes.fake_result
+
+    def spy(node, prompt, *args, **kwargs):
+        prompts.append((node, prompt))
+        return real(node, prompt, *args, **kwargs)
+
+    monkeypatch.setattr(fakes, "fake_result", spy)
+    client.post("/api/runs", json={"id": "lore-famine", "type": "lore", "brief": "THE WAR IS SHORT",
+                                   "researchers": ["historian", "psychologist"]})
+    client.post("/api/runs/lore-famine/start")
+    _wait(client, "lore-famine")
+    historian = next(p for n, p in prompts if n == "historian")
+    assert "<brief>\nTHE WAR IS SHORT\n</brief>" in historian and historian.startswith("<canon>\n# Canon")
+
+    for note in ("TALK ABOUT THE WAR", "NOT FOUNDED BY ARMS SELLERS", "TALK ABOUT THE WAR"):
+        client.post("/api/runs/lore-famine/regenerate", json={"notes": note})
+        s = _wait(client, "lore-famine")
+    assert s["next"] == ["human_gate_research"]
+    assert s["values"]["author_research_notes"] == "TALK ABOUT THE WAR\n\nNOT FOUNDED BY ARMS SELLERS"
+    assert s["values"]["author_notes"] == ""
+    editor = [p for n, p in prompts if n == "research_editor"][-1]
+    assert "TALK ABOUT THE WAR" in editor and "NOT FOUNDED BY ARMS SELLERS" in editor
+    regen = [e for e in metrics.load("lore-famine")["events"] if e["kind"] == "regenerate"]
+    assert [e["notes"] for e in regen] == ["TALK ABOUT THE WAR", "NOT FOUNDED BY ARMS SELLERS", "TALK ABOUT THE WAR"]
+
+    client.post("/api/runs/lore-famine/resume", json={"edits": {"research_proposals": _decide_all(s)}})
+    s = _wait(client, "lore-famine")
+    assert s["next"] == ["human_gate_outline"]
+    assert "NOT FOUNDED BY ARMS SELLERS" in [p for n, p in prompts if n == "loremaster"][-1]
+    assert (app_module.runs.run_dir("lore-famine") / "notes.md").read_text().startswith("TALK ABOUT THE WAR")
+
+
+def test_state_checkpoint_changes_only_when_the_state_does(client):
+    """The UI saves unsent gate edits against this id and drops them once it no longer matches."""
+    client.post("/api/runs", json={"id": "cp1", "type": "research", "researchers": ["historian"]})
+    assert client.get("/api/runs/cp1/state").json()["checkpoint"] is None
+    client.post("/api/runs/cp1/start")
+    first = _wait(client, "cp1")["checkpoint"]
+    assert first and client.get("/api/runs/cp1/state").json()["checkpoint"] == first
+    client.post("/api/runs/cp1/regenerate", json={"notes": ""})
+    s = _wait(client, "cp1")
+    assert s["next"] == ["human_gate_research"] and s["checkpoint"] not in (None, first)
+
+
 def test_editor_runs_when_there_are_many_proposals(client):
     client.post("/api/runs", json={"id": "r10", "type": "research", "researchers": ["historian", "psychologist"]})
     client.post("/api/runs/r10/start")

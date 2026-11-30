@@ -1,7 +1,8 @@
 """image_gen: runs the queued image jobs through the provider. Code, not an LLM.
 
 A job is {job_id, op, n, tier, parents, instruction, by}:
-  generate  n images from the stage prompt (queued by the art director)
+  generate  n images from the stage prompt (queued by the art director); with parents (the last
+            stage's picks), the finished version of the design those images show
   more      n more from the stage prompt; with one parent, variations of that image
   edit      change one image as the instruction says (Phase 0: "change only X" changes only X)
   mix       combine two or more images as the instruction says
@@ -52,6 +53,12 @@ def request_parts(state: RunState, job: dict, stage: str) -> tuple[str, list[tup
         return ("Make a new variation of the attached image: keep its subject, rendering, palette and mood, and change "
                 f"the composition and details.{(' ' + instruction) if instruction else ''}\n\n"
                 f"It was made from this description:\n{base}"), _parent_refs(parents[:1], "subject")
+    if op == "generate" and parents:  # a stage built on the last stage's picks: the concept of the chosen sketch
+        one = len(parents) == 1
+        return (f"Make the finished version of the design shown in the attached image{'' if one else 's'}. Keep that "
+                "design exactly: the same silhouette, clothing, gear, colours and proportions"
+                f"{'' if one else ', combining the attached images into one design'}. Render it cleanly at full "
+                f"detail, with true materials and correct anatomy.\n\nThe design, described:\n{base}"), _parent_refs(parents, "subject")
     if instruction:  # "more" with a nudge
         return f"{base}\n\nAlso: {instruction}", []
     return base, []
