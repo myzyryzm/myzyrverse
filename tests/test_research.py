@@ -129,3 +129,35 @@ def test_doc_entries_are_ticked_rows_and_skip_known_questions():
         ("hook", "Jon finds the tanks."),
     ]
     assert all(r["accepted"] and r["entity"] == "Purple guild" for r in rows)
+
+
+def test_versioned_prompts_follow_versions_json(tmp_path, monkeypatch):
+    """prompts/versions.json picks the file a versioned prompt is read from, with no restart."""
+    import json
+
+    from backend import config
+    from backend.nodes import common
+    from backend.nodes.researchers import task_for
+
+    # the shipped file: every listed prompt has the version it names
+    for name, version in common.prompt_versions().items():
+        assert (config.PROMPTS_DIR / name / f"{version}.md").is_file(), name
+    assert task_for("historian", {}) == common.load_prompt("task_historian")
+    assert common.load_prompt("research_format") in common.system_prompt("historian", research=True)
+
+    monkeypatch.setattr(config, "PROMPTS_DIR", tmp_path)
+    (tmp_path / "plain.md").write_text("PLAIN\n")
+    (tmp_path / "role").mkdir()
+    (tmp_path / "role" / "v1.md").write_text("ONE\n")
+    (tmp_path / "role" / "v2.md").write_text("TWO\n")
+    (tmp_path / "versions.json").write_text(json.dumps({"role": "v1"}))
+    assert common.load_prompt("plain") == "PLAIN" and common.load_prompt("role") == "ONE"
+    (tmp_path / "versions.json").write_text(json.dumps({"role": "v2"}))
+    assert common.load_prompt("role") == "TWO"  # switched without a restart
+    (tmp_path / "versions.json").write_text(json.dumps({"role": "v9"}))
+    try:
+        common.load_prompt("role")
+    except FileNotFoundError as e:
+        assert "versions.json" in str(e)
+    else:
+        raise AssertionError("a missing version must fail loudly")

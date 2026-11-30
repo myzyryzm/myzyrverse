@@ -243,6 +243,9 @@ backend/
   nodes/*.py       one file per node: researchers, weaver, arcmaster, loremaster, writer, grand_critic, archivist,
                    designer, art_director, image_gen (code), registrar (code), gates, commit
   prompts/*.md     every system prompt. Edit these to tune voice and tone.
+  prompts/versions.json  versioned prompts: name -> version in use. Each has a folder with one file
+                   per version (prompts/historian/v1.md, v2.md). Change the version here to switch;
+                   it applies from the next agent call.
   runner.py        Claude Agent SDK wrapper (one function: run_agent; write_guard unlocks Edit/Write by path)
   imagegen.py      image providers (Gemini, fake), prices, cost from usage, spend caps
   assets.py        image files and their records: candidates, commit to assets/, previews

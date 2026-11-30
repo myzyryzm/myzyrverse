@@ -88,9 +88,12 @@ def image_spend_today() -> float:
     return round(total, 6)
 
 
-def record_call(run_id: str | None, node: str, model: str, result) -> None:
+def record_call(run_id: str | None, node: str, model: str, result, prompts: dict | None = None) -> None:
+    """`prompts`: the versioned prompts the call used (name -> version), kept per call so a run that was
+    regenerated after a version switch still shows which call used which."""
     t = result.tokens or {}
     record(run_id, "llm_call", node=node, model=model, session_id=result.session_id,
+           **({"prompts": prompts} if prompts else {}),
            cost_usd=result.cost_usd, duration_ms=result.duration_ms, duration_api_ms=result.duration_api_ms,
            num_turns=result.num_turns, web_searches=t.get("web_searches"),
            **{f"{k}_tokens": t.get(k) for k in TOKEN_KEYS})

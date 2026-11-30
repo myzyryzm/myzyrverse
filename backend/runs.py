@@ -69,6 +69,15 @@ def update_meta(run_id: str, **fields) -> dict:
     return meta
 
 
+def record_prompt_versions(run_id: str, node: str, prompts: dict[str, str]) -> None:
+    """meta.prompt_versions[node] = the versioned prompts (prompts/versions.json) that node's latest call
+    used, so two runs made on different prompt versions can be told apart. Nothing for a run with no meta."""
+    if not (run_dir(run_id) / "meta.json").exists():
+        return
+    meta = read_meta(run_id)
+    update_meta(run_id, prompt_versions={**(meta.get("prompt_versions") or {}), node: dict(prompts)})
+
+
 def list_runs() -> list[dict]:
     if not config.RUNS_DIR.exists():
         return []

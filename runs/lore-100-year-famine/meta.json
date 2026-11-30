@@ -16,7 +16,8 @@
     "historian": "claude-opus-5-5",
     "mythographer": "claude-opus-5-5",
     "research_editor": "claude-opus-5-5",
-    "loremaster": "claude-opus-5-5"
+    "loremaster": "claude-opus-5-5",
+    "archivist": "claude-opus-5-5"
   },
   "characters_present": [],
   "order": null,

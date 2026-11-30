@@ -2,16 +2,56 @@
 
 from __future__ import annotations
 
+import asyncio
+import json
+from contextvars import ContextVar
 from functools import lru_cache
+from pathlib import Path
 
-from .. import config, metrics, visual
+from .. import config, metrics, runs, visual
 from ..runner import AgentResult, run_agent
 from ..state import RunState
 
 
+def prompt_versions() -> dict[str, str]:
+    """prompts/versions.json: prompt name -> the version in use. A prompt listed there lives in its own
+    folder, one file per version (prompts/historian/v1.md, v2.md); the rest are prompts/<name>.md.
+    Read on every call, so changing a version takes effect on the next agent call, with no restart."""
+    path = config.PROMPTS_DIR / "versions.json"
+    return json.loads(path.read_text()) if path.is_file() else {}
+
+
+def prompt_path(name: str, version: str | None) -> Path:
+    return config.PROMPTS_DIR / name / f"{version}.md" if version else config.PROMPTS_DIR / f"{name}.md"
+
+
+# The versioned prompts a node has loaded since its last agent call, as (task, name, version). call()
+# takes its own task's and records them on the run, so a run says which prompt versions produced it.
+# A tuple, not a dict: parallel researchers each get a copy of the context and must not share a mutable
+# value. The task id keeps out anything loaded elsewhere and inherited with the context.
+_LOADED: ContextVar[tuple] = ContextVar("versioned_prompts_loaded", default=())
+
+
+def _task_id() -> int | None:
+    try:
+        return id(asyncio.current_task())
+    except RuntimeError:  # no running loop
+        return None
+
+
 @lru_cache(maxsize=None)
+def _read_prompt(path: Path) -> str:
+    return path.read_text().strip()
+
+
 def load_prompt(name: str) -> str:
-    return (config.PROMPTS_DIR / f"{name}.md").read_text().strip()
+    version = prompt_versions().get(name)
+    path = prompt_path(name, version)
+    if not path.is_file():
+        raise FileNotFoundError(f"prompt {name!r}: {path} does not exist (check prompts/versions.json)")
+    if version:
+        _LOADED.set((*_LOADED.get(), (_task_id(), name, version)))
+    return _read_prompt(path)
 
 
 def system_prompt(node_prompt: str, *, tone: bool = False, research: bool = False) -> str:
@@ -176,9 +216,15 @@ async def call(node: str, state: RunState, prompt: str, *, sys_prompt: str,
     if research:
         config.SOURCES_DIR.mkdir(parents=True, exist_ok=True)
         kwargs["cwd"] = config.SOURCES_DIR
+    # The node built its system prompt and task just before this call: those are the prompts it used.
+    me = _task_id()
+    prompts = {name: version for task, name, version in _LOADED.get() if task == me}
+    _LOADED.set(())
     result = await run_agent(prompt, node=node, system_prompt=sys_prompt, run_id=state.get("run_id"),
                              output_schema=output_schema, model=(state.get("models") or {}).get(node), **kwargs)
-    metrics.record_call(state.get("run_id"), node, result.model, result)
+    metrics.record_call(state.get("run_id"), node, result.model, result, prompts=prompts)
+    if prompts and state.get("run_id"):
+        runs.record_prompt_versions(state["run_id"], node, prompts)
     return result
 
 

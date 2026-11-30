@@ -368,3 +368,25 @@ def test_next_nodes_match_what_runs(client, run_type):
         assert {e["node"] for e in _calls(rid)[before:]} == set(expected), (run_type, gates)
         gates += 1
     assert s["values"]["review_status"] == "COMMITTED" and gates >= 2
+
+
+def test_a_run_records_the_prompt_versions_each_node_used(client):
+    """meta.prompt_versions and each llm_call event name the versioned prompts (prompts/versions.json) used."""
+    import json
+
+    from backend import runs
+    from backend.nodes.common import prompt_versions
+
+    versions = prompt_versions()
+    client.post("/api/runs", json={"id": "pv1", "type": "research", "researchers": ["historian", "psychologist"]})
+    client.post("/api/runs/pv1/start")
+    _wait(client, "pv1")
+    used = client.get("/api/runs/pv1").json()["prompt_versions"]
+    # the historian: its role prompt, the shared research format and its task line; nothing unversioned
+    assert used["historian"] == {n: versions[n] for n in ("historian", "research_format", "task_historian")}
+    # the psychologist's own prompt is not versioned; the research format it shares is
+    assert used["psychologist"] == {"research_format": versions["research_format"]}
+    events = json.loads((runs.run_dir("pv1") / "metrics.json").read_text())
+    events = events["events"] if isinstance(events, dict) else events
+    calls = {e["node"]: e for e in events if e.get("kind") == "llm_call"}
+    assert calls["historian"]["prompts"] == used["historian"]

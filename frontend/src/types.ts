@@ -143,6 +143,8 @@ export interface RunMeta {
   /** Design and style runs only. */
   entity_id?: string;
   entity_draft?: EntityDraft;
+  /** node -> the versioned prompts (backend/prompts/versions.json) its latest call used */
+  prompt_versions?: Record<string, Record<string, string>>;
   image_stages?: string[];
   style_id?: string;
   models?: Record<string, string>;
