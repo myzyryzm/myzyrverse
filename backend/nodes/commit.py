@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from .. import logbus, runs, visual
+from .. import assets, logbus, runs, visual
 from ..arcplan import render_plan
 from ..state import COMMITTED, RunState
 
@@ -12,6 +12,11 @@ from ..state import COMMITTED, RunState
 async def commit(state: RunState) -> dict:
     run_id = state["run_id"]
     accepted = [e for e in state.get("proposed_ledger") or [] if e.get("accepted", True)]
+    # Accepted images go to runs/<id>/assets/ (Git LFS) first: if a file is missing this raises before
+    # the ledger is written, so the run stays uncommitted and Retry can try again.
+    kept_assets = [(e.get("data") or {}).get("asset_id") for e in accepted if e.get("kind") == "asset"]
+    if kept_assets:
+        assets.promote(run_id, [a for a in kept_assets if a])
     ledger = []
     for i, e in enumerate(accepted, 1):
         entry = {k: v for k, v in e.items() if k != "accepted"}
@@ -32,6 +37,9 @@ async def commit(state: RunState) -> dict:
     if state.get("run_type") == "design":
         spec = visual.clean_spec(state.get("visual_spec"))
         runs.write_artifact(run_id, "spec", json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    if state.get("run_type") == "style":
+        guide = visual.clean_style(state.get("style_guide"))
+        runs.write_artifact(run_id, "style", json.dumps(guide, indent=2, ensure_ascii=False) + "\n")
     runs.update_meta(run_id, status="committed", committed_at=runs.commit_stamp(),
                      characters_present=state.get("characters_present") or [])
     if state.get("run_type") == "chapter":

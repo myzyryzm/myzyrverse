@@ -3,6 +3,7 @@ import { api } from "../api";
 import type { Entity, Hook, LedgerEntry, OpenQuestion } from "../types";
 import { errMsg } from "../util";
 import { SpecView } from "./SpecEditor";
+import { StyleView } from "./StyleGuideEditor";
 
 export type BrowseKind = "facts" | "questions" | "hooks" | "visuals";
 
@@ -112,7 +113,9 @@ export default function CanonBrowser({ initial, onClose, notify }: Props) {
             </div>
             {e.aliases.length > 0 && <div className="small-text muted">also called {e.aliases.join(", ")}</div>}
             {/* What it looks like after inheritance: the parents' palette, materials and marks are folded in. */}
-            {e.spec ? <SpecView spec={{ ...e.resolved, summary: e.spec.summary }} /> : <p className="muted small-text">No spec yet.</p>}
+            {e.type === "style"
+              ? e.style ? <StyleView guide={e.style} samples={e.style.samples} /> : <p className="muted small-text">No guide yet.</p>
+              : e.spec ? <SpecView spec={{ ...e.resolved, summary: e.spec.summary }} /> : <p className="muted small-text">No spec yet.</p>}
           </div>
         ),
       }));

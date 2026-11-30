@@ -10,6 +10,7 @@ export const GATE_LABELS: Record<string, string> = {
   human_gate_outline: "Outline review",
   human_gate_final: "Final prose review",
   human_gate_ledger: "Lore ledger review",
+  human_gate_image: "Image review",
 };
 
 export const RUN_TYPE_LABELS: Record<string, string> = {
@@ -18,6 +19,7 @@ export const RUN_TYPE_LABELS: Record<string, string> = {
   plan_arc: "Arc plan",
   lore: "Lore",
   design: "Design",
+  style: "Style",
 };
 
 export const ENTITY_TYPE_LABELS: Record<string, string> = {
@@ -54,8 +56,13 @@ export const NODE_LABELS: Record<string, string> = {
   grand_critic: "Grand Critic",
   archivist: "Archivist",
   designer: "Designer",
+  art_director: "Art director",
+  image_gen: "Image generation",
   commander: "Command bar",
 };
+
+/** Image spend is a real bill, so small amounts keep three decimals. */
+export const usd = (n: number | null | undefined) => "$" + (n ?? 0).toFixed(n && n < 1 ? 3 : 2);
 
 /** "claude-opus-5-5" -> "opus-5-5" for compact labels. */
 export const shortModel = (id: string) => id.replace(/^claude-/, "");

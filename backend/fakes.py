@@ -121,6 +121,27 @@ def _fake(node: str, prompt: str, schema: dict | None) -> AgentResult:
             "summary": f"fake critic: {verdict}",
             "notes": [{"issue": "placeholder issue", "quote": "lamps guttered", "fix": "placeholder fix"}],
         })
+    if node == "designer" and "treatment" in ((schema or {}).get("properties") or {}):
+        m = re.search(r"^- name: (.+)$", prompt, flags=re.M)
+        name = m.group(1).strip() if m else "the style"
+        return AgentResult(text="", structured_output={
+            "summary": f"Placeholder style {name}." + _echo(prompt),
+            "treatment": "Placeholder treatment: realistic oil paint, thin glazes, thick highlights.",
+            "direction": {"lighting": "one raking light", "composition": "figures in the lower two thirds",
+                          "palette": "warm earth key", "mood": "grave"},
+            "avoid": ["painted frame or canvas edge", "signature"],
+        })
+    if node == "art_director":
+        stage = re.search(r"prompt for a (style sample|[a-z ]+?):", prompt)
+        # The whole style guide or spec section, so a test can see that gate edits reached the prompt.
+        doc = re.search(r"^#+ (?:Style guide|Visual spec)[^\n]*\n(.*?)(?=\n\n---\n\n|\Z)", prompt, flags=re.M | re.S)
+        notes = re.search(r"^# Author's notes[^\n]*\n(.*?)(?=\n\n---\n\n|\Z)", prompt, flags=re.M | re.S)
+        return AgentResult(text="", structured_output={
+            "prompt": f"Placeholder prompt for {stage.group(1) if stage else 'an image'}.\n\n"
+                      + (doc.group(1).strip() if doc else "")
+                      + (f"\n\nNotes: {notes.group(1).strip()}" if notes else ""),
+            "subject": "placeholder subject",
+        })
     if node == "designer":
         m = re.search(r"^- name: (.+)$", prompt, flags=re.M)
         name = m.group(1).strip() if m else "the entity"

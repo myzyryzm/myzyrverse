@@ -6,6 +6,9 @@ fastapi>=0.162
 uvicorn[standard]>=0.54
 pydantic>=2.0
 python-dotenv>=1.0
+# images (backend/imagegen.py)
+google-genai>=3.6
+pillow>=11
 # tests
 pytest>=9.0
 pytest-asyncio>=1.4

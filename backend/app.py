@@ -23,11 +23,12 @@ from fastapi.staticfiles import StaticFiles
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from pydantic import BaseModel, Field
 
-from . import commands, config, logbus, lore, metrics, runs, visual
+from . import assets, commands, config, imagegen, logbus, lore, metrics, runs, visual
 from .graph import build_graph, prune_stale_channels
 from .nodes.maestro import llm_nodes_after
 from .state import (
-    FINAL_APPROVED, OUTLINE_APPROVED, PENDING_OUTLINE_REVIEW, RESEARCH_APPROVED, RESEARCHING,
+    FINAL_APPROVED, IMAGE_WORKING, OUTLINE_APPROVED, PENDING_IMAGE_REVIEW, PENDING_OUTLINE_REVIEW, RESEARCH_APPROVED,
+    RESEARCHING,
 )
 
 STATE = {"graph": None, "checkpointer": None}
@@ -37,7 +38,8 @@ ERRORS: dict[str, str] = {}
 # Fields the UI may edit at a gate. Anything else in an edit payload is rejected.
 EDITABLE = {"research_notes", "chapter_outline", "arc_plan", "lore_doc", "draft_prose", "critique_notes",
             "proposed_ledger", "summary", "characters_present", "pov", "brief", "title",
-            "author_research_notes", "research_proposals", "visual_spec", "entity_draft"}
+            "author_research_notes", "research_proposals", "visual_spec", "entity_draft", "style_guide",
+            "image_selection"}
 
 
 @asynccontextmanager
@@ -135,7 +137,7 @@ async def _backfill_metrics(run_id: str) -> None:
 
 class NewRun(BaseModel):
     id: str
-    type: Literal["chapter", "research", "plan_arc", "lore", "design"]
+    type: Literal["chapter", "research", "plan_arc", "lore", "design", "style"]
     title: str = ""
     brief: str = ""
     pov: str = ""
@@ -148,49 +150,78 @@ class NewRun(BaseModel):
     image_stages: list[str] = Field(default_factory=list)
 
 
-def _design_fields(body: NewRun) -> dict:
-    """The meta fields of a design run, or a 400 explaining what is wrong with its entity."""
-    if body.image_stages:
-        raise HTTPException(400, "image stages are not available yet: a design run writes the visual spec only")
+# Visual run types: the entity types each may create, and the image stages each runs.
+VISUAL_TYPES = {"design": visual.DESIGNABLE_TYPES, "style": ("style",)}
+STYLE_STAGES = ["sample"]
+DOC_KINDS = ("visual_spec", "style_guide")
+
+
+def _visual_fields(body: NewRun) -> dict:
+    """The meta fields of a design or style run, or a 400 explaining what is wrong with its entity."""
+    types = VISUAL_TYPES[body.type]
+    if body.type == "design" and body.image_stages:
+        raise HTTPException(400, "design image stages are not available yet: a design run writes the visual spec only")
     known = lore.entity_index()
     if body.entity_id:
         if body.entity_id not in known:
             raise HTTPException(400, f"unknown entity {body.entity_id}")
         draft, new = visual.clean_entity(known[body.entity_id]), False
     elif body.entity:
-        draft, new = visual.clean_entity(body.entity), True
+        draft, new = visual.clean_entity({**body.entity, **({"type": "style"} if body.type == "style" else {})}), True
     else:
-        raise HTTPException(400, "a design run needs an entity: pick an existing one or describe a new one")
-    reason = visual.check_entity(draft, known, new=new)
+        noun = "a style" if body.type == "style" else "an entity"
+        raise HTTPException(400, f"a {body.type} run needs {noun}: pick an existing one or name a new one")
+    reason = visual.check_entity(draft, known, new=new, types=types)
     if reason:
         raise HTTPException(400, reason)
     pending = [m["id"] for m in runs.list_runs()
-               if m["type"] == "design" and m["status"] == "draft" and m.get("entity_id") == draft["id"]]
+               if m["type"] in VISUAL_TYPES and m["status"] == "draft" and m.get("entity_id") == draft["id"]]
     if pending:
         raise HTTPException(400, f"{pending[0]} is already designing {draft['id']}; finish or delete it first")
-    return {"entity_id": draft["id"], "entity_draft": draft, "image_stages": []}
+    out = {"entity_id": draft["id"], "entity_draft": draft, "image_stages": []}
+    if body.type == "style":
+        out.update(style_id=draft["id"], image_stages=list(STYLE_STAGES))
+    return out
 
 
-def _check_entity_edit(run_id: str, before: dict, edited) -> dict:
-    """A design run's entity as edited at a gate: name, aliases, parents, marks and `of` may change, id and type may not."""
+def _check_entity_edit(run_id: str, run_type: str, before: dict, edited) -> dict:
+    """A visual run's entity as edited at a gate: name, aliases, parents, marks and `of` may change, id and type may not."""
     draft = visual.clean_entity(edited)
     if draft["id"] != before.get("id") or draft["type"] != before.get("type"):
-        raise HTTPException(400, "an entity's id and type can't change; start a new design run instead")
+        raise HTTPException(400, "an entity's id and type can't change; start a new run instead")
     known = lore.entity_index(exclude_run=run_id)
-    reason = visual.check_entity(draft, known, new=draft["id"] not in known)
+    reason = visual.check_entity(draft, known, new=draft["id"] not in known, types=VISUAL_TYPES.get(run_type, ()))
     if reason:
         raise HTTPException(400, reason)
     return draft
 
 
-def _check_design_ledger(ledger: list[dict]) -> None:
-    """A new entity's spec can't be kept without the entity: canon would drop the spec as an orphan."""
+def _check_visual_ledger(ledger: list[dict]) -> None:
+    """Rows that only make sense together: a new entity's spec or guide needs the entity, and a kept image
+    needs the spec or guide it was made for (when the ledger proposes one)."""
     kept = lambda e: e.get("accepted", True)  # noqa: E731
     dropped_new = {e.get("ref_id") for e in ledger if e.get("kind") == "entity" and e.get("change") == "create"
                    and not kept(e)}
-    orphans = sorted({e.get("ref_id") for e in ledger if e.get("kind") == "visual_spec" and kept(e)} & dropped_new)
+    needs_entity = {e.get("ref_id") for e in ledger if e.get("kind") in (*DOC_KINDS, "asset") and kept(e)}
+    orphans = sorted(needs_entity & dropped_new)
     if orphans:
-        raise HTTPException(400, f"keep the entity row for {', '.join(orphans)} with its visual spec, or drop both")
+        raise HTTPException(400, f"keep the entity row for {', '.join(orphans)} with its rows, or drop them all")
+    docs = {e.get("ref_id"): kept(e) for e in ledger if e.get("kind") in DOC_KINDS}
+    bare = sorted({e.get("ref_id") for e in ledger if e.get("kind") == "asset" and kept(e) and docs.get(e.get("ref_id")) is False})
+    if bare:
+        raise HTTPException(400, f"keep the spec or style guide row for {', '.join(bare)} with its images, or drop the images")
+
+
+def _check_selection(values: dict, selection) -> list[str]:
+    """The picks sent to approve an image stage: at least one usable image of the current stage."""
+    if not isinstance(selection, list) or not selection:
+        raise HTTPException(400, "pick at least one image to approve this stage, or regenerate it")
+    stage = values.get("image_stage")
+    ok = {c["id"] for c in values.get("image_candidates") or [] if c.get("stage") == stage and c.get("status") == "ok"}
+    bad = [a for a in selection if a not in ok]
+    if bad:
+        raise HTTPException(400, f"not usable images of the {stage} stage: {', '.join(map(str, bad))}")
+    return list(dict.fromkeys(selection))
 
 
 class Start(BaseModel):
@@ -221,7 +252,8 @@ def get_config():
     return {"fake_llm": config.FAKE_LLM, "researchers": list(config.RESEARCHERS),
             "models": {k: v["model"] for k, v in config.NODE_SETTINGS.items()},
             "available_models": config.MODELS,
-            "max_revisions": config.MAX_REVISIONS}
+            "max_revisions": config.MAX_REVISIONS,
+            "images": {"fake": config.FAKE_LLM or config.FAKE_IMAGES, "tiers": config.IMAGE_TIERS, **imagegen.caps()}}
 
 
 @app.get("/api/runs")
@@ -237,7 +269,7 @@ def create_run(body: NewRun):
     if body.type == "plan_arc" and not body.target_event_id:
         raise HTTPException(400, "plan_arc runs need a target_event_id")
     _check_models(body.models)
-    extra = _design_fields(body) if body.type == "design" else {}
+    extra = _visual_fields(body) if body.type in VISUAL_TYPES else {}
     title = body.title or (extra["entity_draft"]["name"] if extra else "")
     try:
         meta = runs.create_run(run_id=body.id, run_type=body.type, title=title, brief=body.brief,
@@ -281,10 +313,16 @@ async def run_state(run_id: str):
     next_nodes: list[str] = []
     if not _running(run_id):
         if st.next:
-            next_nodes = llm_nodes_after(st.next[0], meta["type"])
+            next_nodes = llm_nodes_after(st.next[0], meta["type"], values)
         elif not st.values and not meta.get("researchers"):
             next_nodes = llm_nodes_after("start", meta["type"])
+    images = None
+    if meta["type"] in VISUAL_TYPES:
+        images = {**imagegen.caps(), "spent_today_usd": metrics.image_spend_today(), "fake": config.FAKE_LLM or config.FAKE_IMAGES,
+                  "stages": {k: {f: s[f] for f in ("label", "tier", "n", "size", "aspect")} for k, s in imagegen.STAGES.items()},
+                  "estimate_usd": {t: imagegen.estimate_cost(t) for t in imagegen.TIERS}}
     return {
+        "images": images,
         "meta": meta,
         "started": bool(st.values),
         "values": values,
@@ -338,9 +376,12 @@ async def start_run(run_id: str, body: Start | None = None):
         "revision_count": 0,
         "review_status": RESEARCHING,
     }
-    if meta["type"] == "design":
+    if meta["type"] in VISUAL_TYPES:
         initial.update(entity_id=meta["entity_id"], entity_draft=meta["entity_draft"],
-                       image_stages=meta.get("image_stages") or [], visual_spec={})
+                       image_stages=meta.get("image_stages") or [], style_id=meta.get("style_id", ""),
+                       image_stage="", image_prompt="", image_jobs=[], image_candidates=[], image_fresh=[],
+                       image_selection=[], image_picks={}, image_count=0, image_spend_usd=0.0, image_notice="")
+        initial["visual_spec" if meta["type"] == "design" else "style_guide"] = {}
     logbus.log(run_id, f"start ({meta['type']})")
     _launch(run_id, initial)
     return {"ok": True}
@@ -363,15 +404,23 @@ async def resume_run(run_id: str, body: Resume):
         if undecided:
             raise HTTPException(400, f"{undecided} proposal(s) still need a decision: accept, maybe or reject")
     edits = dict(body.edits)
-    if "visual_spec" in edits:
-        if not isinstance(edits["visual_spec"], dict):
-            raise HTTPException(400, "visual_spec must be an object")
-        edits["visual_spec"] = visual.clean_spec(edits["visual_spec"])
+    run_type = st.values.get("run_type", "")
+    for field, clean in (("visual_spec", visual.clean_spec), ("style_guide", visual.clean_style)):
+        if field in edits:
+            if not isinstance(edits[field], dict):
+                raise HTTPException(400, f"{field} must be an object")
+            edits[field] = clean(edits[field])
     if "entity_draft" in edits:
-        edits["entity_draft"] = _check_entity_edit(run_id, st.values.get("entity_draft") or {}, edits["entity_draft"])
+        edits["entity_draft"] = _check_entity_edit(run_id, run_type, st.values.get("entity_draft") or {},
+                                                   edits["entity_draft"])
         runs.update_meta(run_id, entity_draft=edits["entity_draft"])
-    if st.next[0] == "human_gate_ledger" and st.values.get("run_type") == "design":
-        _check_design_ledger(edits.get("proposed_ledger", st.values.get("proposed_ledger")) or [])
+    if st.next[0] == "human_gate_image":
+        edits["image_selection"] = _check_selection(dict(st.values), edits.get("image_selection",
+                                                                              st.values.get("image_selection")))
+    elif "image_selection" in edits:
+        raise HTTPException(400, "image_selection is only sent at the image gate")
+    if st.next[0] == "human_gate_ledger" and run_type in VISUAL_TYPES:
+        _check_visual_ledger(edits.get("proposed_ledger", st.values.get("proposed_ledger")) or [])
     metrics.record_gate_review(run_id, st.next[0], st.values.get("run_type", ""), dict(st.values), edits)
     patch = {**edits, "canon": lore.build_canon(run_id)}
     if body.models:
@@ -428,14 +477,23 @@ async def regenerate(run_id: str, body: Regenerate):
                  "research_sources": [],
                  **{f"{r}_research": {} for r in config.RESEARCHERS}}
     elif gate == "human_gate_outline":
-        field = {"plan_arc": "arc_plan", "lore": "lore_doc", "design": "visual_spec"}.get(meta["type"], "chapter_outline")
-        patch = {field: {} if field in ("arc_plan", "visual_spec") else "", "review_status": RESEARCH_APPROVED}
+        field = {"plan_arc": "arc_plan", "lore": "lore_doc", "design": "visual_spec",
+                 "style": "style_guide"}.get(meta["type"], "chapter_outline")
+        patch = {field: {} if field in ("arc_plan", "visual_spec", "style_guide") else "",
+                 "review_status": RESEARCH_APPROVED}
+    elif gate == "human_gate_image":
+        # A new prompt for the stage: the art director runs again with the notes, then image_gen.
+        # Earlier candidates stay listed (and pickable).
+        patch = {"image_prompt": "", "image_jobs": [], "image_fresh": [], "image_notice": "",
+                 "image_selection": [], "review_status": IMAGE_WORKING}
     elif gate == "human_gate_final":
         patch = {"draft_history": [v.get("draft_prose", "")], "draft_prose": "", "critique_verdict": "",
                  "critique_notes": "", "revision_count": 0, "review_status": OUTLINE_APPROVED}
-    elif gate == "human_gate_ledger" and meta["type"] == "design":
-        # The rows are built in code from the spec, so rebuilding them changes nothing: go back to the spec instead.
-        patch = {"proposed_ledger": [], "summary": "", "review_status": PENDING_OUTLINE_REVIEW}
+    elif gate == "human_gate_ledger" and meta["type"] in VISUAL_TYPES:
+        # The rows are built in code, so rebuilding them changes nothing: step back instead, to the last
+        # image stage's picks, or (no image stages) to the spec.
+        back = PENDING_IMAGE_REVIEW if v.get("image_stages") else PENDING_OUTLINE_REVIEW
+        patch = {"proposed_ledger": [], "summary": "", "review_status": back}
     elif gate == "human_gate_ledger":
         status = {"chapter": FINAL_APPROVED, "plan_arc": OUTLINE_APPROVED, "lore": OUTLINE_APPROVED}.get(
             meta["type"], RESEARCH_APPROVED)
@@ -448,6 +506,115 @@ async def regenerate(run_id: str, body: Regenerate):
     logbus.log(run_id, f"regenerate at {gate}" + (f" with notes: {notes[:80]}" if notes else ""))
     _launch(run_id, None)
     return {"ok": True}
+
+
+class ImageAction(BaseModel):
+    op: Literal["edit", "mix", "more", "discard", "restore"]
+    assets: list[str] = Field(default_factory=list)
+    instruction: str = ""
+    n: int = 1
+    tier: Literal["mid", "premium"] | None = None
+    # the author's unsent picks, kept across the action (the sandbox drops local edits while a run works)
+    selection: list[str] | None = None
+
+
+MAX_MORE = 8
+
+
+@app.post("/api/runs/{run_id}/image-action")
+async def image_action(run_id: str, body: ImageAction):
+    """At the image gate: edit one image, mix several, make more, or discard/restore candidates.
+
+    Edit, mix and more queue a job as if the image gate had run (the Regenerate pattern), so the run
+    generates the images and pauses at the same gate again. Discard and restore only mark candidates.
+    """
+    _require_run(run_id)
+    if _running(run_id):
+        raise HTTPException(409, f"run {run_id} is already running")
+    st = await _graph().aget_state(_cfg(run_id))
+    if list(st.next or []) != ["human_gate_image"]:
+        raise HTTPException(400, "run is not paused at an image gate")
+    v = dict(st.values)
+    stage = v.get("image_stage") or ""
+    cands = {c["id"]: c for c in v.get("image_candidates") or []}
+    unknown = [a for a in body.assets if a not in cands]
+    if unknown:
+        raise HTTPException(400, f"unknown images: {', '.join(unknown)}")
+    selection = [a for a in (body.selection if body.selection is not None else v.get("image_selection") or [])
+                 if a in cands]
+
+    if body.op in ("discard", "restore"):
+        if not body.assets:
+            raise HTTPException(400, "name the images to discard or restore")
+        flag = body.op == "discard"
+        updated = [{**c, "discarded": flag} if c["id"] in body.assets else c for c in cands.values()]
+        if flag:
+            selection = [a for a in selection if a not in body.assets]
+        # Written as the maestro: the run stays paused before the same gate (see command_drafts).
+        await _graph().aupdate_state(_cfg(run_id), {"image_candidates": updated, "image_selection": selection},
+                                     as_node="maestro")
+        return {"ok": True}
+
+    instruction = body.instruction.strip()
+    usable = [a for a in body.assets if cands[a].get("status") == "ok"]
+    if len(usable) != len(body.assets):
+        raise HTTPException(400, "blocked or failed images can't be edited, mixed or varied")
+    if body.op == "edit" and (len(usable) != 1 or not instruction):
+        raise HTTPException(400, "an edit takes one image and an instruction")
+    if body.op == "mix" and (len(usable) < 2 or not instruction):
+        raise HTTPException(400, "a mix takes two or more images and an instruction")
+    if body.op == "more" and len(usable) > 1:
+        raise HTTPException(400, "more images take at most one image to vary")
+    if len(usable) > 6:
+        raise HTTPException(400, "at most 6 reference images per call")
+    n = 1 if body.op in ("edit", "mix") else max(1, min(body.n, MAX_MORE))
+    spec = imagegen.STAGES[stage]
+    tier = body.tier or (cands[usable[0]].get("tier") if usable else None) or spec["tier"]
+    est = imagegen.estimate_cost(tier, spec["size"], len(usable))
+    reason = imagegen.cap_reason(int(v.get("image_count") or 0), float(v.get("image_spend_usd") or 0),
+                                 metrics.image_spend_today(), est, n)
+    if reason:
+        raise HTTPException(400, f"over the image cap: {reason}")
+    job = {"job_id": assets.next_job_id(run_id, v), "op": body.op, "n": n, "tier": tier, "parents": usable,
+           "instruction": instruction, "by": "author"}
+    metrics.record(run_id, "image_action", op=body.op, n=n, tier=tier, assets=usable, has_instruction=bool(instruction))
+    patch = {"image_jobs": [job], "image_fresh": [], "image_notice": "", "image_selection": selection,
+             "review_status": IMAGE_WORKING, "canon": lore.build_canon(run_id)}
+    await _graph().aupdate_state(_cfg(run_id), patch, as_node="human_gate_image")
+    logbus.log(run_id, f"image action: {body.op} ×{n} ({tier})" + (f" on {', '.join(usable)}" if usable else "")
+               + (f": {instruction[:80]}" if instruction else ""))
+    _launch(run_id, None)
+    return {"ok": True, "job_id": job["job_id"], "estimate_usd": round(est * n, 4)}
+
+
+# ---------------- assets ----------------
+
+@app.get("/api/assets/{asset_id}")
+def asset_file(asset_id: str, size: Literal["thumb", "preview", "full"] = "thumb"):
+    """An image: a cached preview (thumb 384px, preview 1568px) or the original file."""
+    try:
+        assets.parse_id(asset_id)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    path = assets.image_path(asset_id) if size == "full" else assets.preview(asset_id, size)
+    if path is None:
+        raise HTTPException(404, f"no image file for {asset_id}")
+    rec = assets.record(asset_id) or {}
+    return FileResponse(path, media_type="image/jpeg" if size != "full" else rec.get("mime") or "image/jpeg",
+                        headers={"Cache-Control": "private, max-age=3600"})
+
+
+@app.get("/api/assets/{asset_id}/record")
+def asset_record(asset_id: str):
+    """How an image was made: prompt, model, tier, parameters, references, cost."""
+    try:
+        assets.parse_id(asset_id)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    rec = assets.record(asset_id)
+    if rec is None:
+        raise HTTPException(404, f"no record for {asset_id}")
+    return {**rec, "file_missing": bool(rec.get("file")) and assets.image_path(asset_id) is None}
 
 
 class Adopt(BaseModel):
@@ -740,6 +907,12 @@ def timelines_put(lane: str, body: LaneBody):
 def entities_list():
     """The visual canon: every entity with its own spec, its resolved (inherited) spec and that spec's hash."""
     return lore.entities()
+
+
+@app.get("/api/lore/styles")
+def styles_list():
+    """Styles with a committed guide and the sample images still in canon."""
+    return lore.styles()
 
 
 @app.get("/api/timeline")

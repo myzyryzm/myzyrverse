@@ -3,9 +3,10 @@ import { api } from "../api";
 import ModelSelect from "./ModelSelect";
 import { EntityFields, useEntities } from "./SpecEditor";
 import type { AppConfig, EntityDraft, EntityType, NewRunPrefill, RunMeta, RunState, RunType, StoryEvent } from "../types";
-import { ENTITY_TYPE_LABELS, GATE_LABELS, NODE_LABELS, RESEARCHER_LABELS, RUN_TYPE_LABELS, entityId, slug } from "../util";
+import { ENTITY_TYPE_LABELS, GATE_LABELS, NODE_LABELS, RESEARCHER_LABELS, RUN_TYPE_LABELS, entityId, slug, usd } from "../util";
 
-const RUN_TYPES: RunType[] = ["chapter", "research", "plan_arc", "lore", "design"];
+const RUN_TYPES: RunType[] = ["chapter", "research", "plan_arc", "lore", "design", "style"];
+const VISUAL_RUNS: RunType[] = ["design", "style"];
 /** What a design run can create; styles come later from style runs. */
 const DESIGN_TYPES: EntityType[] = ["kit", "archetype", "mark", "character", "creature", "item"];
 const NEW_ENTITY: EntityDraft = { id: "", type: "kit", name: "", aliases: [], parents: [], marks: [], of: "" };
@@ -29,7 +30,17 @@ const DEFAULT_RESEARCHERS: Record<RunType, string[]> = {
   plan_arc: ["historian", "psychologist"],
   lore: ["antiquarian", "psychologist"],
   design: ["antiquarian"],
+  style: [],
 };
+
+/** `base`, or `base-2`, `base-3`... when a run already has that id. */
+function freeId(base: string, runs: RunMeta[]): string {
+  const taken = new Set(runs.map((r) => r.id));
+  if (!taken.has(base)) return base;
+  let n = 2;
+  while (taken.has(`${base}-${n}`)) n++;
+  return `${base}-${n}`;
+}
 
 export default function ControlDeck(p: Props) {
   const [creating, setCreating] = useState(false);
@@ -91,13 +102,16 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
   const [models, setModels] = useState<Record<string, string>>({});
   const modelFor = (node: string) => models[node] ?? config?.models[node] ?? "";
   const setModel = (node: string) => (m: string) => setModels((prev) => ({ ...prev, [node]: m }));
-  // Design runs: revise an existing entity (its id) or describe a new one.
-  const entities = useEntities([type === "design"]);
+  // Design and style runs: revise an existing entity (its id) or describe a new one.
+  const visualRun = VISUAL_RUNS.includes(type);
+  const entities = useEntities([visualRun]);
   const [entityPick, setEntityPick] = useState("");
   const [newEntity, setNewEntity] = useState<EntityDraft>(NEW_ENTITY);
-  const newId = entityId(newEntity.type, newEntity.name);
+  const [styleName, setStyleName] = useState("");
+  const newId = type === "style" ? entityId("style", styleName) : entityId(newEntity.type, newEntity.name);
   const idTaken = entities.some((e) => e.id === newId);
-  const entityName = entityPick ? entities.find((e) => e.id === entityPick)?.name ?? "" : newEntity.name;
+  const entityName = entityPick ? entities.find((e) => e.id === entityPick)?.name ?? ""
+    : type === "style" ? styleName : newEntity.name;
   const setEntityType = (t: EntityType) => setNewEntity((e) => ({
     ...e, type: t, of: t === "item" ? e.of : "", ...(t === "mark" ? { parents: [], marks: [] } : {}),
   }));
@@ -110,25 +124,28 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
     if (idTouched) return;
     const n = runs.filter((r) => r.type === "chapter").length + 1;
     if (type === "chapter") setId(`ch${String(n).padStart(2, "0")}`);
-    else if (type === "design") setId(`design-${slug(title || entityName) || "untitled"}`);
-    else setId(`${{ research: "r", plan_arc: "arc", lore: "lore" }[type]}-${slug(title) || "untitled"}`);
-  }, [type, title, entityName, runs, idTouched]);
+    else if (visualRun) setId(freeId(`${type}-${slug(title || entityName) || "untitled"}`, runs));
+    else setId(`${{ research: "r", plan_arc: "arc", lore: "lore" }[type as "research" | "plan_arc" | "lore"]}-${slug(title) || "untitled"}`);
+  }, [type, visualRun, title, entityName, runs, idTouched]);
 
   const changeType = (t: RunType) => {
     setType(t);
     setResearchers(DEFAULT_RESEARCHERS[t]);
+    setEntityPick("");
   };
 
   const submit = () => {
     // Pin the research agents' models on the run; later steps are picked at each pause.
     const nodes = researchers.length ? [...researchers, "research_editor"] : [];
     const chosen = Object.fromEntries(nodes.map((n) => [n, modelFor(n)]).filter(([, m]) => m));
-    const design = type !== "design" ? {} : entityPick ? { entity_id: entityPick } : { entity: { ...newEntity, id: newId } };
+    const design = !visualRun ? {} : entityPick ? { entity_id: entityPick }
+      : type === "style" ? { entity: { type: "style" as const, name: styleName.trim() } }
+      : { entity: { ...newEntity, id: newId } };
     return act(() => api.createRun({ id, type, title, brief, pov: type === "chapter" ? pov : "", researchers,
                                      target_event_id: type === "plan_arc" ? targetEvent : "", models: chosen, ...design }),
                (meta) => onDone((meta as RunMeta).id));
   };
-  const designReady = type !== "design" || !!entityPick || (!!newEntity.name.trim() && !idTaken);
+  const designReady = !visualRun || !!entityPick || (!!entityName.trim() && !idTaken);
 
   const briefHint = {
     chapter: "What should this chapter do? Who, where, what must happen, what you're unsure about.",
@@ -136,6 +153,7 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
     plan_arc: "Constraints for the arc: what must stay true, characters to use, roughly how many chapters.",
     lore: "What document do you want? e.g. 'Write Tiye's backstory: her family, how she entered the harem, what she owes and to whom.' or 'Profile the Sherden guard as a faction.'",
     design: "What must it look like, and what must it not? e.g. 'Sherden in Ramesses III's guard: horned helmets with a disc, round shields, long swords. Nothing Roman or Viking.'",
+    style: "How should images in this style be rendered, and what should the samples show? e.g. 'Baroque history painting, rendered realistically: one strong raking light, deep shadow, rich glazes. Samples: Sherden guards at a palace gate at dusk.'",
   }[type];
 
   return (
@@ -152,7 +170,28 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
         {type === "plan_arc" && "Propose the chain of milestones leading to a major event. Approved milestones become sub-events."}
         {type === "lore" && "Research → a lore document (backstory, profile, proposal) → lore ledger → commit. Adopt the approved document into prehistory with one click."}
         {type === "design" && "Research → a visual spec (silhouette, palette, materials, parts, what to avoid) → ledger → commit. The spec becomes visual canon every agent reads. No images yet."}
+        {type === "style" && <>A style guide (treatment and direction) → sample images you pick, edit or remix → ledger → commit.
+          Samples are paid image calls{config?.images ? ` (caps: ${usd(config.images.max_run_usd)} and ${config.images.max_images} images per run, ${usd(config.images.max_day_usd)} a day)` : ""}.
+          {config?.images.fake && " Images are faked right now: nothing is billed."}</>}
       </p>
+      {type === "style" && (
+        <div className="stack design-entity">
+          <select value={entityPick} onChange={(e) => setEntityPick(e.target.value)}>
+            <option value="">New style…</option>
+            {entities.filter((e) => e.type === "style").map((e) => (
+              <option key={e.id} value={e.id}>Revise {e.name}{e.style ? "" : " (no guide yet)"}</option>
+            ))}
+          </select>
+          {!entityPick && (
+            <>
+              <input placeholder="style name, e.g. Baroque" value={styleName} onChange={(e) => setStyleName(e.target.value)} />
+              <span className={`small-text ${idTaken ? "warn-text" : "muted"}`}>
+                id <code>{newId}</code>{idTaken ? ": already exists, pick it above to revise it" : " (permanent: renaming later keeps it)"}
+              </span>
+            </>
+          )}
+        </div>
+      )}
       {type === "design" && (
         <div className="stack design-entity">
           <select value={entityPick} onChange={(e) => setEntityPick(e.target.value)}>
@@ -183,7 +222,7 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
           )}
         </div>
       )}
-      <input placeholder={type === "design" ? "title (defaults to the entity's name)" : "title"} value={title}
+      <input placeholder={visualRun ? `title (defaults to the ${type === "style" ? "style" : "entity"}'s name)` : "title"} value={title}
              onChange={(e) => setTitle(e.target.value)} />
       <input placeholder="run id" value={id} onChange={(e) => { setId(e.target.value); setIdTouched(true); }} />
       {type === "chapter" && <input placeholder="POV character" value={pov} onChange={(e) => setPov(e.target.value)} />}
@@ -253,7 +292,12 @@ function RunControls({ runState, act, getEdits, config, onSelect }: Props) {
   else if (!s.started) status = { text: "Not started", cls: "idle" };
   else status = { text: s.meta.status === "reverted" ? "Reverted" : "Committed", cls: s.meta.status };
 
-  const resumeLabel = gate === "human_gate_ledger" ? "Commit run" : gate === "human_gate_final" ? "Approve prose" : "Resume pipeline";
+  const resumeLabel = gate === "human_gate_ledger" ? "Commit run" : gate === "human_gate_final" ? "Approve prose"
+    : gate === "human_gate_image" ? "Approve picks"
+    : gate === "human_gate_outline" && (s.meta.image_stages ?? []).length ? "Approve and generate" : "Resume pipeline";
+  // Visual runs build their ledger in code, so the ledger gate steps back instead of regenerating.
+  const stepBack = gate === "human_gate_ledger" && VISUAL_RUNS.includes(s.meta.type);
+  const backTo = (s.meta.image_stages ?? []).length ? "images" : "spec";
 
   return (
     <div className="stack">
@@ -293,24 +337,33 @@ function RunControls({ runState, act, getEdits, config, onSelect }: Props) {
         {s.running && <button className="ghost" onClick={() => act(() => api.cancel(id))}>Cancel</button>}
       </div>
 
-      {gate === "human_gate_ledger" && s.meta.type === "design" && (
+      {stepBack && (
         <fieldset>
-          <legend>Back to the spec</legend>
-          <button onClick={() => act(() => api.regenerate(id, ""))}>Back to the spec</button>
-          <p className="hint">These rows are built from the approved spec. This returns to the outline gate with that spec to edit it again; ledger edits are discarded.</p>
+          <legend>Back to the {backTo}</legend>
+          <button onClick={() => act(() => api.regenerate(id, ""))}>Back to the {backTo}</button>
+          <p className="hint">
+            {backTo === "images"
+              ? "These rows are built from the approved guide and your picks. This returns to the image gate to pick again; ledger edits are discarded."
+              : "These rows are built from the approved spec. This returns to the outline gate with that spec to edit it again; ledger edits are discarded."}
+          </p>
         </fieldset>
       )}
-      {gate && !(gate === "human_gate_ledger" && s.meta.type === "design") && (
+      {gate && !stepBack && (
         <fieldset>
-          <legend>{gate === "human_gate_final" ? "Force rewrite" : "Regenerate this step"}</legend>
+          <legend>{gate === "human_gate_final" ? "Force rewrite" : gate === "human_gate_image" ? "New prompt for this stage" : "Regenerate this step"}</legend>
           <textarea placeholder={gate === "human_gate_final"
             ? "Direction for the rewrite, e.g. 'the Prince betrays his mother in scene 3, not later'"
+            : gate === "human_gate_image" ? "Direction for the art director, e.g. 'a night scene by torchlight, fewer figures'"
             : "Optional direction, e.g. 'focus on the Sherden's pay and loyalty'"}
                     value={notes} onChange={(e) => setNotes(e.target.value)} />
           <button onClick={() => act(() => api.regenerate(id, notes), () => setNotes(""))}>
-            {gate === "human_gate_final" ? "Force rewrite" : "Regenerate"}
+            {gate === "human_gate_final" ? "Force rewrite" : gate === "human_gate_image" ? "Write a new prompt" : "Regenerate"}
           </button>
-          <p className="hint">Discards unsaved edits in the sandbox for this step.</p>
+          <p className="hint">
+            {gate === "human_gate_image"
+              ? "The art director writes a new prompt and a new batch is generated (paid). The images already here stay pickable."
+              : "Discards unsaved edits in the sandbox for this step."}
+          </p>
         </fieldset>
       )}
 
@@ -334,6 +387,12 @@ function RunControls({ runState, act, getEdits, config, onSelect }: Props) {
 
       <div className="usage">
         <div className="row spread"><b>Usage</b><span>{s.cost_usd ? `$${s.cost_usd.toFixed(2)} equiv.` : "—"}</span></div>
+        {s.images && (
+          <div className="row spread image-spend" title="Billed by Google, unlike Claude usage">
+            <span>Images <span className="muted">{s.values.image_count ?? 0} made{s.images.fake ? ", fake" : ""}</span></span>
+            <span>{usd(s.values.image_spend_usd)} {s.images.fake ? "(not billed)" : "billed"}</span>
+          </div>
+        )}
         {s.usage.map((u, i) => (
           <div key={i} className="small-text row spread">
             <span>{u.node} <span className="muted">{u.model.replace("claude-", "")}</span></span>

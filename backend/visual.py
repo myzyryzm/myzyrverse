@@ -107,11 +107,13 @@ def clean_entity(raw: Any) -> dict:
     }
 
 
-def check_entity(entity: dict, known: dict[str, dict], *, new: bool) -> str | None:
-    """Why this entity can't be designed, or None. `known` is the current registry by id."""
+def check_entity(entity: dict, known: dict[str, dict], *, new: bool,
+                 types: tuple[str, ...] = DESIGNABLE_TYPES) -> str | None:
+    """Why this entity can't be designed, or None. `known` is the current registry by id; `types` are the
+    entity types the run may create (design runs: DESIGNABLE_TYPES; style runs: style)."""
     eid = entity.get("id") or ""
-    if entity.get("type") not in DESIGNABLE_TYPES:
-        return f"entity type must be one of {', '.join(DESIGNABLE_TYPES)}"
+    if entity.get("type") not in types:
+        return f"entity type must be one of {', '.join(types)}"
     if not entity.get("name"):
         return "the entity needs a name"
     if len(eid) > MAX_ID or not ENTITY_ID_RE.match(eid):
@@ -122,6 +124,8 @@ def check_entity(entity: dict, known: dict[str, dict], *, new: bool) -> str | No
         return f"{eid} already exists; design a new version of it instead"
     if not new and eid not in known:
         return f"unknown entity {eid}"
+    if entity["type"] == "style" and (entity.get("parents") or entity.get("marks") or entity.get("of")):
+        return "a style has no parents, marks or owner"
     for p in entity.get("parents") or []:
         if p == eid:
             return "an entity can't be its own parent"
@@ -310,6 +314,89 @@ def render_entity(entity: dict, known: dict[str, dict]) -> str:
     if entity.get("of"):
         lines.append(f"- derived from: {names([entity['of']])}")
     return "\n".join(lines)
+
+
+# ---------------- style guides ----------------
+# A style says how things are rendered, never what they look like. It is split in two (decided):
+# the TREATMENT (how surfaces and forms are rendered) applies to every image in the style, including
+# turnarounds; the DIRECTION (lighting, composition, palette, mood) applies to illustrations only,
+# because a turnaround's flat light and orthographic views are fixed by its format.
+
+DIRECTION_FIELDS = ("lighting", "composition", "palette", "mood")
+
+STYLE_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["summary", "treatment", "direction", "avoid"],
+    "properties": {
+        "summary": {"type": "string"},
+        "treatment": {"type": "string"},
+        "direction": {"type": "object", "additionalProperties": False, "required": list(DIRECTION_FIELDS),
+                      "properties": {k: {"type": "string"} for k in DIRECTION_FIELDS}},
+        "avoid": {"type": "array", "items": {"type": "string"}},
+    },
+}
+
+
+def clean_style(raw: Any) -> dict:
+    r = raw if isinstance(raw, dict) else {}
+    d = r.get("direction") if isinstance(r.get("direction"), dict) else {}
+    return {"summary": _text(r.get("summary")), "treatment": _text(r.get("treatment")),
+            "direction": {k: _text(d.get(k)) for k in DIRECTION_FIELDS},
+            "avoid": [s for s in (_text(x) for x in (r.get("avoid") or [])) if s]}
+
+
+def style_hash(guide: dict, scope: str = "full") -> str:
+    """`treatment` covers what turnarounds depend on; `full` adds the direction (illustrations, samples)."""
+    g = clean_style(guide)
+    payload = {"treatment": g["treatment"], "avoid": g["avoid"]}
+    if scope == "full":
+        payload["direction"] = g["direction"]
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def render_style(guide: Any, *, heading: str | None = None, treatment_only: bool = False) -> str:
+    g = clean_style(guide)
+    out = [f"### {heading}"] if heading else []
+    if g["summary"]:
+        out.append(g["summary"])
+    if g["treatment"]:
+        out.append(f"- Treatment: {g['treatment']}")
+    if not treatment_only:
+        out += [f"- {k.capitalize()}: {g['direction'][k]}" for k in DIRECTION_FIELDS if g["direction"][k]]
+    if g["avoid"]:
+        out.append("- Avoid: " + "; ".join(g["avoid"]))
+    return "\n".join(out).strip()
+
+
+def asset_row(rec: dict, *, ref_id: str, name: str, depicts: dict, style_id: str = "") -> dict:
+    """The ledger row that commits one picked image to canon. Its file is copied into assets/ at commit."""
+    role = rec.get("role") or "image"
+    return {"kind": "asset", "entity": name, "change": role,
+            "detail": f"{role.replace('_', ' ')} {rec['id']}", "ref_id": ref_id,
+            "characters": [], "confidence": "high", "source": "ai", "accepted": True,
+            "data": {"asset_id": rec["id"], "role": role, "style_id": style_id, "variant": "base",
+                     "sha256": rec.get("sha256"), "depicts": depicts,
+                     "parents": [{"asset_id": p, "sha256": (rec.get("parent_hashes") or {}).get(p)}
+                                 for p in rec.get("parents") or []],
+                     "subjects": rec.get("subjects") or []}}
+
+
+def style_rows(entity: dict, guide: dict, samples: list[dict], existing: dict | None) -> list[dict]:
+    """A style run's rows: the style entity (when new or renamed), its guide, and one asset row per sample."""
+    entity = clean_entity(entity)
+    guide = clean_style(guide)
+    rows = [r for r in ledger_rows(entity, {}, existing) if r["kind"] == "entity"]
+    sample_ids = [s["id"] for s in samples]
+    h = style_hash(guide)
+    rows.append({"kind": "style_guide", "entity": entity["name"], "change": "create" if existing is None else "update",
+                 "detail": guide["summary"] or f"Style guide for {entity['name']}", "ref_id": entity["id"],
+                 "characters": [], "confidence": "high", "source": "ai", "accepted": True,
+                 "data": {**guide, "style_id": entity["id"], "samples": sample_ids, "style_hash": h,
+                          "treatment_hash": style_hash(guide, "treatment")}})
+    rows += [asset_row(s, ref_id=entity["id"], name=entity["name"], style_id=entity["id"],
+                       depicts={"spec_hash": "", "style_hash": h}) for s in samples]
+    return rows
 
 
 # ---------------- ledger rows ----------------

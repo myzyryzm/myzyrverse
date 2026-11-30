@@ -10,7 +10,7 @@ from __future__ import annotations
 import operator
 from typing import Annotated, Literal, TypedDict
 
-RunType = Literal["chapter", "research", "plan_arc", "lore", "design"]
+RunType = Literal["chapter", "research", "plan_arc", "lore", "design", "style"]
 
 # review_status values, in pipeline order
 RESEARCHING = "RESEARCHING"
@@ -21,6 +21,9 @@ PENDING_OUTLINE_REVIEW = "PENDING_OUTLINE_REVIEW"
 OUTLINE_APPROVED = "OUTLINE_APPROVED"
 PENDING_FINAL_REVIEW = "PENDING_FINAL_REVIEW"
 FINAL_APPROVED = "FINAL_APPROVED"
+IMAGE_WORKING = "IMAGE_WORKING"  # an image stage is writing its prompt or generating
+PENDING_IMAGE_REVIEW = "PENDING_IMAGE_REVIEW"
+IMAGE_APPROVED = "IMAGE_APPROVED"
 PENDING_LEDGER_REVIEW = "PENDING_LEDGER_REVIEW"
 LEDGER_APPROVED = "LEDGER_APPROVED"
 COMMITTED = "COMMITTED"
@@ -64,6 +67,22 @@ class RunState(TypedDict, total=False):
     entity_draft: dict  # id, type, name, aliases, parents, marks, of; editable at the outline gate
     image_stages: list[str]  # sketch / concept / turnaround; empty = text canon only
     visual_spec: dict
+    # style runs: the guide (treatment + direction) reviewed at the outline gate; entity_* hold the style entity
+    style_id: str
+    style_guide: dict
+
+    # image stages (backend/imagegen.py, nodes/art_director.py, nodes/image_gen.py). Bytes never live here:
+    # candidates are asset ids plus a little bookkeeping; files and full records are in runs/<id>/candidates/.
+    image_stage: str  # the stage in progress, one of image_stages
+    image_prompt: str  # the art director's prompt for the stage, format clause included
+    image_jobs: list[dict]  # queued: {job_id, op, n, tier, parents, instruction, by}; consumed by image_gen
+    image_candidates: list[dict]  # every image made in this run: {id, job_id, stage, op, status, parents, ...}
+    image_fresh: list[str]  # made by the last image_gen pass
+    image_selection: list[str]  # the author's picks for the stage, sent with Resume
+    image_picks: dict  # stage -> approved asset ids
+    image_count: int  # calls made (blocked ones included)
+    image_spend_usd: float
+    image_notice: str  # why image_gen stopped short (a cap), shown at the image gate
 
     # prose + critique loop
     draft_prose: str

@@ -72,6 +72,7 @@ NODE_SETTINGS: dict[str, dict] = {
     "grand_critic": {"model": OPUS, "effort": "high", "tools": []},
     "archivist": {"model": OPUS, "effort": "high", "tools": []},
     "designer": {"model": OPUS, "effort": "high", "tools": []},
+    "art_director": {"model": OPUS, "effort": "medium", "tools": []},
     # The command bar's agent. The only node that may write, and only through runner's write_guard;
     # no web tools, since it reads web-derived research text while it can edit files.
     "commander": {"model": OPUS, "effort": "medium", "tools": ["Read", "Grep", "Glob", "Edit", "Write"]},
@@ -92,3 +93,34 @@ MODELS: list[dict] = [
 def allowed_models() -> set[str]:
     """The listed models plus whatever a MODEL_<NODE> override set as a default."""
     return {m["id"] for m in MODELS} | {s["model"] for s in NODE_SETTINGS.values()}
+
+
+# ---------------- images (backend/imagegen.py) ----------------
+# Image models are not Claude models, so they live here and not in NODE_SETTINGS (whose entries
+# the model dropdowns assume are Claude). FAKE_IMAGES=1 keeps real Claude but makes free placeholder
+# images; FAKE_LLM implies it, so tests can never spend.
+FAKE_IMAGES = os.environ.get("FAKE_IMAGES", "").lower() in ("1", "true", "yes")
+IMAGE_TIERS = {
+    "mid": os.environ.get("IMAGE_MODEL_MID", "gemini-nano-banana-2.1"),
+    "premium": os.environ.get("IMAGE_MODEL_PREMIUM", "gemini-3-pro-image"),
+}
+# Standard paid-tier prices in USD per 1M tokens, and image output tokens per image by size.
+# Source: aistudio.google.com/docs/pricing, checked 2026-11-29. Thinking tokens bill at the text rate.
+# text_out_allowance: thinking plus non-image output tokens assumed per call when estimating ahead of a call
+# (an upper end of what was measured: mid about 1700, Pro about 300).
+IMAGE_PRICES = {
+    "gemini-nano-banana-2.1": {"input": 1.50, "text_output": 7.50, "image_output": 30.00,
+                               "image_tokens": {"1K": 1120, "2K": 1680, "4K": 3780}, "input_image_tokens": 1120,
+                               "text_out_allowance": 2500},
+    "gemini-3-pro-image": {"input": 2.00, "text_output": 12.00, "image_output": 120.00,
+                           "image_tokens": {"1K": 1120, "2K": 1120, "4K": 2000}, "input_image_tokens": 560,
+                           "text_out_allowance": 1000},
+}
+# Spend caps: enforced by the image-action endpoint, and by image_gen before every call.
+MAX_IMAGES_PER_RUN = int(os.environ.get("MAX_IMAGES_PER_RUN", "40"))
+MAX_IMAGE_SPEND_PER_RUN_USD = float(os.environ.get("MAX_IMAGE_SPEND_PER_RUN_USD", "5"))
+MAX_IMAGE_SPEND_PER_DAY_USD = float(os.environ.get("MAX_IMAGE_SPEND_PER_DAY_USD", "20"))
+MAX_IMAGE_REVISIONS = int(os.environ.get("MAX_IMAGE_REVISIONS", "2"))
+SKETCH_BATCH = int(os.environ.get("SKETCH_BATCH", "4"))
+IMAGE_CONCURRENCY = int(os.environ.get("IMAGE_CONCURRENCY", "4"))
+IMAGE_TIMEOUT_S = int(os.environ.get("IMAGE_TIMEOUT_S", "240"))

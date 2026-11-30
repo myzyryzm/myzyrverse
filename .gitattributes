@@ -1,0 +1,5 @@
+# Images committed to canon (a run's assets/ folder) are stored with Git LFS. Their JSON sidecars stay in plain git.
+runs/*/assets/*.jpg filter=lfs diff=lfs merge=lfs -text
+runs/*/assets/*.jpeg filter=lfs diff=lfs merge=lfs -text
+runs/*/assets/*.png filter=lfs diff=lfs merge=lfs -text
+runs/*/assets/*.webp filter=lfs diff=lfs merge=lfs -text

@@ -294,7 +294,7 @@ def test_start_without_researchers_takes_models(client):
     assert _calls("lore-nr")[0]["node"] == "loremaster" and _calls("lore-nr")[0]["model"] == SONNET
 
 
-@pytest.mark.parametrize("run_type", ["chapter", "research", "plan_arc", "lore", "design"])
+@pytest.mark.parametrize("run_type", ["chapter", "research", "plan_arc", "lore", "design", "style"])
 def test_next_nodes_match_what_runs(client, run_type):
     """At every gate, next_nodes names exactly the LLM nodes that run before the next pause."""
     body = {"id": f"nn-{run_type}".replace("_", "-"), "type": run_type, "researchers": ["psychologist"]}
@@ -302,6 +302,8 @@ def test_next_nodes_match_what_runs(client, run_type):
         body["target_event_id"] = client.post("/api/lore/events", json={"title": "The coup"}).json()["id"]
     if run_type == "design":
         body["entity"] = {"type": "kit", "name": "Sherden"}
+    if run_type == "style":
+        body["entity"] = {"name": "Baroque"}
     rid = body["id"]
     client.post("/api/runs", json=body)
     assert client.get(f"/api/runs/{rid}/state").json()["next_nodes"] == []  # researchers chosen at create
@@ -311,6 +313,8 @@ def test_next_nodes_match_what_runs(client, run_type):
     while s["next"]:
         expected, before = s["next_nodes"], len(_calls(rid))
         edits = {"research_proposals": _decide_all(s, "accepted")} if s["next"] == ["human_gate_research"] else {}
+        if s["next"] == ["human_gate_image"]:
+            edits = {"image_selection": [c["id"] for c in s["values"]["image_candidates"] if c["status"] == "ok"][:1]}
         client.post(f"/api/runs/{rid}/resume", json={"edits": edits})
         s = _wait(client, rid)
         assert {e["node"] for e in _calls(rid)[before:]} == set(expected), (run_type, gates)

@@ -20,6 +20,7 @@ def tmp_project(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DATA_DIR", tmp_path / "data")
     monkeypatch.setattr(config, "CHECKPOINT_DB", tmp_path / "data" / "checkpoints.sqlite")
     monkeypatch.setattr(config, "FAKE_LLM", True)
+    monkeypatch.setattr(config, "GEMINI_API_KEY", "")  # belt and braces: FAKE_LLM already picks the fake provider
     (lore / "prehistory").mkdir(parents=True)
     (lore / "prehistory" / "world.md").write_text("Egypt, 1160 BCE. Tiye plots.")
     return tmp_path

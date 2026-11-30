@@ -27,7 +27,7 @@ TEXT_FIELDS = ("research_notes", "chapter_outline", "lore_doc", "draft_prose", "
                "author_research_notes")
 # research_notes is re-rendered from background + proposals at the research gate, so those go too.
 JSON_FIELDS = ("research_background", "research_proposals", "research_proposals_cut", "arc_plan", "proposed_ledger",
-               "visual_spec")
+               "visual_spec", "style_guide")
 # Kept in meta.json / brief.md as well as in state. The agent edits the files; changes are copied into state.
 # Never exported: draft_history and usage are append-only reducers, so writing them would add, not replace.
 META_FIELDS = ("title", "pov", "characters_present")

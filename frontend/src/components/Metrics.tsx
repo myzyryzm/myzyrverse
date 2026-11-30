@@ -303,6 +303,10 @@ export default function Metrics({ onClose, notify }: Props) {
               <Stat label="Tokens out" value={compact(t.usage.output)} />
               <Stat label="Web searches" value={num(t.usage.web_searches)} />
               <Stat label="Agent turns" value={num(t.usage.num_turns)} />
+              {t.images?.calls > 0 && (
+                <Stat label="Images (billed)" value={usd(t.images.cost_usd)}
+                      sub={`${num(t.images.calls)} calls · ${num(t.images.picked)} picked · ${num(t.images.blocked)} blocked · ${usd(t.images.today_usd)} today`} />
+              )}
             </div>
             {t.partial_runs > 0 && (
               <p className="hint">

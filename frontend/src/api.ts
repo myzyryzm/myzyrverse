@@ -1,6 +1,6 @@
 import type {
-  AppConfig, Command, Entity, EntityDraft, Hook, LedgerEntry, MetricsView, OpenQuestion, RunMeta, RunState, StoryEvent,
-  TimelineItem, TimelinesView,
+  AppConfig, AssetRecord, Command, Entity, EntityDraft, Hook, LedgerEntry, MetricsView, OpenQuestion, RunMeta, RunState,
+  StoryEvent, TimelineItem, TimelinesView,
 } from "./types";
 
 async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
@@ -24,6 +24,12 @@ async function req<T>(method: string, path: string, body?: unknown): Promise<T> 
 
 const enc = encodeURIComponent;
 
+/** An image for <img src>: a cached thumbnail (384px), a preview (1568px) or the original file. */
+export const assetUrl = (assetId: string, size: "thumb" | "preview" | "full" = "thumb") =>
+  `/api/assets/${enc(assetId)}?size=${size}`;
+
+export type ImageActionOp = "edit" | "mix" | "more" | "discard" | "restore";
+
 export const api = {
   config: () => req<AppConfig>("GET", "/config"),
 
@@ -45,6 +51,12 @@ export const api = {
   revert: (id: string) => req<{ warnings: string[] }>("POST", `/runs/${enc(id)}/revert`),
   restore: (id: string) => req("POST", `/runs/${enc(id)}/restore`),
   adoptLore: (id: string, file: string) => req<RunMeta>("POST", `/runs/${enc(id)}/adopt`, { file }),
+  /** At the image gate: edit, mix or more (paid calls; the run relaunches), or discard/restore. */
+  imageAction: (id: string, body: {
+    op: ImageActionOp; assets?: string[]; instruction?: string; n?: number; tier?: "mid" | "premium";
+    selection?: string[];
+  }) => req<{ ok: boolean; job_id?: string; estimate_usd?: number }>("POST", `/runs/${enc(id)}/image-action`, body),
+  assetRecord: (assetId: string) => req<AssetRecord>("GET", `/assets/${enc(assetId)}/record`),
 
   prehistory: () => req<Record<string, string>>("GET", "/lore/prehistory"),
   savePrehistory: (name: string, text: string) => req("PUT", `/lore/prehistory/${enc(name)}`, { text }),
@@ -63,6 +75,7 @@ export const api = {
   deleteQuestion: (id: string) => req("DELETE", `/lore/open-questions/${enc(id)}`),
 
   entities: () => req<Entity[]>("GET", "/lore/entities"),
+  styles: () => req<Entity[]>("GET", "/lore/styles"),
 
   hooks: () => req<Hook[]>("GET", "/lore/hooks"),
   addHook: (text: string, about: string) => req<Hook>("POST", "/lore/hooks", { text, about }),

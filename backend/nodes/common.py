@@ -82,6 +82,7 @@ def _render_visuals(visuals: list[dict]) -> list[str]:
     """One line per entity: what it looks like at a glance, and its marks. The full specs stay out of
     every prompt; the designer gets the ones it needs as their own sections."""
     out = ["## Visual canon (what things look like; describe them this way)"]
+    visuals = [e for e in visuals if e.get("type") != "style"]  # how images are rendered, not what is in the story
     if not visuals:
         return [*out, "(none yet)"]
     names = {e["id"]: e["name"] for e in visuals}

@@ -10,12 +10,14 @@ from __future__ import annotations
 
 from .. import config, logbus
 from ..state import (
-    COMMITTED, FINAL_APPROVED, LEDGER_APPROVED, OUTLINE_APPROVED, PENDING_FINAL_REVIEW,
-    PENDING_LEDGER_REVIEW, PENDING_OUTLINE_REVIEW, PENDING_RESEARCH_EDIT, PENDING_RESEARCH_REVIEW, RESEARCH_APPROVED,
-    RESEARCHING, RunState,
+    COMMITTED, FINAL_APPROVED, IMAGE_APPROVED, IMAGE_WORKING, LEDGER_APPROVED, OUTLINE_APPROVED, PENDING_FINAL_REVIEW,
+    PENDING_IMAGE_REVIEW, PENDING_LEDGER_REVIEW, PENDING_OUTLINE_REVIEW, PENDING_RESEARCH_EDIT, PENDING_RESEARCH_REVIEW,
+    RESEARCH_APPROVED, RESEARCHING, RunState,
 )
 
 END = "__end__"
+# Visual run types and the document their designer writes (reviewed at the outline gate).
+VISUAL_DOC = {"design": "visual_spec", "style": "style_guide"}
 
 
 def decide(state: RunState) -> dict:
@@ -60,13 +62,14 @@ def decide(state: RunState) -> dict:
             return {"next_steps": "human_gate_outline"}
         return {"next_steps": "archivist"}
 
-    if run_type == "design":
-        # The spec is reviewed at the outline gate; the registrar (code, no LLM) turns it into ledger rows.
-        if not state.get("visual_spec"):
+    if run_type in VISUAL_DOC:
+        # The designer writes the spec (design) or style guide (style), reviewed at the outline gate; then each
+        # image stage in turn; then the registrar (code, no LLM) turns the approved result into ledger rows.
+        if not state.get(VISUAL_DOC[run_type]) or status == RESEARCH_APPROVED:
             return {"next_steps": "designer"}
         if status == PENDING_OUTLINE_REVIEW:
             return {"next_steps": "human_gate_outline"}
-        return {"next_steps": "registrar"}
+        return _image_route(state)
 
     if run_type != "chapter":  # never fall through to the chapter pipeline by accident
         raise ValueError(f"no route for run type {run_type!r}")
@@ -101,19 +104,58 @@ def decide(state: RunState) -> dict:
     return {"next_steps": "human_gate_final", "review_status": PENDING_FINAL_REVIEW}
 
 
+def next_stage(stages: list[str], current: str | None) -> str | None:
+    """The stage after `current` (the first when `current` is None), or None when all are done."""
+    if not current:
+        return stages[0] if stages else None
+    i = stages.index(current) + 1 if current in stages else len(stages)
+    return stages[i] if i < len(stages) else None
+
+
+def _image_route(state: RunState) -> dict:
+    """Image stages, one after another: art director (prompt and first job) -> image_gen -> image gate.
+
+    Image actions at the gate (edit, mix, more) queue jobs and set IMAGE_WORKING, so the run comes
+    back here, generates them and returns to the same gate. Approving the gate moves to the next stage.
+    """
+    status = state.get("review_status", "")
+    stages = state.get("image_stages") or []
+    if status == PENDING_IMAGE_REVIEW:
+        return {"next_steps": "human_gate_image"}
+    if status in (OUTLINE_APPROVED, IMAGE_APPROVED):
+        nxt = next_stage(stages, state.get("image_stage") if status == IMAGE_APPROVED else None)
+        if nxt is None:
+            return {"next_steps": "registrar"}
+        return {"next_steps": "art_director", "image_stage": nxt, "image_prompt": "", "image_jobs": [],
+                "image_fresh": [], "image_notice": "", "review_status": IMAGE_WORKING}
+    if status == IMAGE_WORKING:
+        if not state.get("image_prompt"):
+            return {"next_steps": "art_director"}
+        if state.get("image_jobs"):
+            return {"next_steps": "image_gen"}
+        return {"next_steps": "human_gate_image", "review_status": PENDING_IMAGE_REVIEW}
+    raise ValueError(f"no image route for status {status!r}")
+
+
 # The LLM nodes that run after resuming past a gate, until the next pause. Mirrors decide();
 # "start" is an unstarted run with no researchers ticked (research is skipped).
 _AFTER: dict[str, dict[str, list[str]]] = {
     "human_gate_research": {"chapter": ["weaver"], "research": ["archivist"],
-                            "plan_arc": ["arcmaster"], "lore": ["loremaster"], "design": ["designer"]},
-    "human_gate_outline": {"chapter": ["writer", "grand_critic"], "plan_arc": ["archivist"], "lore": ["archivist"],
-                           "design": []},  # the registrar is code
+                            "plan_arc": ["arcmaster"], "lore": ["loremaster"], "design": ["designer"],
+                            "style": ["designer"]},
+    "human_gate_outline": {"chapter": ["writer", "grand_critic"], "plan_arc": ["archivist"], "lore": ["archivist"]},
     "human_gate_final": {"chapter": ["archivist"]},
 }
 _AFTER["start"] = _AFTER["human_gate_research"]
 
 
-def llm_nodes_after(gate: str, run_type: str) -> list[str]:
+def llm_nodes_after(gate: str, run_type: str, values: dict | None = None) -> list[str]:
+    if run_type in VISUAL_DOC and gate in ("human_gate_outline", "human_gate_image"):
+        # Past the outline gate the first image stage starts; past an image gate, the next. Each stage opens
+        # with the art director; when none is left the registrar (code) runs.
+        v = values or {}
+        current = v.get("image_stage") if gate == "human_gate_image" else None
+        return ["art_director"] if next_stage(v.get("image_stages") or [], current) else []
     return list(_AFTER.get(gate, {}).get(run_type, []))
 
 

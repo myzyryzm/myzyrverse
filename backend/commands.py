@@ -103,6 +103,8 @@ def write_denied(file_path: str) -> str | None:
         return "only files inside a run's folder can be edited"
     if rel.name == "metrics.json":
         return "metrics.json is written by the app"
+    if len(rel.parts) > 2 and rel.parts[1] in ("candidates", "assets"):
+        return "image records are written by the app"
     if not p.exists():
         return "new files can't be created under runs/"
     return None
@@ -145,11 +147,19 @@ def _is_run_meta(rel: str) -> bool:
 
 
 def _entity_ids(data) -> set[str]:
-    """Entity ids in a ledger (entity and visual_spec rows) or in lore/entities.json."""
+    """Entity ids in a ledger (entity, spec, style and asset rows) or in lore/entities.json."""
     if isinstance(data, dict):  # lore/entities.json: {items, overrides}
         return {str(i.get("id")) for i in data.get("items") or [] if isinstance(i, dict)} | set(data.get("overrides") or {})
     return {str(e.get("ref_id")) for e in data or []
-            if isinstance(e, dict) and e.get("kind") in ("entity", "visual_spec", "asset")}
+            if isinstance(e, dict) and e.get("kind") in ("entity", "visual_spec", "style_guide", "asset")}
+
+
+def _asset_keys(data) -> set[tuple]:
+    """(asset id, file hash) of every asset row: what ties a ledger row to an image file."""
+    if not isinstance(data, list):
+        return set()
+    return {(str((e.get("data") or {}).get("asset_id")), str((e.get("data") or {}).get("sha256")))
+            for e in data if isinstance(e, dict) and e.get("kind") == "asset" and isinstance(e.get("data"), dict)}
 
 
 def validate(before: dict[str, str], after: dict[str, str]) -> str | None:
@@ -180,6 +190,12 @@ def validate(before: dict[str, str], after: dict[str, str]) -> str | None:
             if old_ids != new_ids:
                 return (f"{rel}: a command can't change entity ids "
                         f"({', '.join(sorted(old_ids ^ new_ids))}); rename the entity's name instead")
+            try:
+                old_assets = _asset_keys(json.loads(before.get(rel) or "[]"))
+            except ValueError:
+                old_assets = set()
+            if old_assets != _asset_keys(data):
+                return f"{rel}: a command can't change which image files the ledger points at"
     try:  # the loaders every panel and every run's canon go through
         runs.list_runs()
         runs.timeline()

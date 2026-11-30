@@ -263,11 +263,13 @@ def _entities_file():
     return config.LORE_DIR / "entities.json"
 
 
-def _visual_fold(exclude_run: str | None = None) -> tuple["OrderedDict[str, dict]", dict[str, dict]]:
-    """(entities by id, own base spec by entity id): lore/entities.json, then ledgers, then its overrides.
+def _visual_fold(exclude_run: str | None = None) -> dict:
+    """The visual canon: lore/entities.json, then ledgers in commit order, then its overrides.
 
-    A later `entity` row for the same id updates it; a later `visual_spec` row replaces the spec
-    (last committed wins). A spec whose entity no longer exists (its run was reverted) is dropped.
+    Returns {"entities": id -> entity, "specs": id -> own base spec, "styles": id -> style guide,
+    "assets": asset id -> committed asset row data}. A later `entity` row for the same id updates
+    it; a later `visual_spec` or `style_guide` row replaces the earlier one (last committed wins).
+    Specs, guides and assets whose entity no longer exists (its run was reverted) are dropped.
     """
     store = _load_store(_entities_file())
     ents: "OrderedDict[str, dict]" = OrderedDict()
@@ -277,22 +279,31 @@ def _visual_fold(exclude_run: str | None = None) -> tuple["OrderedDict[str, dict
             ents[e["id"]] = {**e, "created_by": item.get("created_by", "user"), "source_run": None,
                              "updated_by_run": None}
     specs: dict[str, dict] = {}
+    styles: dict[str, dict] = {}
+    assets: dict[str, dict] = {}
     for meta in runs.committed_runs():
         if meta["id"] == exclude_run:
             continue
         for entry in runs.read_ledger(meta["id"]):
             kind = entry.get("kind")
+            data = entry.get("data") if isinstance(entry.get("data"), dict) else {}
             if kind == "entity":
-                data = visual.clean_entity({**(entry.get("data") or {}), "id": entry.get("ref_id")})
-                if not data["id"]:
+                e = visual.clean_entity({**data, "id": entry.get("ref_id")})
+                if not e["id"]:
                     continue
-                prev = ents.get(data["id"])
-                ents[data["id"]] = {**data,
-                                    "created_by": prev["created_by"] if prev else entry.get("source", "ai"),
-                                    "source_run": prev["source_run"] if prev else meta["id"],
-                                    "updated_by_run": meta["id"]}
+                prev = ents.get(e["id"])
+                ents[e["id"]] = {**e,
+                                 "created_by": prev["created_by"] if prev else entry.get("source", "ai"),
+                                 "source_run": prev["source_run"] if prev else meta["id"],
+                                 "updated_by_run": meta["id"]}
             elif kind == "visual_spec" and entry.get("ref_id") in ents and (entry.get("change") or "base") == "base":
-                specs[entry["ref_id"]] = {**visual.clean_spec(entry.get("data")), "source_run": meta["id"]}
+                specs[entry["ref_id"]] = {**visual.clean_spec(data), "source_run": meta["id"]}
+            elif kind == "style_guide" and entry.get("ref_id") in ents:
+                styles[entry["ref_id"]] = {**visual.clean_style(data), "samples": list(data.get("samples") or []),
+                                           "style_hash": data.get("style_hash") or visual.style_hash(data),
+                                           "source_run": meta["id"]}
+            elif kind == "asset" and data.get("asset_id"):
+                assets[data["asset_id"]] = {**data, "ref_id": entry.get("ref_id"), "run_id": meta["id"]}
     for item_id, patch in store["overrides"].items():
         if item_id not in ents:
             continue
@@ -300,20 +311,36 @@ def _visual_fold(exclude_run: str | None = None) -> tuple["OrderedDict[str, dict
             del ents[item_id]
         else:
             ents[item_id].update({k: v for k, v in patch.items() if k in ("name", "aliases")})
-    return ents, {k: v for k, v in specs.items() if k in ents}
+    return {"entities": ents, "specs": {k: v for k, v in specs.items() if k in ents},
+            "styles": {k: v for k, v in styles.items() if k in ents},
+            "assets": {k: v for k, v in assets.items() if v.get("ref_id") in ents}}
 
 
 def entities(exclude_run: str | None = None) -> list[dict]:
-    """Every entity with its own spec (or None), its resolved spec and that spec's hash."""
-    ents, specs = _visual_fold(exclude_run)
+    """Every entity with its own spec (or None), its resolved spec and that spec's hash; a style entity
+    also carries its guide (`style`, with the sample asset ids that are still in canon)."""
+    fold = _visual_fold(exclude_run)
+    ents, specs, styles = fold["entities"], fold["specs"], fold["styles"]
     out = []
     for eid, e in ents.items():
         resolved = visual.resolve(eid, ents, specs)
         own = specs.get(eid)
+        guide = styles.get(eid)
         out.append({**e, "spec": {k: v for k, v in own.items() if k != "source_run"} if own else None,
                     "spec_run": own["source_run"] if own else None,
-                    "resolved": resolved, "spec_hash": visual.spec_hash(resolved)})
+                    "resolved": resolved, "spec_hash": visual.spec_hash(resolved),
+                    "style": {**guide, "samples": [s for s in guide["samples"] if s in fold["assets"]]} if guide else None})
     return out
+
+
+def styles(exclude_run: str | None = None) -> list[dict]:
+    """Style entities that have a committed guide."""
+    return [{k: e[k] for k in ("id", "name", "aliases", "source_run", "style")} for e in entities(exclude_run)
+            if e["type"] == "style" and e["style"]]
+
+
+def committed_assets(exclude_run: str | None = None) -> dict[str, dict]:
+    return _visual_fold(exclude_run)["assets"]
 
 
 def entity_index(exclude_run: str | None = None) -> dict[str, dict]:
@@ -652,7 +679,7 @@ def build_canon(run_id: str) -> dict:
         "events": evs,
         "timelines": timelines_view(run_id, evs),
         "visuals": [{k: e[k] for k in ("id", "type", "name", "aliases", "parents", "marks", "of", "spec", "resolved",
-                                        "spec_hash")}
+                                        "spec_hash", "style")}
                     for e in entities(exclude_run=run_id)],
         "previous_summaries": [
             {"run_id": m["id"], "order": m.get("order"), "title": m.get("title"), "pov": m.get("pov"),

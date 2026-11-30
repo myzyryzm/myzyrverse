@@ -1,1 +1,0 @@
-there are no guild nodes. that discovery comes later

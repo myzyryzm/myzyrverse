@@ -58,11 +58,37 @@
     "detail": "The Drought of the Bronze Age Collapse is their second coming. In 1160 they are stirring again, and the kingdoms of the world treat the old war as legend."
   },
   "lore-drought-walkers-3": {
-    "entity": "Drought War (ancient)",
-    "change": "new fact",
-    "detail": "About a thousand years before the story, a war broke out between the drought walkers and humanity. It began in the 2300–2100 BCE window and peaked around 2200–2150 BCE. The main powers were Old Kingdom Egypt and the Akkadian Empire. Their allies were the Cretans (pre-palatial communities, not a palace kingdom) and the islanders of the Cyclades. Humanity won only through Rylit. The walkers were defeated by garrisons of Rylit-marked super-soldiers posted in the desert. Within the same century the 22nd-century drought brought down both victors, Akkad and the Old Kingdom (about 2181). "
+    "deleted": true
   },
   "lore-egypt-war-of-succession-8": {
+    "deleted": true
+  },
+  "lore-greek-cyclops-war-5": {
+    "deleted": true
+  },
+  "lore-drought-walkers-10": {
+    "deleted": true
+  },
+  "lore-drought-walkers-12": {
+    "entity": "Cyclopes",
+    "change": "new fact",
+    "detail": "during the Drought War, mainland Greece was held by the Cyclopes."
+  },
+  "lore-drought-walkers-7": {
+    "deleted": true
+  },
+  "lore-drought-walkers-8": {
+    "deleted": true
+  },
+  "lore-greek-cyclops-war-4": {
+    "deleted": true
+  },
+  "lore-greek-cyclops-war-3": {
+    "entity": "Cyclops War (ancient)",
+    "change": "conduct of the campaign",
+    "detail": "The invaders landed on the Greek mainland and took it from the Cyclopes in a land campaign. They pushed the Cyclopes north through Boeotia and Thessaly to the northern mountains."
+  },
+  "lore-greek-cyclops-war-2": {
     "deleted": true
   }
 }

@@ -28,6 +28,7 @@ ARTIFACTS = {
     "sources": "sources.md",
     "proposals": "proposals.json",
     "spec": "spec.json",  # a design run's approved visual spec
+    "style": "style.json",  # a style run's approved style guide
 }
 
 

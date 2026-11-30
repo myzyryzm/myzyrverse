@@ -6,3 +6,5 @@ data/
 frontend/node_modules/
 frontend/dist/
 /instructions/
+# every generated image; only the ones committed at the ledger gate are kept (in runs/<id>/assets/, via LFS)
+runs/*/candidates/

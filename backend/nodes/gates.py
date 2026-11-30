@@ -11,7 +11,7 @@ import json
 
 from .. import logbus, runs, visual
 from ..arcplan import clean_plan, render_plan
-from ..state import FINAL_APPROVED, LEDGER_APPROVED, OUTLINE_APPROVED, RESEARCH_APPROVED, RunState
+from ..state import FINAL_APPROVED, IMAGE_APPROVED, LEDGER_APPROVED, OUTLINE_APPROVED, RESEARCH_APPROVED, RunState
 from .researchers import render_research, render_sources
 
 
@@ -50,6 +50,12 @@ async def human_gate_outline(state: RunState) -> dict:
         logbus.log(state["run_id"], f"gate: visual spec approved ({visual.spec_hash(spec)})")
         return {"visual_spec": spec, "entity_draft": visual.clean_entity(state.get("entity_draft")),
                 "review_status": OUTLINE_APPROVED, "author_notes": ""}
+    if state.get("run_type") == "style":
+        guide = visual.clean_style(state.get("style_guide"))
+        runs.write_artifact(state["run_id"], "style", json.dumps(guide, indent=2, ensure_ascii=False) + "\n")
+        logbus.log(state["run_id"], f"gate: style guide approved ({visual.style_hash(guide)})")
+        return {"style_guide": guide, "entity_draft": visual.clean_entity(state.get("entity_draft")),
+                "review_status": OUTLINE_APPROVED, "author_notes": ""}
     if state.get("run_type") == "lore":
         runs.write_artifact(state["run_id"], "lore", state.get("lore_doc", ""))
     elif state.get("run_type") == "chapter":
@@ -64,6 +70,21 @@ async def human_gate_final(state: RunState) -> dict:
     runs.write_artifact(state["run_id"], "critique", state.get("critique_notes", ""))
     logbus.log(state["run_id"], "gate: final prose approved")
     return {"review_status": FINAL_APPROVED, "author_notes": ""}
+
+
+async def human_gate_image(state: RunState) -> dict:
+    """Records the author's picks for the current image stage (checked by /resume) and approves the stage.
+
+    Edits, mixes and more images never pass through here: the image-action endpoint queues them as if
+    this gate had run, so the run generates them and pauses here again.
+    """
+    _save_notes(state)
+    stage = state.get("image_stage") or ""
+    ok = {c["id"] for c in state.get("image_candidates") or [] if c.get("stage") == stage and c.get("status") == "ok"}
+    picked = [a for a in state.get("image_selection") or [] if a in ok]
+    logbus.log(state["run_id"], f"gate: {stage} approved with {', '.join(picked) or 'no images'}")
+    return {"image_picks": {**(state.get("image_picks") or {}), stage: picked}, "image_selection": [],
+            "review_status": IMAGE_APPROVED, "author_notes": ""}
 
 
 async def human_gate_ledger(state: RunState) -> dict:

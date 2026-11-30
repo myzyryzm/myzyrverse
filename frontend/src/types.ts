@@ -1,4 +1,4 @@
-export type RunType = "chapter" | "research" | "plan_arc" | "lore" | "design";
+export type RunType = "chapter" | "research" | "plan_arc" | "lore" | "design" | "style";
 export type RunStatus = "draft" | "committed" | "reverted";
 
 export type EntityType = "kit" | "archetype" | "item" | "creature" | "mark" | "character" | "style";
@@ -35,6 +35,26 @@ export interface VisualSpec {
   avoid: string[];
 }
 
+export const DIRECTION_FIELDS = ["lighting", "composition", "palette", "mood"] as const;
+
+/** How every image in a style is rendered. The treatment applies everywhere (turnarounds use only it);
+ *  the direction is for finished scenes (samples, illustrations). A style says nothing about content. */
+export interface StyleGuide {
+  summary: string;
+  treatment: string;
+  direction: Record<(typeof DIRECTION_FIELDS)[number], string>;
+  avoid: string[];
+}
+
+/** A committed style guide: the guide plus the sample images still in canon. */
+export interface CommittedStyle extends StyleGuide {
+  style_id: string;
+  samples: string[];
+  style_hash: string;
+  treatment_hash: string;
+  source_run: string;
+}
+
 /** An entity in the visual canon, with its own spec and the spec it resolves to through its parents and marks. */
 export interface Entity extends EntityDraft {
   created_by: "ai" | "user";
@@ -44,6 +64,71 @@ export interface Entity extends EntityDraft {
   spec_run: string | null;
   resolved: VisualSpec;
   spec_hash: string;
+  /** Style entities only, once a guide is committed. */
+  style: CommittedStyle | null;
+}
+
+export type ImageOp = "generate" | "more" | "edit" | "mix";
+
+/** One generated image as the run state lists it; the full record (prompt, usage) is at /api/assets/{id}/record. */
+export interface ImageCandidate {
+  id: string;
+  job_id: string;
+  index: number;
+  stage: string;
+  role: string;
+  op: ImageOp;
+  parents: string[];
+  instruction: string;
+  by: string;
+  subject: string;
+  status: "ok" | "blocked" | "error";
+  reason: string;
+  cost_usd: number;
+  tier: "mid" | "premium";
+  model: string;
+  width: number | null;
+  height: number | null;
+  discarded: boolean;
+}
+
+/** An image's sidecar: how it was made. */
+export interface AssetRecord {
+  id: string;
+  run_id: string;
+  created_at: string;
+  stage: string;
+  role: string;
+  op: ImageOp;
+  job_id: string;
+  model: string;
+  tier: string;
+  params: { size: string; aspect: string };
+  prompt: string;
+  instruction: string;
+  references: { asset_id: string; sha256: string; as: string }[];
+  parents: string[];
+  cost_usd: number;
+  cost_basis: string;
+  duration_ms: number;
+  width: number | null;
+  height: number | null;
+  blocked_reason: string | null;
+  error: string | null;
+  text: string;
+  file: string | null;
+  file_missing: boolean;
+}
+
+/** Image settings in a design or style run's state: caps, today's spend, stage formats, estimates. */
+export interface RunImages {
+  max_images: number;
+  max_run_usd: number;
+  max_day_usd: number;
+  spent_today_usd: number;
+  fake: boolean;
+  stages: Record<string, { label: string; tier: string; n: number; size: string; aspect: string }>;
+  estimate_usd: Record<string, number>;
 }
 
 export interface RunMeta {
@@ -53,9 +138,11 @@ export interface RunMeta {
   pov: string;
   researchers: string[];
   target_event_id: string;
-  /** Design runs only. */
+  /** Design and style runs only. */
   entity_id?: string;
   entity_draft?: EntityDraft;
+  image_stages?: string[];
+  style_id?: string;
   models?: Record<string, string>;
   characters_present: string[];
   order: number | null;
@@ -69,12 +156,13 @@ export interface RunMeta {
 
 export interface LedgerEntry {
   id?: string;
-  kind: "lore" | "answer" | "new_question" | "event_update" | "sub_event" | "hook" | "entity" | "visual_spec";
+  kind: "lore" | "answer" | "new_question" | "event_update" | "sub_event" | "hook" | "entity" | "visual_spec"
+    | "style_guide" | "asset";
   entity: string;
   change: string;
   detail: string;
   ref_id: string;
-  /** entity and visual_spec rows: the structured record they commit, built in code from the approved spec. */
+  /** entity, visual_spec, style_guide and asset rows: the structured record they commit, built in code. */
   data?: Record<string, unknown>;
   /** new_question only: the author's answer, given at the ledger gate. The question is then committed as answered. */
   answer?: string;
@@ -133,6 +221,20 @@ export interface RunValues {
   lore_doc?: string;
   entity_draft?: EntityDraft;
   visual_spec?: VisualSpec;
+  style_guide?: StyleGuide;
+  image_stages?: string[];
+  image_stage?: string;
+  image_prompt?: string;
+  image_candidates?: ImageCandidate[];
+  /** Made by the last image_gen pass. */
+  image_fresh?: string[];
+  image_selection?: string[];
+  /** stage -> approved asset ids */
+  image_picks?: Record<string, string[]>;
+  image_count?: number;
+  image_spend_usd?: number;
+  /** Why image_gen stopped early (a cap), if it did. */
+  image_notice?: string;
   draft_prose?: string;
   draft_history?: string[];
   critique_notes?: string;
@@ -208,6 +310,8 @@ export interface RunState {
   log: LogLine[];
   usage: UsageRecord[];
   cost_usd: number;
+  /** Design and style runs only. */
+  images: RunImages | null;
 }
 
 export interface OpenQuestion {
@@ -254,6 +358,7 @@ export interface AppConfig {
   models: Record<string, string>;
   available_models: ModelOption[];
   max_revisions: number;
+  images: { fake: boolean; tiers: Record<string, string>; max_images: number; max_run_usd: number; max_day_usd: number };
 }
 
 export interface ModelOption {
@@ -388,6 +493,18 @@ export interface RunMetrics {
                         force_rewrites: number; approved: boolean }) | null;
   ledger: LedgerReview | null;
   ledger_regenerations: number;
+  images: ImageStats | null;
+}
+
+/** Image generation is a real bill, unlike Claude usage (subscription-equivalent), so it is counted apart. */
+export interface ImageStats {
+  calls: number;
+  cost_usd: number;
+  blocked: number;
+  errors: number;
+  actions: number;
+  picked: number;
+  by_stage: Record<string, { calls: number; cost_usd: number; blocked: number }>;
 }
 
 export interface MetricsTotals {
@@ -402,6 +519,7 @@ export interface MetricsTotals {
   prose: { runs: number; critic_rounds: number; passed: number; failed: number; avg_score: number | null;
            force_rewrites: number; approved: number; edited: number };
   ledger: LedgerReview & { runs: number; regenerations: number };
+  images: Omit<ImageStats, "by_stage"> & { runs: number; today_usd: number };
 }
 
 export type ReviewTotals = Pick<MetricsTotals, "research" | "docs" | "prose" | "ledger">;

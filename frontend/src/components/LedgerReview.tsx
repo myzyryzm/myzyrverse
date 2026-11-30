@@ -4,6 +4,8 @@ import { QuestionsContext } from "../questions";
 import { ENTITY_TYPE_LABELS } from "../util";
 import { QRef } from "./Rich";
 import { SpecView } from "./SpecEditor";
+import { StyleView } from "./StyleGuideEditor";
+import { assetUrl } from "../api";
 
 export interface LedgerGroup {
   id: string;
@@ -21,11 +23,12 @@ export const LEDGER_GROUPS: LedgerGroup[] = [
   { id: "hooks", label: "Hooks", noun: "hook", kinds: ["hook"] },
   { id: "answers", label: "Answers", noun: "answer", kinds: ["answer"] },
   { id: "events", label: "Events", noun: "event", kinds: ["event_update", "sub_event"] },
-  { id: "visuals", label: "Visual canon", noun: "visual canon row", kinds: ["entity", "visual_spec"] },
+  { id: "visuals", label: "Visual canon", noun: "visual canon row", kinds: ["entity", "visual_spec", "style_guide"] },
+  { id: "images", label: "Images", noun: "image", kinds: ["asset"] },
 ];
 
-/** Rows built in code from an approved spec: kept or dropped here, edited at the outline gate. */
-const STRUCTURED: LedgerEntry["kind"][] = ["entity", "visual_spec"];
+/** Rows built in code from an approved spec, guide or picks: kept or dropped here, edited at an earlier gate. */
+const STRUCTURED: LedgerEntry["kind"][] = ["entity", "visual_spec", "style_guide", "asset"];
 
 const KIND_LABELS: Record<LedgerEntry["kind"], string> = {
   lore: "lore",
@@ -36,6 +39,8 @@ const KIND_LABELS: Record<LedgerEntry["kind"], string> = {
   sub_event: "milestone",
   entity: "entity",
   visual_spec: "visual spec",
+  style_guide: "style guide",
+  asset: "image",
 };
 
 const DETAIL_LABEL: Partial<Record<LedgerEntry["kind"], string>> = {
@@ -266,6 +271,32 @@ function StructuredRow({ e }: { e: LedgerEntry }) {
       </>
     );
   }
+  if (e.kind === "style_guide") {
+    return (
+      <>
+        <Field label={e.change === "update" ? "Updates the guide of" : "Guide of"} value={`${e.entity} (${e.ref_id})`}
+               editing={false} onChange={() => {}} />
+        <StyleView guide={d} samples={list("samples")} />
+        <p className="hint">The guide as approved at the outline gate, with the samples picked at the image gate.
+          Images in this ledger can only be kept with their guide.</p>
+      </>
+    );
+  }
+  if (e.kind === "asset") {
+    const id = String(d.asset_id ?? "");
+    const parents = Array.isArray(d.parents) ? (d.parents as { asset_id: string }[]).map((p) => p.asset_id) : [];
+    return (
+      <>
+        <a className="ledger-image" href={assetUrl(id, "full")} target="_blank" rel="noreferrer" title="Open the full-size file">
+          <img src={assetUrl(id, "preview")} alt={id} />
+        </a>
+        <Field label={`${e.change.replace(/_/g, " ")} of`} value={`${e.entity} (${e.ref_id})`} editing={false} onChange={() => {}} />
+        <Field label="Image" value={id} editing={false} onChange={() => {}} />
+        {parents.length > 0 && <Field label="Made from" value={parents.join(", ")} editing={false} onChange={() => {}} />}
+        <p className="hint">Commit copies kept images into the run's assets folder (Git LFS). Dropped ones stay as candidates.</p>
+      </>
+    );
+  }
   return (
     <>
       <Field label={e.change === "update" ? "Updates entity" : "New entity"} value={`${e.entity} (${e.ref_id})`}
@@ -278,7 +309,7 @@ function StructuredRow({ e }: { e: LedgerEntry }) {
         </div>
       ))}
       {d.of ? <Field label="Belongs to" value={String(d.of)} editing={false} onChange={() => {}} /> : null}
-      <p className="hint">Keep this with its visual spec: a new entity's spec can't be committed without the entity.</p>
+      <p className="hint">Keep this with its spec or guide: a new entity's rows can't be committed without the entity.</p>
     </>
   );
 }

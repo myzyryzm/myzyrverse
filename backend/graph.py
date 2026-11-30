@@ -33,14 +33,14 @@ from langgraph.graph import END, START, StateGraph
 
 from . import config
 from .nodes import (
-    arcmaster, archivist, commit, designer, gates, grand_critic, loremaster, maestro, registrar, research_editor,
-    researchers, weaver, writer,
+    arcmaster, archivist, art_director, commit, designer, gates, grand_critic, image_gen, loremaster, maestro,
+    registrar, research_editor, researchers, weaver, writer,
 )
 from .state import RunState
 
-GATES = ["human_gate_research", "human_gate_outline", "human_gate_final", "human_gate_ledger"]
+GATES = ["human_gate_research", "human_gate_outline", "human_gate_final", "human_gate_ledger", "human_gate_image"]
 WORKERS = ["research_editor", "weaver", "arcmaster", "loremaster", "writer", "grand_critic", "archivist",
-           "designer", "registrar"]
+           "designer", "registrar", "art_director", "image_gen"]
 
 
 def default_nodes() -> dict:
@@ -56,11 +56,14 @@ def default_nodes() -> dict:
         "archivist": archivist.archivist,
         "designer": designer.designer,
         "registrar": registrar.registrar,
+        "art_director": art_director.art_director,
+        "image_gen": image_gen.image_gen,
         "commit": commit.commit,
         "human_gate_research": gates.human_gate_research,
         "human_gate_outline": gates.human_gate_outline,
         "human_gate_final": gates.human_gate_final,
         "human_gate_ledger": gates.human_gate_ledger,
+        "human_gate_image": gates.human_gate_image,
     }
     for name in config.RESEARCHERS:
         nodes[name] = researchers.make_researcher(name)

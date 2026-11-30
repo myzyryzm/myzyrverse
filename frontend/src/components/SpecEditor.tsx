@@ -229,13 +229,13 @@ export function EntityFields({ entity, entities, editable, onChange, fixed = tru
           <CommaInput value={entity.aliases} readOnly={ro} onChange={(aliases) => onChange({ ...entity, aliases })} />
         </label>
       </div>
-      {entity.type !== "mark" && (
+      {!["mark", "style"].includes(entity.type) && (
         <div className="field">
           <span>Inherits from: palette, materials, motifs and marks fall through to this entity</span>
           {pick("parents", parents, "No kits or archetypes yet. Design a culture kit first to share its look.")}
         </div>
       )}
-      {entity.type !== "mark" && (
+      {!["mark", "style"].includes(entity.type) && (
         <div className="field">
           <span>Marks: visible traits it carries, inherited by everything built on it</span>
           {pick("marks", marks, "No marks yet.")}
@@ -288,7 +288,7 @@ function useListText(value: string[], parse: (s: string) => string[], sep: strin
   return [text, setText] as const;
 }
 
-function LinesInput({ value, readOnly, onChange }: { value: string[]; readOnly: boolean; onChange: (v: string[]) => void }) {
+export function LinesInput({ value, readOnly, onChange }: { value: string[]; readOnly: boolean; onChange: (v: string[]) => void }) {
   const [text, setText] = useListText(value, parseLines, "\n");
   return <textarea readOnly={readOnly} value={text}
                    onChange={(e) => { setText(e.target.value); onChange(parseLines(e.target.value)); }} />;

@@ -6,6 +6,9 @@ Events (each has "kind" and "t"):
   gate_review  what the author decided when resuming past a human gate
   regenerate   the author pressed Regenerate (Force rewrite at the final gate)
   critic       one Grand Critic verdict
+  image_call   one image generation call: model, tier, cost, time, blocked or failed. A real bill,
+               unlike llm_call cost (subscription-equivalent), so it is summed separately.
+  image_action the author asked for an edit, mix or more images at the image gate
 
 Everything the Metrics view shows is derived from these events by summarize().
 Runs from before this file existed are backfilled once from the checkpoint and
@@ -22,15 +25,17 @@ from typing import Any
 
 from . import runs
 from .arcplan import render_plan
-from .visual import render_spec
+from .visual import render_spec, render_style
 
 FILE = "metrics.json"
 TOKEN_KEYS = ("input", "output", "cache_read", "cache_write")
 DECISIONS = ("accepted", "maybe", "rejected")
-DOC_FIELDS = {"plan_arc": "arc_plan", "lore": "lore_doc", "design": "visual_spec"}  # anything else: chapter_outline
-DOC_NODES = {"arc_plan": "arcmaster", "lore_doc": "loremaster", "chapter_outline": "weaver", "visual_spec": "designer"}
+DOC_FIELDS = {"plan_arc": "arc_plan", "lore": "lore_doc", "design": "visual_spec",  # anything else: chapter_outline
+              "style": "style_guide"}
+DOC_NODES = {"arc_plan": "arcmaster", "lore_doc": "loremaster", "chapter_outline": "weaver", "visual_spec": "designer",
+             "style_guide": "designer"}
 # Structured documents are compared as the markdown they render to.
-DOC_TEXT = {"arc_plan": render_plan, "visual_spec": render_spec}
+DOC_TEXT = {"arc_plan": render_plan, "visual_spec": render_spec, "style_guide": render_style}
 RESEARCH_NODES = ("antiquarian", "historian", "mythographer", "psychologist")
 REVIEW_KEYS = ("research", "docs", "prose", "ledger")
 
@@ -70,6 +75,17 @@ def record(run_id: str | None, kind: str, **fields: Any) -> None:
     data = load(run_id) or {"backfilled": False, "backfill_checked": False, "events": []}
     data["events"].append({"kind": kind, "t": runs.now_iso(), **fields})
     _save(run_id, data)
+
+
+def image_spend_today() -> float:
+    """Image spend since midnight UTC across every run: the real bill the daily cap guards."""
+    today = runs.now_iso()[:10]
+    total = 0.0
+    for meta in runs.list_runs():
+        for e in (load(meta["id"]) or {}).get("events", []):
+            if e.get("kind") == "image_call" and str(e.get("t", ""))[:10] == today:
+                total += e.get("cost_usd") or 0
+    return round(total, 6)
 
 
 def record_call(run_id: str | None, node: str, model: str, result) -> None:
@@ -165,6 +181,11 @@ def gate_review(gate: str, run_type: str, before: dict, edits: dict) -> dict | N
         return {"doc": "draft_prose", **_edit_stats(before.get("draft_prose", ""), after.get("draft_prose", ""))}
     if gate == "human_gate_ledger":
         return ledger_counts(before.get("proposed_ledger") or [], after.get("proposed_ledger") or [])
+    if gate == "human_gate_image":
+        stage = before.get("image_stage") or ""
+        made = [c for c in before.get("image_candidates") or [] if c.get("stage") == stage]
+        return {"stage": stage, "picked": len(after.get("image_selection") or []), "candidates": len(made),
+                "blocked": sum(c.get("status") == "blocked" for c in made)}
     return None
 
 
@@ -371,6 +392,22 @@ def summarize(run_id: str, meta: dict, model: str | None = None) -> dict:
                  "approved": final is not None,
                  **{k: (final or {}).get(k) for k in ("edited", "similarity", "chars_before", "chars_after")}}
 
+    # images: a real bill, kept apart from the subscription-equivalent Claude usage
+    calls = [e for e in events if e["kind"] == "image_call"]
+    images = None
+    if calls:
+        by_stage: dict[str, dict] = {}
+        for e in calls:
+            s = by_stage.setdefault(e.get("stage") or "?", {"calls": 0, "cost_usd": 0.0, "blocked": 0})
+            s["calls"] += 1
+            s["cost_usd"] = round(s["cost_usd"] + (e.get("cost_usd") or 0), 6)
+            s["blocked"] += int(bool(e.get("blocked")))
+        picks = [e for e in events if e["kind"] == "gate_review" and e.get("gate") == "human_gate_image"]
+        images = {"calls": len(calls), "cost_usd": round(sum(e.get("cost_usd") or 0 for e in calls), 6),
+                  "blocked": sum(bool(e.get("blocked")) for e in calls), "errors": sum(bool(e.get("error")) for e in calls),
+                  "actions": sum(e["kind"] == "image_action" for e in events),
+                  "picked": sum(e.get("picked") or 0 for e in picks), "by_stage": by_stage}
+
     # the ledger belongs to the archivist
     ledger_review = last_review("human_gate_ledger")
     ledger = strip(ledger_review[1]) if ledger_review and on_model("archivist", ledger_review[0]) else None
@@ -389,6 +426,7 @@ def summarize(run_id: str, meta: dict, model: str | None = None) -> dict:
         "prose": prose,
         "ledger": ledger,
         "ledger_regenerations": ledger_regens,
+        "images": images,
     }
 
 
@@ -460,6 +498,13 @@ def summarize_all(summaries: list[dict]) -> dict:
             "regenerations": sum(s["research_regenerations"] for s in summaries),
         },
         "docs": sorted(docs.values(), key=lambda d: d["doc"]),
+        "images": {
+            "runs": sum(1 for s in summaries if s.get("images")),
+            **{k: sum((s.get("images") or {}).get(k) or 0 for s in summaries)
+               for k in ("calls", "blocked", "errors", "actions", "picked")},
+            "cost_usd": round(sum((s.get("images") or {}).get("cost_usd") or 0 for s in summaries), 6),
+            "today_usd": image_spend_today(),
+        },
         "prose": {
             "runs": len(prose),
             "critic_rounds": sum(len(p["critic"]) for p in prose),

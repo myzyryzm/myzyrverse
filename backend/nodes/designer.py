@@ -40,7 +40,33 @@ def design_sections(state: RunState) -> list[tuple[str, str]]:
     return sections
 
 
+async def style_designer(state: RunState) -> dict:
+    """A style run's guide: treatment (every image) and direction (finished scenes)."""
+    entity = visual.clean_entity(state.get("entity_draft"))
+    current = (_known(state).get(entity["id"]) or {}).get("style")
+    sections = [("Style to define", visual.render_entity(entity, _known(state)))]
+    if current:
+        sections.append(("Current guide (canon; revise it as the brief asks, keep what it doesn't touch)",
+                         visual.render_style(current)))
+    sections.append(("Approved research", state.get("research_notes", "")))
+    prompt = build_prompt(state, *sections,
+                          task=f"{'Revise' if current else 'Write'} the style guide for {entity['name']} ({entity['id']}).")
+    result = await call("designer", state, prompt, sys_prompt=system_prompt("designer_style"),
+                        output_schema=visual.STYLE_SCHEMA)
+    if isinstance(result.structured_output, dict):
+        guide = visual.clean_style(result.structured_output)
+    else:
+        logbus.log(state.get("run_id"), "designer: no structured output; kept the text as the summary", kind="warn")
+        guide = visual.clean_style({"summary": result.text})
+    if not guide["summary"] and not guide["treatment"]:
+        guide["summary"] = "(the designer returned an empty guide; write it here)"
+    return {"style_guide": guide, "review_status": PENDING_OUTLINE_REVIEW, "author_notes": "",
+            "usage": usage("designer", result)}
+
+
 async def designer(state: RunState) -> dict:
+    if state.get("run_type") == "style":
+        return await style_designer(state)
     entity = visual.clean_entity(state.get("entity_draft"))
     revising = entity["id"] in _known(state)
     prompt = build_prompt(

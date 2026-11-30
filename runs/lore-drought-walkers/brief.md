@@ -1,4 +1,0 @@
-the drought walkers origin is central Arabia (modern day saudi arabia stretching south down to modern day yemen and oman). this land used to be a lush green paradise for thousands of years. however, around 1000 years before the story began (some time between 2300-2100 bce) a war between the drought walkers and humanity began. humanity was only able to win by using Rylit in their weapons and "injected" into their soldiers. this will be the first usage of Rylit (and the origin of the Rylit guild). The main powers at the time of the war will be the old kingdom of egypt and the Akkadian empire. the Minoan kingdom and the islanders of the cyclades also joined the fight. mainland greece is occupied by cyclops at this time (leave it open to whether they join the fight or not). 
-
-NOTE: i know that Arabia started becoming a desert around 4000 bce but for story sake im moving way up.
-NOTE 2: this may change some of the Rylit guild origin and i authorize
