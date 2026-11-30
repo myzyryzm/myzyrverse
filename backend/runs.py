@@ -27,11 +27,18 @@ ARTIFACTS = {
     "notes": "notes.md",
     "sources": "sources.md",
     "proposals": "proposals.json",
+    "spec": "spec.json",  # a design run's approved visual spec
 }
 
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def commit_stamp() -> str:
+    """committed_at: milliseconds, because ledgers fold in this order and last-wins slots (visual specs)
+    must not tie. Older seconds-only stamps still sort correctly against these."""
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
 def run_dir(run_id: str):
@@ -78,10 +85,12 @@ def next_chapter_order() -> int:
 
 def create_run(*, run_id: str, run_type: str, title: str, brief: str, pov: str = "",
                researchers: list[str] | None = None, target_event_id: str = "",
-               models: dict[str, str] | None = None) -> dict:
+               models: dict[str, str] | None = None, extra: dict | None = None) -> dict:
+    """`extra` holds run-type fields, e.g. a design run's entity_id, entity_draft and image_stages."""
     if exists(run_id):
         raise FileExistsError(f"run {run_id} already exists")
     meta = {
+        **(extra or {}),
         "id": run_id,
         "type": run_type,
         "title": title or run_id,
@@ -121,9 +130,10 @@ def write_ledger(run_id: str, entries: list[dict]) -> None:
 
 
 def committed_runs() -> list[dict]:
-    """Committed (not reverted) runs in the order their ledgers apply."""
+    """Committed (not reverted) runs in the order their ledgers apply. The id breaks ties between runs
+    committed in the same second, so last-wins folds (visual specs) are deterministic."""
     return sorted((m for m in list_runs() if m["status"] == "committed"),
-                  key=lambda m: m.get("committed_at") or "")
+                  key=lambda m: (m.get("committed_at") or "", m["id"]))
 
 
 def committed_chapters() -> list[dict]:

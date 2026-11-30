@@ -1,6 +1,6 @@
 import type {
-  AppConfig, Command, Hook, LedgerEntry, MetricsView, OpenQuestion, RunMeta, RunState, StoryEvent, TimelineItem,
-  TimelinesView,
+  AppConfig, Command, Entity, EntityDraft, Hook, LedgerEntry, MetricsView, OpenQuestion, RunMeta, RunState, StoryEvent,
+  TimelineItem, TimelinesView,
 } from "./types";
 
 async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
@@ -31,6 +31,8 @@ export const api = {
   createRun: (body: {
     id: string; type: string; title: string; brief: string; pov: string;
     researchers: string[]; target_event_id: string; models: Record<string, string>;
+    /** design runs: an existing entity's id, or a new entity */
+    entity_id?: string; entity?: Partial<EntityDraft>;
   }) => req<RunMeta>("POST", "/runs", body),
   deleteRun: (id: string) => req("DELETE", `/runs/${enc(id)}`),
   runState: (id: string) => req<RunState>("GET", `/runs/${enc(id)}/state`),
@@ -59,6 +61,8 @@ export const api = {
   addQuestion: (question: string, about: string) => req("POST", "/lore/open-questions", { question, about }),
   updateQuestion: (id: string, patch: Partial<OpenQuestion>) => req("PATCH", `/lore/open-questions/${enc(id)}`, patch),
   deleteQuestion: (id: string) => req("DELETE", `/lore/open-questions/${enc(id)}`),
+
+  entities: () => req<Entity[]>("GET", "/lore/entities"),
 
   hooks: () => req<Hook[]>("GET", "/lore/hooks"),
   addHook: (text: string, about: string) => req<Hook>("POST", "/lore/hooks", { text, about }),

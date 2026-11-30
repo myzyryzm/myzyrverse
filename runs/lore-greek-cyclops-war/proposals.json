@@ -1,0 +1,313 @@
+[
+  {
+    "id": "historian-1",
+    "researcher": "historian",
+    "kind": "plot",
+    "title": "Unpaid victors come home to dry islands",
+    "pitch": "",
+    "affects": [
+      "Drought War (ancient)",
+      "Cyclopes",
+      "Griffin",
+      "Arabians",
+      "Rylit",
+      "Greece"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The Drought War ends in victory and bankruptcy at the same moment. The drought that is still deepening empties the granaries of Egypt and Akkad, so they cannot pay the island crews who brought them Rylit [21, 24]. They also do not want purple-marked, physically changed soldiers settling among their own people, and they push the crews out rather than reward them [25, 26]. The crews sail home that same year and find the Cycladic cisterns dry and the harvests failed [27, 7]. The only dependable water in the Aegean lies in the mainland's spring-fed Cyclops halls. These crews are the first humans ever armed to kill a Cyclops at its own door, and the Cretans' griffins can scent Cyclopes. The same captains lead the same marked men in the same ships and take the mainland in a few campaigning seasons, the way the Catalans went from hired men to masters of Athens in eight years [21, 22].",
+        "refs": [
+          7,
+          21,
+          22,
+          24,
+          25,
+          26,
+          27
+        ],
+        "note": "the soldiers want to go home; drop that line about not wanting purple marked, physically changed soldiers. they join the fight b/c it's a fight for humanity"
+      },
+      {
+        "label": "integration",
+        "text": "This fits canon's dating of the Old Kingdom's fall to about 2181. It also pairs with the Arabians: the marked men left behind in the desert are forgotten, while those who sail home take a country. In effect it answers lore-drought-walkers-16 and griffin-27: the griffin war comes right after the Drought War and is what drives the Cyclopes out.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do Egypt and Akkad simply fail to pay the crews, or do they actively try to destroy them, as Byzantium did with the Catalans at the Adrianople banquet?",
+        "answer": ""
+      },
+      {
+        "q": "Are the Cretan crews equal partners with the Cycladic islanders, or junior allies who join only because they bring the griffins?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "antiquarian",
+      "mythographer"
+    ]
+  },
+  {
+    "id": "mythographer-3",
+    "researcher": "mythographer",
+    "kind": "world",
+    "title": "Palaces built into giants' rooms",
+    "pitch": "",
+    "affects": [
+      "Mycenae",
+      "Tiryns",
+      "Athens",
+      "Cistern kings",
+      "Cyclopes",
+      "Jon"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The Mycenaean palaces are refitted Cyclops houses, never built new. A single Cyclops hall was partitioned by humans into a megaron, storerooms and shrines. The long galleries at Tiryns were Cyclops corridors. The giant doorways were walled up with human-scale masonry, and the relieving triangle above the Lion Gate is human infill in a Cyclops opening. The deep stairs down to springs like the Perseia were the Cyclopes' own well-stairs, which is why the citadels sit on water. In 1160 the seams still show: man-sized courses laid into blocks no man could lift, and benches a man must climb onto. The Cyclopes in their northern caves have no stone houses at all, because the houses are what they lost.",
+        "refs": [
+          4,
+          19,
+          33,
+          41
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This fits canon's statement that the palaces' Cyclopean masonry was originally Cyclops homes, and the 1160 cistern kings who rule by water inside those walls. It gives Jon something physical to read as he passes through the ruins.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do the cave Cyclopes still remember which citadel belonged to which of their lines, and does that memory point them south now that the Drought is driving them out of the caves?",
+        "answer": "they know that the citadels were their ancestors' homes. they may remember the specific lines for each palatial complex but not sure"
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "antiquarian",
+      "historian"
+    ]
+  },
+  {
+    "id": "psychologist-2",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "Cyclopes: they go where the water goes",
+    "pitch": "",
+    "affects": [
+      "Cyclopes",
+      "Cistern kings",
+      "Mycenae",
+      "Jon",
+      "Jon's griffin"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "The Cyclopes are water-wise, long-lived and few. When they lose the halls, they choose their children over their doors. They go north into the mountain caves, where snowmelt springs still run, instead of dying on their thresholds. What they carry north is a grievance, not a hope: they remember the halls as theirs, and they have never thought of men as more than squatters. In 1160 they come south because the northern water is finally failing. In their own minds they are returning owners, not marauders.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This keeps strictly to the author's line, north and into caves, and fits 'since then the Cyclopes have lived in caves' and 'the Drought is now forcing them out'. Present canon also mentions Cyclopes scattering into Anatolia and the steppe; this proposal does not use that.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do Cyclopes remember particular halls as particular families' homes?",
+        "answer": ""
+      },
+      {
+        "q": "Do they think men can maintain the water-works, or do they expect the halls to fail without them?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-3",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "The line at the northern mountains",
+    "pitch": "",
+    "affects": [
+      "Cyclopes",
+      "Greece",
+      "Jon",
+      "Drought",
+      "Steppe"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The Cyclopes have no ships [12, 13], so the war is fought from the sea. The fleets land in the Argolic and Saronic gulfs, the Gulf of Corinth and the Euboean strait. They clear each coast and plain and drive the giants overland, north through Boeotia and Thessaly, into the caves of the northern mountains: the Olympus massif, the Pindus and the Meteora rocks around Theopetra [16]. The giants stop where the mountains begin, beyond the reach of the ships. That line becomes the northern edge of the palace world, with Iolkos the last human hall [17]. Greek myth keeps a garbled memory of it: a war fought between Othrys and Olympus, and monstrous children shut away in the earth [15].",
+        "refs": [
+          12,
+          13,
+          15,
+          16,
+          17
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This keeps the Cyclopes in northern caves, the setting canon's Drought now drives them out of, so Jon's northern road meets them there. Canon's later scattering into Anatolia and the steppe can run onward through Thrace.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is the line held by garrison, by treaty or by fear, and does any Thessalian lord still watch it in 1160?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-3",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "The cistern kings became what they were taught to hate",
+    "pitch": "",
+    "affects": [
+      "Cistern kings",
+      "Cyclopes",
+      "Mycenae",
+      "Tiryns",
+      "Athens",
+      "Landless raider bands"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "The cistern kings' founding story says their forebears won the halls from monsters who sat on the springs while men died of thirst. In 1160 the kings do exactly that: they ration water from Cyclops-built halls and drive off anyone they cannot feed. They cannot afford to see the likeness, so they cling to the monster story harder as the Drought deepens. Their deepest fear is not the giants' strength. It is that the giants are coming back as rightful owners, which would prove their own rule is theft.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This builds on canon's cistern kings, who rule by controlling water and drive out anyone they cannot feed, and on the Cyclopes leaving the caves. It offers a psychological tie for the open question of what binds the cistern kings to the Cyclopes, without settling it.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does any cistern king secretly keep a truer account of how his hall was taken?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-2",
+    "researcher": "mythographer",
+    "kind": "plot",
+    "title": "The curse on those who did not come",
+    "pitch": "",
+    "affects": [
+      "Cyclopes",
+      "Drought War (ancient)",
+      "Cycladic islanders",
+      "Cretans (pre-palatial)",
+      "Greek oral tradition"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The islanders' victory song for the Drought War curses the Cyclopes by name, in the manner of Meroz: they had the strength of giants and stayed in their stone houses while men died in the desert. When the veterans turn on the mainland, they see it as collecting a debt rather than theft. The song lets them strike in the same season the war ends, while their anger is still fresh, and lets them call the Cyclopes' flight north into the caves a just sentence. The song outlives the war and is the reason later Greeks remember the Cyclopes as lawless, no matter what really happened.",
+        "refs": [
+          13,
+          42,
+          43
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This proposes an answer to the open question of whether the Cyclopes fought in the Drought War (lore-drought-walkers-27): in the victors' song, they did not. It can work alongside 'The army that could not go home', adding a grievance to the hunger, or stand alone as the reason.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Did the Cyclopes really refuse the war, or did the song invent the refusal after the conquest to justify it?",
+        "answer": ""
+      },
+      {
+        "q": "Is the curse-song still sung in some form in 1160, by raider bards or hill folk?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": [
+      "psychologist"
+    ]
+  },
+  {
+    "id": "historian-3",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "The Watch on the North",
+    "pitch": "",
+    "affects": [
+      "Cyclopes",
+      "Griffin",
+      "Greece",
+      "Jon"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The conquest ends with the Cyclopes driven north into the mountain caves. The victors hold them there with a line of forts along the northern mountain edge, in the manner of Isawa on the Emishi frontier: posts pushed into Cyclops country, first manned by marked veterans with griffins and later by ever smaller levies [29]. As generations pass and the Cyclopes stay quiet in their caves, the forts are left to fall down and the watch becomes a tale. In 1160 the Drought forces the Cyclopes out of their caves, and they come south through the ruins of the forts built to keep them in.",
+        "refs": [
+          29,
+          30
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "This keeps canon's rule that the Cyclopes go north to caves, and fits the griffin canon of a scattering across northern Greece. It gives Jon's road through Greece a ruined frontier to cross.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Where does the line run: at Olympus and the edge of Thessaly, or further south?",
+        "answer": ""
+      },
+      {
+        "q": "Do the hill folk who still tell griffin war-stories descend from the levies who manned the line?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  }
+]

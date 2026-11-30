@@ -142,8 +142,10 @@ lore/events.json         where you want the story to go. Arcs (multi-chapter) an
                          Each is a world event (Elam attacks Babylon) or a personal one (someone dies saving Aegon).
 lore/timelines.json      the order each character lives through their events (edited in the Arc planner)
 lore/sources/            reference material for the researchers
+lore/entities.json       base entities of the visual canon and your overrides (design runs add the rest)
 runs/<id>/ledger.json    what each committed run changed
 runs/<id>/lore.md        a lore run's approved document
+runs/<id>/spec.json      a design run's approved visual spec
 runs/<id>/notes.md       your notes on the research for that run
 runs/<id>/proposals.json research proposals with your decisions, notes and answers
 runs/<id>/sources.md     the run's numbered research sources
@@ -158,6 +160,14 @@ There is no single global sequence to maintain. The **Story order** view derives
 A lore run's document is a proposal. From the ledger gate or after commit, **Adopt into prehistory** in the Lore doc tab appends it to a prehistory file you pick (or a new one). Runs never write prehistory on their own; the one exception is an instruction you type in the [command bar](#command-bar).
 
 **Present** lore is never stored as one file. It is rebuilt by replaying the ledgers of committed runs in commit order, like replaying git commits. Reverting a run marks it reverted, so its lore changes, answers, new questions, event progress and prose all drop out together. Restoring brings them back.
+
+## Visual canon
+
+A **design** run settles what something looks like, as text, before any image is made. It designs one **entity**: a culture kit (what a people share: palette, materials, motifs), an archetype (a whole figure, such as a Sherden mercenary), a mark (a visible trait such as Rylit eyes), a character, a creature or an item. Each entity has a permanent typed id (`kit-sherden`, `arch-sherden-mercenary`); renaming it later keeps the id, which is what images and later runs point at.
+
+The run is research (the Antiquarian by default, steered to the visual record) → the **Designer** writes the **visual spec** (summary, silhouette, size, palette, materials, motifs, separable components, marks, what to avoid) → you edit it at the outline gate, along with the entity's name, aliases, parents and marks → ledger → commit. The ledger rows are built in code from the approved spec; at the ledger gate **Back to the spec** returns to the outline gate to change it. The spec describes the thing, never the picture: art style belongs to a style, so the same spec can later be rendered in the book's style and in a game's.
+
+Entities inherit: an archetype built on a kit gets the kit's palette, materials and motifs unless it overrides them, and marks attached to any entity apply to everything built on it. Every agent's canon includes a one-line **Visual canon** entry per entity, so the Writer describes a Sherden the same way in every chapter. Browse the full specs under **Visual canon** in the canon browser. Reverting a design run removes its entity and spec like any other ledger rows; the revert warns about later runs that built on it. Images come in a later phase.
 
 Your manual edits to questions and events are stored as overrides and always win over what runs proposed. Manual present-lore notes can be attached to a run (reverted with it) or kept general.
 

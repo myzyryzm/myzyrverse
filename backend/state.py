@@ -10,7 +10,7 @@ from __future__ import annotations
 import operator
 from typing import Annotated, Literal, TypedDict
 
-RunType = Literal["chapter", "research", "plan_arc", "lore"]
+RunType = Literal["chapter", "research", "plan_arc", "lore", "design"]
 
 # review_status values, in pipeline order
 RESEARCHING = "RESEARCHING"
@@ -58,6 +58,12 @@ class RunState(TypedDict, total=False):
     chapter_outline: str
     arc_plan: dict  # structured: overview, milestones, risks (backend/arcplan.py)
     lore_doc: str
+
+    # design runs (backend/visual.py): the entity being designed and its visual spec
+    entity_id: str
+    entity_draft: dict  # id, type, name, aliases, parents, marks, of; editable at the outline gate
+    image_stages: list[str]  # sketch / concept / turnaround; empty = text canon only
+    visual_spec: dict
 
     # prose + critique loop
     draft_prose: str

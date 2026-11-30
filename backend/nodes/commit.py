@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from .. import logbus, runs
+import json
+
+from .. import logbus, runs, visual
 from ..arcplan import render_plan
 from ..state import COMMITTED, RunState
 
@@ -27,7 +29,10 @@ async def commit(state: RunState) -> dict:
         runs.write_artifact(run_id, "plan", render_plan(state.get("arc_plan")))
     if state.get("run_type") == "lore":
         runs.write_artifact(run_id, "lore", state.get("lore_doc", ""))
-    runs.update_meta(run_id, status="committed", committed_at=runs.now_iso(),
+    if state.get("run_type") == "design":
+        spec = visual.clean_spec(state.get("visual_spec"))
+        runs.write_artifact(run_id, "spec", json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    runs.update_meta(run_id, status="committed", committed_at=runs.commit_stamp(),
                      characters_present=state.get("characters_present") or [])
     if state.get("run_type") == "chapter":
         runs.compile_manuscript()

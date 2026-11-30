@@ -87,9 +87,26 @@ RESEARCH_SCHEMA = {
 }
 
 
+# Design runs settle what something looks like, so research is steered to the visual record.
+DESIGN_FOCUS = {
+    "antiquarian": ("This is a design run: the author needs the visual record of {name}. Focus on material evidence: "
+                    "dress, hair, headgear, weapons and armour, colours and dyes, materials and construction, insignia, "
+                    "and what reliefs, tomb paintings and finds show. Name the anachronisms an artist is likely to slip in."),
+}
+DESIGN_FOCUS_DEFAULT = "This is a design run for {name}: keep to what bears on how it looks."
+
+
+def task_for(name: str, state: RunState) -> str:
+    task = TASKS[name]
+    if state.get("run_type") == "design":
+        entity = (state.get("entity_draft") or {}).get("name") or state.get("title") or "the entity"
+        task += " " + DESIGN_FOCUS.get(name, DESIGN_FOCUS_DEFAULT).format(name=entity)
+    return task
+
+
 def make_researcher(name: str):
     async def researcher(state: RunState) -> dict:
-        prompt = build_prompt(state, task=TASKS[name])
+        prompt = build_prompt(state, task=task_for(name, state))
         result = await call(name, state, prompt, sys_prompt=system_prompt(name, research=True), research=True,
                             output_schema=RESEARCH_SCHEMA)
         out = result.structured_output if isinstance(result.structured_output, dict) else None

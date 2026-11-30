@@ -294,12 +294,14 @@ def test_start_without_researchers_takes_models(client):
     assert _calls("lore-nr")[0]["node"] == "loremaster" and _calls("lore-nr")[0]["model"] == SONNET
 
 
-@pytest.mark.parametrize("run_type", ["chapter", "research", "plan_arc", "lore"])
+@pytest.mark.parametrize("run_type", ["chapter", "research", "plan_arc", "lore", "design"])
 def test_next_nodes_match_what_runs(client, run_type):
     """At every gate, next_nodes names exactly the LLM nodes that run before the next pause."""
     body = {"id": f"nn-{run_type}".replace("_", "-"), "type": run_type, "researchers": ["psychologist"]}
     if run_type == "plan_arc":
         body["target_event_id"] = client.post("/api/lore/events", json={"title": "The coup"}).json()["id"]
+    if run_type == "design":
+        body["entity"] = {"type": "kit", "name": "Sherden"}
     rid = body["id"]
     client.post("/api/runs", json=body)
     assert client.get(f"/api/runs/{rid}/state").json()["next_nodes"] == []  # researchers chosen at create

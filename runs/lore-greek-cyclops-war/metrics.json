@@ -1,0 +1,389 @@
+{
+  "backfilled": false,
+  "backfill_checked": true,
+  "events": [
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T00:43:10+00:00",
+      "node": "psychologist",
+      "model": "claude-opus-5-5",
+      "session_id": "7c555676-b054-4aad-a78f-436df6ef6ce5",
+      "cost_usd": 0.9752337999999999,
+      "duration_ms": 128387,
+      "duration_api_ms": 129405,
+      "num_turns": 4,
+      "web_searches": 0,
+      "input_tokens": 37504,
+      "output_tokens": 13598,
+      "cache_read_tokens": 117655,
+      "cache_write_tokens": 84540
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T00:44:25+00:00",
+      "node": "mythographer",
+      "model": "claude-opus-5-5",
+      "session_id": "a3ea6ae6-5d01-46da-8077-50c1e71999f2",
+      "cost_usd": 1.4091258,
+      "duration_ms": 203575,
+      "duration_api_ms": 249068,
+      "num_turns": 14,
+      "web_searches": 10,
+      "input_tokens": 178236,
+      "output_tokens": 29632,
+      "cache_read_tokens": 231415,
+      "cache_write_tokens": 106016
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T00:44:58+00:00",
+      "node": "antiquarian",
+      "model": "claude-opus-5-5",
+      "session_id": "8c595d6b-47df-4a38-8fb6-061a0281acdb",
+      "cost_usd": 1.639053,
+      "duration_ms": 236426,
+      "duration_api_ms": 295662,
+      "num_turns": 20,
+      "web_searches": 14,
+      "input_tokens": 250275,
+      "output_tokens": 39147,
+      "cache_read_tokens": 597873,
+      "cache_write_tokens": 113846
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T00:45:33+00:00",
+      "node": "historian",
+      "model": "claude-opus-5-5",
+      "session_id": "5854ba31-611a-4f60-a895-5d13eff85ecd",
+      "cost_usd": 1.7201143,
+      "duration_ms": 271619,
+      "duration_api_ms": 330941,
+      "num_turns": 20,
+      "web_searches": 14,
+      "input_tokens": 279472,
+      "output_tokens": 41542,
+      "cache_read_tokens": 531585,
+      "cache_write_tokens": 116998
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T00:45:55+00:00",
+      "node": "research_editor",
+      "model": "claude-opus-5-5",
+      "session_id": "12d00f46-53bf-4494-a9d7-9b6f81a360cc",
+      "cost_usd": 0.3964913,
+      "duration_ms": 21496,
+      "duration_api_ms": 23376,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 42685,
+      "output_tokens": 2243,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 43473
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-29T00:45:55+00:00",
+      "started": "2026-11-29T00:41:01+00:00",
+      "ended": "2026-11-29T00:45:55+00:00",
+      "outcome": "paused:human_gate_research",
+      "duration_ms": 294381
+    },
+    {
+      "kind": "regenerate",
+      "t": "2026-11-29T00:50:04+00:00",
+      "gate": "human_gate_research",
+      "has_notes": true
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T00:52:55+00:00",
+      "node": "psychologist",
+      "model": "claude-opus-5-5",
+      "session_id": "1fbf28be-a3b7-4129-b3d5-3c19620ea864",
+      "cost_usd": 1.0412868,
+      "duration_ms": 170527,
+      "duration_api_ms": 171931,
+      "num_turns": 4,
+      "web_searches": 0,
+      "input_tokens": 37625,
+      "output_tokens": 16974,
+      "cache_read_tokens": 122472,
+      "cache_write_tokens": 84242
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T00:53:40+00:00",
+      "node": "historian",
+      "model": "claude-opus-5-5",
+      "session_id": "7871f275-6b35-4072-b827-70904c5d8292",
+      "cost_usd": 1.4489338000000003,
+      "duration_ms": 214975,
+      "duration_api_ms": 265818,
+      "num_turns": 17,
+      "web_searches": 11,
+      "input_tokens": 230145,
+      "output_tokens": 33395,
+      "cache_read_tokens": 430325,
+      "cache_write_tokens": 103698
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T00:53:40+00:00",
+      "node": "mythographer",
+      "model": "claude-opus-5-5",
+      "session_id": "ac94759d-52bb-4ff6-af9d-60e944d5c6fc",
+      "cost_usd": 1.404141,
+      "duration_ms": 215796,
+      "duration_api_ms": 246600,
+      "num_turns": 15,
+      "web_searches": 9,
+      "input_tokens": 170472,
+      "output_tokens": 29536,
+      "cache_read_tokens": 490666,
+      "cache_write_tokens": 100369
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T00:54:03+00:00",
+      "node": "antiquarian",
+      "model": "claude-opus-5-5",
+      "session_id": "d5b17448-2ddf-44b6-910c-e8c3154c4e2d",
+      "cost_usd": 1.5715922,
+      "duration_ms": 238135,
+      "duration_api_ms": 290480,
+      "num_turns": 19,
+      "web_searches": 13,
+      "input_tokens": 246500,
+      "output_tokens": 36971,
+      "cache_read_tokens": 618844,
+      "cache_write_tokens": 106627
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T00:54:25+00:00",
+      "node": "research_editor",
+      "model": "claude-opus-5-5",
+      "session_id": "e2157298-3145-4c5f-9f0a-2d9dfdf32a09",
+      "cost_usd": 0.38414980000000004,
+      "duration_ms": 22153,
+      "duration_api_ms": 23301,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 42428,
+      "output_tokens": 2253,
+      "cache_read_tokens": 1351,
+      "cache_write_tokens": 41865
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-29T00:54:25+00:00",
+      "started": "2026-11-29T00:50:04+00:00",
+      "ended": "2026-11-29T00:54:25+00:00",
+      "outcome": "paused:human_gate_research",
+      "duration_ms": 261561
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-11-29T17:10:03+00:00",
+      "gate": "human_gate_research",
+      "accepted": 5,
+      "maybe": 0,
+      "rejected": 2,
+      "accepted_with_notes": 0,
+      "total": 7,
+      "cut_by_editor": 5,
+      "by_researcher": {
+        "historian": {
+          "accepted": 2
+        },
+        "mythographer": {
+          "accepted": 1,
+          "rejected": 1
+        },
+        "psychologist": {
+          "accepted": 1,
+          "rejected": 1
+        },
+        "antiquarian": {
+          "accepted": 1
+        }
+      },
+      "by_kind": {
+        "plot": {
+          "accepted": 1,
+          "rejected": 1
+        },
+        "world": {
+          "accepted": 3
+        },
+        "characterization": {
+          "accepted": 1,
+          "rejected": 1
+        }
+      },
+      "by_researcher_kind": {
+        "historian": {
+          "plot": {
+            "accepted": 1
+          },
+          "world": {
+            "accepted": 1
+          }
+        },
+        "mythographer": {
+          "world": {
+            "accepted": 1
+          },
+          "plot": {
+            "rejected": 1
+          }
+        },
+        "psychologist": {
+          "characterization": {
+            "accepted": 1,
+            "rejected": 1
+          }
+        },
+        "antiquarian": {
+          "world": {
+            "accepted": 1
+          }
+        }
+      },
+      "notes_by_researcher": {}
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T17:12:03+00:00",
+      "node": "loremaster",
+      "model": "claude-opus-5-5",
+      "session_id": "9a826567-ce2a-4eee-8b51-0f2ef2390e35",
+      "cost_usd": 0.6467201,
+      "duration_ms": 118666,
+      "duration_api_ms": 119260,
+      "num_turns": 1,
+      "web_searches": 0,
+      "input_tokens": 47818,
+      "output_tokens": 12779,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 48345
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-29T17:12:03+00:00",
+      "started": "2026-11-29T17:10:03+00:00",
+      "ended": "2026-11-29T17:12:03+00:00",
+      "outcome": "paused:human_gate_outline",
+      "duration_ms": 119463
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-11-29T17:22:03+00:00",
+      "gate": "human_gate_outline",
+      "doc": "lore_doc",
+      "edited": false,
+      "chars_before": 12415,
+      "chars_after": 12415,
+      "similarity": 1.0
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-29T17:22:11+00:00",
+      "started": "2026-11-29T17:22:03+00:00",
+      "ended": "2026-11-29T17:22:11+00:00",
+      "outcome": "cancelled",
+      "duration_ms": 8034
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T17:23:17+00:00",
+      "node": "archivist",
+      "model": "claude-opus-5-5",
+      "session_id": "63ac1a73-b626-4cf1-bca1-ceb00fb47792",
+      "cost_usd": 0.1371181,
+      "duration_ms": 49612,
+      "duration_api_ms": 50133,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 50981,
+      "output_tokens": 6098,
+      "cache_read_tokens": 52016,
+      "cache_write_tokens": 0
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-29T17:23:18+00:00",
+      "started": "2026-11-29T17:22:27+00:00",
+      "ended": "2026-11-29T17:23:18+00:00",
+      "outcome": "paused:human_gate_ledger",
+      "duration_ms": 50254
+    },
+    {
+      "kind": "regenerate",
+      "t": "2026-11-29T17:36:27+00:00",
+      "gate": "human_gate_ledger",
+      "has_notes": true
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-11-29T17:37:31+00:00",
+      "node": "archivist",
+      "model": "claude-opus-5-5",
+      "session_id": "e027eaa9-9ea0-4b55-a9fe-639e342bf679",
+      "cost_usd": 0.5559261999999999,
+      "duration_ms": 63841,
+      "duration_api_ms": 64350,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 51098,
+      "output_tokens": 7328,
+      "cache_read_tokens": 1598,
+      "cache_write_tokens": 50535
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-29T17:37:31+00:00",
+      "started": "2026-11-29T17:36:27+00:00",
+      "ended": "2026-11-29T17:37:31+00:00",
+      "outcome": "paused:human_gate_ledger",
+      "duration_ms": 64511
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-11-29T17:47:21+00:00",
+      "gate": "human_gate_ledger",
+      "kept": 38,
+      "dropped": 3,
+      "added_by_user": 0,
+      "answered": 0,
+      "by_kind": {
+        "lore": {
+          "kept": 12,
+          "dropped": 3
+        },
+        "answer": {
+          "kept": 3,
+          "dropped": 0
+        },
+        "new_question": {
+          "kept": 15,
+          "dropped": 0
+        },
+        "hook": {
+          "kept": 8,
+          "dropped": 0
+        }
+      }
+    },
+    {
+      "kind": "segment",
+      "t": "2026-11-29T17:47:21+00:00",
+      "started": "2026-11-29T17:47:21+00:00",
+      "ended": "2026-11-29T17:47:21+00:00",
+      "outcome": "finished",
+      "duration_ms": 21
+    }
+  ]
+}

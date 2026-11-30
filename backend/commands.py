@@ -29,7 +29,7 @@ from .runner import run_agent
 
 COMMAND_HEADING = "## Command\n\n"  # the author's text follows this, last in the prompt (fakes.py reads it)
 TEXT_SUFFIXES = (".md", ".json")
-PROTECTED_META = ("id", "type", "status", "order", "created_at", "committed_at")
+PROTECTED_META = ("id", "type", "status", "order", "created_at", "committed_at", "entity_id")
 ID_RE = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{4}$")
 KEEP = 30  # finished command records kept on disk
 MAX_DIFF_LINES = 400  # per file, in the rendered diff
@@ -144,6 +144,14 @@ def _is_run_meta(rel: str) -> bool:
     return len(parts) == 3 and parts[0] == config.RUNS_DIR.name and parts[2] == "meta.json"
 
 
+def _entity_ids(data) -> set[str]:
+    """Entity ids in a ledger (entity and visual_spec rows) or in lore/entities.json."""
+    if isinstance(data, dict):  # lore/entities.json: {items, overrides}
+        return {str(i.get("id")) for i in data.get("items") or [] if isinstance(i, dict)} | set(data.get("overrides") or {})
+    return {str(e.get("ref_id")) for e in data or []
+            if isinstance(e, dict) and e.get("kind") in ("entity", "visual_spec", "asset")}
+
+
 def validate(before: dict[str, str], after: dict[str, str]) -> str | None:
     """A reason the edited files would break the app, or None if they still load."""
     for rel, text in after.items():
@@ -163,6 +171,15 @@ def validate(before: dict[str, str], after: dict[str, str]) -> str | None:
             changed = [k for k in PROTECTED_META if old.get(k) != data.get(k)]
             if changed:
                 return f"{rel}: a command can't change {', '.join(changed)}"
+        if rel.endswith("/ledger.json") or rel == f"{config.LORE_DIR.name}/entities.json":
+            # Entity ids are what images and later runs point at: a rename changes the name, never the id.
+            try:
+                old_ids, new_ids = _entity_ids(json.loads(before.get(rel) or "[]")), _entity_ids(data)
+            except ValueError:
+                old_ids, new_ids = set(), _entity_ids(data)
+            if old_ids != new_ids:
+                return (f"{rel}: a command can't change entity ids "
+                        f"({', '.join(sorted(old_ids ^ new_ids))}); rename the entity's name instead")
     try:  # the loaders every panel and every run's canon go through
         runs.list_runs()
         runs.timeline()

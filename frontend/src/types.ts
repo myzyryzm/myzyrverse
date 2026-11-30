@@ -1,5 +1,50 @@
-export type RunType = "chapter" | "research" | "plan_arc" | "lore";
+export type RunType = "chapter" | "research" | "plan_arc" | "lore" | "design";
 export type RunStatus = "draft" | "committed" | "reverted";
+
+export type EntityType = "kit" | "archetype" | "item" | "creature" | "mark" | "character" | "style";
+
+/** Who an entity is. The id is an immutable typed slug (arch-sherden-mercenary) that images and later runs point at. */
+export interface EntityDraft {
+  id: string;
+  type: EntityType;
+  name: string;
+  aliases: string[];
+  /** Fall-through chain: kit -> archetype -> character. */
+  parents: string[];
+  /** Mark entities (visible traits) every descendant inherits. */
+  marks: string[];
+  /** Items only: the archetype or character it belongs to. */
+  of: string;
+}
+
+export interface PaletteRow { name: string; hex: string; where: string }
+export interface MaterialRow { name: string; where: string }
+export interface ComponentRow { name: string; description: string; item_id: string }
+
+/** What an entity looks like, independent of any rendering style. */
+export interface VisualSpec {
+  summary: string;
+  silhouette: string;
+  height_cm: number;
+  build: string;
+  palette: PaletteRow[];
+  materials: MaterialRow[];
+  motifs: string[];
+  components: ComponentRow[];
+  marks: string[];
+  avoid: string[];
+}
+
+/** An entity in the visual canon, with its own spec and the spec it resolves to through its parents and marks. */
+export interface Entity extends EntityDraft {
+  created_by: "ai" | "user";
+  source_run: string | null;
+  updated_by_run: string | null;
+  spec: VisualSpec | null;
+  spec_run: string | null;
+  resolved: VisualSpec;
+  spec_hash: string;
+}
 
 export interface RunMeta {
   id: string;
@@ -8,6 +53,9 @@ export interface RunMeta {
   pov: string;
   researchers: string[];
   target_event_id: string;
+  /** Design runs only. */
+  entity_id?: string;
+  entity_draft?: EntityDraft;
   models?: Record<string, string>;
   characters_present: string[];
   order: number | null;
@@ -21,11 +69,13 @@ export interface RunMeta {
 
 export interface LedgerEntry {
   id?: string;
-  kind: "lore" | "answer" | "new_question" | "event_update" | "sub_event" | "hook";
+  kind: "lore" | "answer" | "new_question" | "event_update" | "sub_event" | "hook" | "entity" | "visual_spec";
   entity: string;
   change: string;
   detail: string;
   ref_id: string;
+  /** entity and visual_spec rows: the structured record they commit, built in code from the approved spec. */
+  data?: Record<string, unknown>;
   /** new_question only: the author's answer, given at the ledger gate. The question is then committed as answered. */
   answer?: string;
   characters?: string[];
@@ -81,6 +131,8 @@ export interface RunValues {
   chapter_outline?: string;
   arc_plan?: ArcPlan;
   lore_doc?: string;
+  entity_draft?: EntityDraft;
+  visual_spec?: VisualSpec;
   draft_prose?: string;
   draft_history?: string[];
   critique_notes?: string;

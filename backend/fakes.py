@@ -121,6 +121,19 @@ def _fake(node: str, prompt: str, schema: dict | None) -> AgentResult:
             "summary": f"fake critic: {verdict}",
             "notes": [{"issue": "placeholder issue", "quote": "lamps guttered", "fix": "placeholder fix"}],
         })
+    if node == "designer":
+        m = re.search(r"^- name: (.+)$", prompt, flags=re.M)
+        name = m.group(1).strip() if m else "the entity"
+        return AgentResult(text="", structured_output={
+            "summary": f"Placeholder look for {name}." + _echo(prompt),
+            "silhouette": "Placeholder silhouette", "height_cm": 170, "build": "lean",
+            "palette": [{"name": "undyed linen", "hex": "#e8dfc8", "where": "kilt"},
+                        {"name": "bronze", "hex": "#b08d57", "where": "helmet"}],
+            "materials": [{"name": "bronze", "where": "helmet and blade"}],
+            "motifs": ["placeholder motif"],
+            "components": [{"name": "Placeholder helmet", "description": "horned, with a disc", "item_id": ""}],
+            "marks": [], "avoid": ["Roman segmented armour"],
+        })
     if node == "archivist" and "This was an arc plan" in prompt:
         # Milestones become sub_events in code; the fake still returns a stray one to show it is ignored.
         return AgentResult(text="", structured_output={

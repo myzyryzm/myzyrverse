@@ -17,6 +17,11 @@ you add by hand; lore runs add theirs through `hook` ledger entries (you untick
 the ones you don't want at the ledger gate). Same base -> ledgers -> overrides
 view as open questions. Agents never see hooks: they are notes for you.
 
+VISUAL CANON: the entity registry and each entity's visual spec (backend/visual.py). Design
+runs add them through `entity` and `visual_spec` ledger rows; lore/entities.json holds base
+items and your overrides. Same base -> ledgers -> overrides view, so a reverted design run's
+entities and specs drop out with it.
+
 TIMELINES: lore/timelines.json orders events per character ("lanes"). Who takes
 part in an event is still event.characters; a lane only says in what order that
 character lives through their events. The global story order is derived from
@@ -30,7 +35,7 @@ import re
 import uuid
 from collections import OrderedDict, defaultdict
 
-from . import config, runs
+from . import config, runs, visual
 
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 _-]{0,63}$")
 
@@ -250,6 +255,69 @@ def create_hook(text: str, about: str = "") -> dict:
 
 def delete_hook(item_id: str) -> None:
     _patch(config.HOOKS_FILE, item_id, {"deleted": True})
+
+
+# ---------- visual canon: entities and their visual specs (backend/visual.py) ----------
+
+def _entities_file():
+    return config.LORE_DIR / "entities.json"
+
+
+def _visual_fold(exclude_run: str | None = None) -> tuple["OrderedDict[str, dict]", dict[str, dict]]:
+    """(entities by id, own base spec by entity id): lore/entities.json, then ledgers, then its overrides.
+
+    A later `entity` row for the same id updates it; a later `visual_spec` row replaces the spec
+    (last committed wins). A spec whose entity no longer exists (its run was reverted) is dropped.
+    """
+    store = _load_store(_entities_file())
+    ents: "OrderedDict[str, dict]" = OrderedDict()
+    for item in store["items"]:
+        e = visual.clean_entity(item)
+        if e["id"]:
+            ents[e["id"]] = {**e, "created_by": item.get("created_by", "user"), "source_run": None,
+                             "updated_by_run": None}
+    specs: dict[str, dict] = {}
+    for meta in runs.committed_runs():
+        if meta["id"] == exclude_run:
+            continue
+        for entry in runs.read_ledger(meta["id"]):
+            kind = entry.get("kind")
+            if kind == "entity":
+                data = visual.clean_entity({**(entry.get("data") or {}), "id": entry.get("ref_id")})
+                if not data["id"]:
+                    continue
+                prev = ents.get(data["id"])
+                ents[data["id"]] = {**data,
+                                    "created_by": prev["created_by"] if prev else entry.get("source", "ai"),
+                                    "source_run": prev["source_run"] if prev else meta["id"],
+                                    "updated_by_run": meta["id"]}
+            elif kind == "visual_spec" and entry.get("ref_id") in ents and (entry.get("change") or "base") == "base":
+                specs[entry["ref_id"]] = {**visual.clean_spec(entry.get("data")), "source_run": meta["id"]}
+    for item_id, patch in store["overrides"].items():
+        if item_id not in ents:
+            continue
+        if patch.get("deleted"):
+            del ents[item_id]
+        else:
+            ents[item_id].update({k: v for k, v in patch.items() if k in ("name", "aliases")})
+    return ents, {k: v for k, v in specs.items() if k in ents}
+
+
+def entities(exclude_run: str | None = None) -> list[dict]:
+    """Every entity with its own spec (or None), its resolved spec and that spec's hash."""
+    ents, specs = _visual_fold(exclude_run)
+    out = []
+    for eid, e in ents.items():
+        resolved = visual.resolve(eid, ents, specs)
+        own = specs.get(eid)
+        out.append({**e, "spec": {k: v for k, v in own.items() if k != "source_run"} if own else None,
+                    "spec_run": own["source_run"] if own else None,
+                    "resolved": resolved, "spec_hash": visual.spec_hash(resolved)})
+    return out
+
+
+def entity_index(exclude_run: str | None = None) -> dict[str, dict]:
+    return {e["id"]: e for e in entities(exclude_run)}
 
 
 # ---------- character timelines (lanes) and derived story order ----------
@@ -533,13 +601,23 @@ def add_manual_entry(entry: dict, run_id: str | None = None) -> dict:
 
 def _later_conflicts(run_id: str) -> list[str]:
     target = runs.read_meta(run_id)
-    entities = {e.get("entity") for e in runs.read_ledger(run_id) if e.get("entity")}
+    ledger = runs.read_ledger(run_id)
+    names = {e.get("entity") for e in ledger if e.get("entity")}
+    # Entities this run created: later runs that build on them lose their footing when it is reverted.
+    created = {e.get("ref_id") for e in ledger if e.get("kind") == "entity" and e.get("change") == "create"}
     warnings = []
+    order = lambda m: (m.get("committed_at") or "", m["id"])  # noqa: E731  same key as committed_runs()
     for meta in runs.committed_runs():
-        if meta["id"] == run_id or (meta.get("committed_at") or "") <= (target.get("committed_at") or ""):
+        if meta["id"] == run_id or order(meta) <= order(target):
             continue
         for e in runs.read_ledger(meta["id"]):
-            if e.get("entity") in entities:
+            data = e.get("data") if isinstance(e.get("data"), dict) else {}
+            uses = {*(data.get("parents") or []), *(data.get("marks") or []), data.get("of") or ""} & created
+            if e.get("kind") in ("entity", "visual_spec") and (e.get("ref_id") in created or uses):
+                via = f" (uses {', '.join(sorted(uses))})" if uses else ""
+                warnings.append(f"{meta['id']} builds on {e.get('ref_id')} {e.get('kind').replace('_', ' ')}{via}, "
+                                "which this run created; it drops out of canon until this run is restored")
+            elif e.get("entity") in names:
                 warnings.append(f"{meta['id']} also changed {e['entity']}: {e.get('change', '')} {e.get('detail', '')}".strip())
     return warnings
 
@@ -573,6 +651,9 @@ def build_canon(run_id: str) -> dict:
         "open_questions": questions,
         "events": evs,
         "timelines": timelines_view(run_id, evs),
+        "visuals": [{k: e[k] for k in ("id", "type", "name", "aliases", "parents", "marks", "of", "spec", "resolved",
+                                        "spec_hash")}
+                    for e in entities(exclude_run=run_id)],
         "previous_summaries": [
             {"run_id": m["id"], "order": m.get("order"), "title": m.get("title"), "pov": m.get("pov"),
              "summary": runs.read_artifact(m["id"], "summary")}

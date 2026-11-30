@@ -60,6 +60,17 @@ def decide(state: RunState) -> dict:
             return {"next_steps": "human_gate_outline"}
         return {"next_steps": "archivist"}
 
+    if run_type == "design":
+        # The spec is reviewed at the outline gate; the registrar (code, no LLM) turns it into ledger rows.
+        if not state.get("visual_spec"):
+            return {"next_steps": "designer"}
+        if status == PENDING_OUTLINE_REVIEW:
+            return {"next_steps": "human_gate_outline"}
+        return {"next_steps": "registrar"}
+
+    if run_type != "chapter":  # never fall through to the chapter pipeline by accident
+        raise ValueError(f"no route for run type {run_type!r}")
+
     # chapter
     if not state.get("chapter_outline"):
         return {"next_steps": "weaver"}
@@ -94,8 +105,9 @@ def decide(state: RunState) -> dict:
 # "start" is an unstarted run with no researchers ticked (research is skipped).
 _AFTER: dict[str, dict[str, list[str]]] = {
     "human_gate_research": {"chapter": ["weaver"], "research": ["archivist"],
-                            "plan_arc": ["arcmaster"], "lore": ["loremaster"]},
-    "human_gate_outline": {"chapter": ["writer", "grand_critic"], "plan_arc": ["archivist"], "lore": ["archivist"]},
+                            "plan_arc": ["arcmaster"], "lore": ["loremaster"], "design": ["designer"]},
+    "human_gate_outline": {"chapter": ["writer", "grand_critic"], "plan_arc": ["archivist"], "lore": ["archivist"],
+                           "design": []},  # the registrar is code
     "human_gate_final": {"chapter": ["archivist"]},
 }
 _AFTER["start"] = _AFTER["human_gate_research"]

@@ -22,12 +22,15 @@ from typing import Any
 
 from . import runs
 from .arcplan import render_plan
+from .visual import render_spec
 
 FILE = "metrics.json"
 TOKEN_KEYS = ("input", "output", "cache_read", "cache_write")
 DECISIONS = ("accepted", "maybe", "rejected")
-DOC_FIELDS = {"plan_arc": "arc_plan", "lore": "lore_doc"}  # anything else: chapter_outline
-DOC_NODES = {"arc_plan": "arcmaster", "lore_doc": "loremaster", "chapter_outline": "weaver"}
+DOC_FIELDS = {"plan_arc": "arc_plan", "lore": "lore_doc", "design": "visual_spec"}  # anything else: chapter_outline
+DOC_NODES = {"arc_plan": "arcmaster", "lore_doc": "loremaster", "chapter_outline": "weaver", "visual_spec": "designer"}
+# Structured documents are compared as the markdown they render to.
+DOC_TEXT = {"arc_plan": render_plan, "visual_spec": render_spec}
 RESEARCH_NODES = ("antiquarian", "historian", "mythographer", "psychologist")
 REVIEW_KEYS = ("research", "docs", "prose", "ledger")
 
@@ -156,7 +159,7 @@ def gate_review(gate: str, run_type: str, before: dict, edits: dict) -> dict | N
         return research_counts(proposals, len(after.get("research_proposals_cut") or []))
     if gate == "human_gate_outline":
         field = DOC_FIELDS.get(run_type, "chapter_outline")
-        text = render_plan if field == "arc_plan" else (lambda d: d or "")  # compare the plan as markdown
+        text = DOC_TEXT.get(field, lambda d: d or "")
         return {"doc": field, **_edit_stats(text(before.get(field)), text(after.get(field)))}
     if gate == "human_gate_final":
         return {"doc": "draft_prose", **_edit_stats(before.get("draft_prose", ""), after.get("draft_prose", ""))}
@@ -342,7 +345,7 @@ def summarize(run_id: str, meta: dict, model: str | None = None) -> dict:
     # the outline / arc plan / lore doc belongs to the node that wrote it
     outline = last_review("human_gate_outline")
     doc_field = (outline[1] if outline else {}).get("doc") or DOC_FIELDS.get(meta.get("type"), "chapter_outline")
-    doc_node = DOC_NODES[doc_field]
+    doc_node = DOC_NODES.get(doc_field, "weaver")
     doc = None
     if on_model(doc_node, outline[0] if outline else None):
         last_outline = outline[1] if outline else None

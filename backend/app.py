@@ -23,11 +23,11 @@ from fastapi.staticfiles import StaticFiles
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from pydantic import BaseModel, Field
 
-from . import commands, config, logbus, lore, metrics, runs
+from . import commands, config, logbus, lore, metrics, runs, visual
 from .graph import build_graph, prune_stale_channels
 from .nodes.maestro import llm_nodes_after
 from .state import (
-    FINAL_APPROVED, OUTLINE_APPROVED, RESEARCH_APPROVED, RESEARCHING,
+    FINAL_APPROVED, OUTLINE_APPROVED, PENDING_OUTLINE_REVIEW, RESEARCH_APPROVED, RESEARCHING,
 )
 
 STATE = {"graph": None, "checkpointer": None}
@@ -37,7 +37,7 @@ ERRORS: dict[str, str] = {}
 # Fields the UI may edit at a gate. Anything else in an edit payload is rejected.
 EDITABLE = {"research_notes", "chapter_outline", "arc_plan", "lore_doc", "draft_prose", "critique_notes",
             "proposed_ledger", "summary", "characters_present", "pov", "brief", "title",
-            "author_research_notes", "research_proposals"}
+            "author_research_notes", "research_proposals", "visual_spec", "entity_draft"}
 
 
 @asynccontextmanager
@@ -135,13 +135,62 @@ async def _backfill_metrics(run_id: str) -> None:
 
 class NewRun(BaseModel):
     id: str
-    type: Literal["chapter", "research", "plan_arc", "lore"]
+    type: Literal["chapter", "research", "plan_arc", "lore", "design"]
     title: str = ""
     brief: str = ""
     pov: str = ""
     researchers: list[str] = Field(default_factory=list)
     target_event_id: str = ""
     models: dict[str, str] = Field(default_factory=dict)  # node -> model id
+    # design runs: either entity_id (revise an existing entity) or entity (a new one: type, name, parents...)
+    entity_id: str = ""
+    entity: dict | None = None
+    image_stages: list[str] = Field(default_factory=list)
+
+
+def _design_fields(body: NewRun) -> dict:
+    """The meta fields of a design run, or a 400 explaining what is wrong with its entity."""
+    if body.image_stages:
+        raise HTTPException(400, "image stages are not available yet: a design run writes the visual spec only")
+    known = lore.entity_index()
+    if body.entity_id:
+        if body.entity_id not in known:
+            raise HTTPException(400, f"unknown entity {body.entity_id}")
+        draft, new = visual.clean_entity(known[body.entity_id]), False
+    elif body.entity:
+        draft, new = visual.clean_entity(body.entity), True
+    else:
+        raise HTTPException(400, "a design run needs an entity: pick an existing one or describe a new one")
+    reason = visual.check_entity(draft, known, new=new)
+    if reason:
+        raise HTTPException(400, reason)
+    pending = [m["id"] for m in runs.list_runs()
+               if m["type"] == "design" and m["status"] == "draft" and m.get("entity_id") == draft["id"]]
+    if pending:
+        raise HTTPException(400, f"{pending[0]} is already designing {draft['id']}; finish or delete it first")
+    return {"entity_id": draft["id"], "entity_draft": draft, "image_stages": []}
+
+
+def _check_entity_edit(run_id: str, before: dict, edited) -> dict:
+    """A design run's entity as edited at a gate: name, aliases, parents, marks and `of` may change, id and type may not."""
+    draft = visual.clean_entity(edited)
+    if draft["id"] != before.get("id") or draft["type"] != before.get("type"):
+        raise HTTPException(400, "an entity's id and type can't change; start a new design run instead")
+    known = lore.entity_index(exclude_run=run_id)
+    reason = visual.check_entity(draft, known, new=draft["id"] not in known)
+    if reason:
+        raise HTTPException(400, reason)
+    return draft
+
+
+def _check_design_ledger(ledger: list[dict]) -> None:
+    """A new entity's spec can't be kept without the entity: canon would drop the spec as an orphan."""
+    kept = lambda e: e.get("accepted", True)  # noqa: E731
+    dropped_new = {e.get("ref_id") for e in ledger if e.get("kind") == "entity" and e.get("change") == "create"
+                   and not kept(e)}
+    orphans = sorted({e.get("ref_id") for e in ledger if e.get("kind") == "visual_spec" and kept(e)} & dropped_new)
+    if orphans:
+        raise HTTPException(400, f"keep the entity row for {', '.join(orphans)} with its visual spec, or drop both")
 
 
 class Start(BaseModel):
@@ -188,10 +237,12 @@ def create_run(body: NewRun):
     if body.type == "plan_arc" and not body.target_event_id:
         raise HTTPException(400, "plan_arc runs need a target_event_id")
     _check_models(body.models)
+    extra = _design_fields(body) if body.type == "design" else {}
+    title = body.title or (extra["entity_draft"]["name"] if extra else "")
     try:
-        meta = runs.create_run(run_id=body.id, run_type=body.type, title=body.title, brief=body.brief,
+        meta = runs.create_run(run_id=body.id, run_type=body.type, title=title, brief=body.brief,
                                pov=body.pov, researchers=body.researchers, target_event_id=body.target_event_id,
-                               models=body.models)
+                               models=body.models, extra=extra)
     except (ValueError, FileExistsError) as e:
         raise HTTPException(400, str(e))
     metrics.init(body.id)
@@ -287,6 +338,9 @@ async def start_run(run_id: str, body: Start | None = None):
         "revision_count": 0,
         "review_status": RESEARCHING,
     }
+    if meta["type"] == "design":
+        initial.update(entity_id=meta["entity_id"], entity_draft=meta["entity_draft"],
+                       image_stages=meta.get("image_stages") or [], visual_spec={})
     logbus.log(run_id, f"start ({meta['type']})")
     _launch(run_id, initial)
     return {"ok": True}
@@ -308,8 +362,18 @@ async def resume_run(run_id: str, body: Resume):
         undecided = sum(p.get("decision", "pending") == "pending" for p in proposals)
         if undecided:
             raise HTTPException(400, f"{undecided} proposal(s) still need a decision: accept, maybe or reject")
-    metrics.record_gate_review(run_id, st.next[0], st.values.get("run_type", ""), dict(st.values), body.edits)
-    patch = {**body.edits, "canon": lore.build_canon(run_id)}
+    edits = dict(body.edits)
+    if "visual_spec" in edits:
+        if not isinstance(edits["visual_spec"], dict):
+            raise HTTPException(400, "visual_spec must be an object")
+        edits["visual_spec"] = visual.clean_spec(edits["visual_spec"])
+    if "entity_draft" in edits:
+        edits["entity_draft"] = _check_entity_edit(run_id, st.values.get("entity_draft") or {}, edits["entity_draft"])
+        runs.update_meta(run_id, entity_draft=edits["entity_draft"])
+    if st.next[0] == "human_gate_ledger" and st.values.get("run_type") == "design":
+        _check_design_ledger(edits.get("proposed_ledger", st.values.get("proposed_ledger")) or [])
+    metrics.record_gate_review(run_id, st.next[0], st.values.get("run_type", ""), dict(st.values), edits)
+    patch = {**edits, "canon": lore.build_canon(run_id)}
     if body.models:
         models = {**(st.values.get("models") or {}), **body.models}
         patch["models"] = models
@@ -364,13 +428,17 @@ async def regenerate(run_id: str, body: Regenerate):
                  "research_sources": [],
                  **{f"{r}_research": {} for r in config.RESEARCHERS}}
     elif gate == "human_gate_outline":
-        field = {"plan_arc": "arc_plan", "lore": "lore_doc"}.get(meta["type"], "chapter_outline")
-        patch = {field: {} if field == "arc_plan" else "", "review_status": RESEARCH_APPROVED}
+        field = {"plan_arc": "arc_plan", "lore": "lore_doc", "design": "visual_spec"}.get(meta["type"], "chapter_outline")
+        patch = {field: {} if field in ("arc_plan", "visual_spec") else "", "review_status": RESEARCH_APPROVED}
     elif gate == "human_gate_final":
         patch = {"draft_history": [v.get("draft_prose", "")], "draft_prose": "", "critique_verdict": "",
                  "critique_notes": "", "revision_count": 0, "review_status": OUTLINE_APPROVED}
+    elif gate == "human_gate_ledger" and meta["type"] == "design":
+        # The rows are built in code from the spec, so rebuilding them changes nothing: go back to the spec instead.
+        patch = {"proposed_ledger": [], "summary": "", "review_status": PENDING_OUTLINE_REVIEW}
     elif gate == "human_gate_ledger":
-        status = {"chapter": FINAL_APPROVED, "plan_arc": OUTLINE_APPROVED, "lore": OUTLINE_APPROVED}.get(meta["type"], RESEARCH_APPROVED)
+        status = {"chapter": FINAL_APPROVED, "plan_arc": OUTLINE_APPROVED, "lore": OUTLINE_APPROVED}.get(
+            meta["type"], RESEARCH_APPROVED)
         patch = {"proposed_ledger": [], "summary": "", "review_status": status}
     else:
         raise HTTPException(400, f"cannot regenerate at {gate}")
@@ -666,6 +734,12 @@ def timelines_put(lane: str, body: LaneBody):
         return lore.set_lane(lane, body.ids)
     except ValueError as e:
         raise HTTPException(400, str(e))
+
+
+@app.get("/api/lore/entities")
+def entities_list():
+    """The visual canon: every entity with its own spec, its resolved (inherited) spec and that spec's hash."""
+    return lore.entities()
 
 
 @app.get("/api/timeline")

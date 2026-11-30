@@ -469,6 +469,11 @@ sup.ref a:hover { text-decoration: underline; }
 .command-status-detail { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .modal.command-modal { width: min(1100px, 100%); }
+.browse-link { margin-left: auto; }
+.modal.browse { width: min(1100px, 100%); }
+.browse-topic { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8px; }
+.browse-topic-title { font: 600 15px/1.3 var(--serif); }
+.browse-section h3 { font: 700 19px/1.2 var(--serif); color: var(--accent); margin: 6px 0 4px; scroll-margin-top: 8px; }
 .command-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); }
 .command-list { border-right: 1px solid var(--line); overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
 .command-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; white-space: normal; background: transparent; border-color: transparent; }
@@ -515,3 +520,28 @@ sup.ref a:hover { text-decoration: underline; }
   .command-status { flex-wrap: wrap; padding-left: 0; }
   .command-status-detail { flex-basis: 100%; order: 5; }
 }
+
+/* ---- visual canon: spec editor, spec view, entity picks ---- */
+.spec-editor input[readonly], .spec-editor textarea[readonly] { background: var(--panel-2); }
+.spec-row { flex-wrap: nowrap; }
+.spec-row.stacked { gap: 4px; }
+.spec-row.stacked > .small.ghost { align-self: flex-end; }
+.spec-row .spec-hex { flex: 0 0 84px; min-width: 0; font-family: ui-monospace, monospace; }
+.spec-height { flex: 0 0 130px; }
+.spec-add { align-self: flex-start; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); vertical-align: -2px; margin-right: 4px; flex: none; }
+.spec-row > .swatch { width: 22px; height: 22px; margin: 0; }
+.swatch-input { flex: 0 0 30px; width: 30px; min-width: 0; height: 28px; padding: 1px; border-radius: 4px; }
+.swatch-tag em { font-style: normal; color: var(--muted); }
+.spec-inherited > summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+.spec-inherited > .card { margin-top: 6px; }
+.spec-view { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.spec-view .spec-summary { margin: 0 0 2px; }
+.spec-line > span:first-child { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-right: 6px; }
+.spec-line ul { margin: 2px 0 0; padding-left: 18px; }
+.entity-fields { gap: 6px; }
+.tag.pick { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; font-size: 12px; padding: 2px 7px; }
+.tag.pick input { width: auto; margin: 0; }
+.tag.pick.on { color: var(--accent); border-color: var(--accent); }
+.design-entity { gap: 6px; }
+.browse-entity { display: flex; flex-direction: column; gap: 4px; padding: 4px 0 8px; }

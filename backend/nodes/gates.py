@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 
-from .. import logbus, runs
+from .. import logbus, runs, visual
 from ..arcplan import clean_plan, render_plan
 from ..state import FINAL_APPROVED, LEDGER_APPROVED, OUTLINE_APPROVED, RESEARCH_APPROVED, RunState
 from .researchers import render_research, render_sources
@@ -44,9 +44,15 @@ async def human_gate_outline(state: RunState) -> dict:
         runs.write_artifact(state["run_id"], "plan", render_plan(plan))
         logbus.log(state["run_id"], f"gate: arc plan approved with {len(plan['milestones'])} milestone(s)")
         return {"arc_plan": plan, "review_status": OUTLINE_APPROVED, "author_notes": ""}
+    if state.get("run_type") == "design":
+        spec = visual.clean_spec(state.get("visual_spec"))  # the author may have blanked rows
+        runs.write_artifact(state["run_id"], "spec", json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+        logbus.log(state["run_id"], f"gate: visual spec approved ({visual.spec_hash(spec)})")
+        return {"visual_spec": spec, "entity_draft": visual.clean_entity(state.get("entity_draft")),
+                "review_status": OUTLINE_APPROVED, "author_notes": ""}
     if state.get("run_type") == "lore":
         runs.write_artifact(state["run_id"], "lore", state.get("lore_doc", ""))
-    else:
+    elif state.get("run_type") == "chapter":
         runs.write_artifact(state["run_id"], "outline", state.get("chapter_outline", ""))
     logbus.log(state["run_id"], "gate: outline approved")
     return {"review_status": OUTLINE_APPROVED, "author_notes": ""}

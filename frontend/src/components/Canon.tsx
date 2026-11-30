@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "../api";
+import CanonBrowser, { type BrowseKind } from "./CanonBrowser";
 import type { Hook, LedgerEntry, OpenQuestion, RunMeta, StoryEvent } from "../types";
 import { errMsg } from "../util";
 
@@ -16,9 +17,17 @@ interface Props {
 
 export default function Canon(props: Props) {
   const [tab, setTab] = useState<Tab>("prehistory");
+  const [browse, setBrowse] = useState(false);
+  const closeBrowse = useCallback(() => setBrowse(false), []);
+  const browseKind: BrowseKind = tab === "questions" ? "questions" : tab === "hooks" ? "hooks" : "facts";
   return (
     <>
-      <div className="col-title">The Canon</div>
+      <div className="col-title">
+        The Canon
+        <button className="ghost small browse-link" title="Read facts, open questions and hooks by topic"
+                onClick={() => setBrowse(true)}>Browse…</button>
+      </div>
+      {browse && <CanonBrowser initial={browseKind} notify={props.notify} onClose={closeBrowse} />}
       <nav className="tabs">
         {(["prehistory", "present", "questions", "hooks", "events"] as Tab[]).map((t) => (
           <button key={t} className={tab === t ? "active" : ""} onClick={() => setTab(t)}>

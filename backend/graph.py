@@ -12,7 +12,8 @@
 
 Research runs skip weaver/writer/critic; plan_arc runs use the arcmaster in
 place of the weaver and the outline gate for the plan; lore runs use the loremaster in place of the
-weaver and the outline gate for the lore document.
+weaver and the outline gate for the lore document; design runs use the designer for the visual
+spec at the outline gate and the registrar (code) in place of the archivist.
 
 LangGraph pieces used:
   * StateGraph + TypedDict: nodes return partial updates, merged per field.
@@ -32,12 +33,14 @@ from langgraph.graph import END, START, StateGraph
 
 from . import config
 from .nodes import (
-    arcmaster, archivist, commit, gates, grand_critic, loremaster, maestro, research_editor, researchers, weaver, writer,
+    arcmaster, archivist, commit, designer, gates, grand_critic, loremaster, maestro, registrar, research_editor,
+    researchers, weaver, writer,
 )
 from .state import RunState
 
 GATES = ["human_gate_research", "human_gate_outline", "human_gate_final", "human_gate_ledger"]
-WORKERS = ["research_editor", "weaver", "arcmaster", "loremaster", "writer", "grand_critic", "archivist"]
+WORKERS = ["research_editor", "weaver", "arcmaster", "loremaster", "writer", "grand_critic", "archivist",
+           "designer", "registrar"]
 
 
 def default_nodes() -> dict:
@@ -51,6 +54,8 @@ def default_nodes() -> dict:
         "writer": writer.writer,
         "grand_critic": grand_critic.grand_critic,
         "archivist": archivist.archivist,
+        "designer": designer.designer,
+        "registrar": registrar.registrar,
         "commit": commit.commit,
         "human_gate_research": gates.human_gate_research,
         "human_gate_outline": gates.human_gate_outline,

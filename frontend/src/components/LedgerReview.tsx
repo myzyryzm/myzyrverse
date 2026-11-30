@@ -1,7 +1,9 @@
 import { useContext, useEffect, useState } from "react";
 import type { LedgerEntry } from "../types";
 import { QuestionsContext } from "../questions";
+import { ENTITY_TYPE_LABELS } from "../util";
 import { QRef } from "./Rich";
+import { SpecView } from "./SpecEditor";
 
 export interface LedgerGroup {
   id: string;
@@ -19,7 +21,11 @@ export const LEDGER_GROUPS: LedgerGroup[] = [
   { id: "hooks", label: "Hooks", noun: "hook", kinds: ["hook"] },
   { id: "answers", label: "Answers", noun: "answer", kinds: ["answer"] },
   { id: "events", label: "Events", noun: "event", kinds: ["event_update", "sub_event"] },
+  { id: "visuals", label: "Visual canon", noun: "visual canon row", kinds: ["entity", "visual_spec"] },
 ];
+
+/** Rows built in code from an approved spec: kept or dropped here, edited at the outline gate. */
+const STRUCTURED: LedgerEntry["kind"][] = ["entity", "visual_spec"];
 
 const KIND_LABELS: Record<LedgerEntry["kind"], string> = {
   lore: "lore",
@@ -28,6 +34,8 @@ const KIND_LABELS: Record<LedgerEntry["kind"], string> = {
   hook: "hook (not canon)",
   event_update: "event progress",
   sub_event: "milestone",
+  entity: "entity",
+  visual_spec: "visual spec",
 };
 
 const DETAIL_LABEL: Partial<Record<LedgerEntry["kind"], string>> = {
@@ -102,7 +110,7 @@ export default function LedgerReview({ group, entries, editable, onChange, onClo
       const key = ev.key.toLowerCase();
       if (key === "k") decide(true);
       if (key === "d") decide(false);
-      if (key === "e") { ev.preventDefault(); setEditing((x) => !x); }
+      if (key === "e" && !STRUCTURED.includes(e.kind)) { ev.preventDefault(); setEditing((x) => !x); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -110,7 +118,9 @@ export default function LedgerReview({ group, entries, editable, onChange, onClo
 
   const keptCount = idxs.filter((j) => kept(entries[j])).length;
   const answeredCount = idxs.filter((j) => kept(entries[j]) && answered(entries[j])).length;
-  const canEdit = editable && editing;
+  const structured = !!e && STRUCTURED.includes(e.kind);
+  const canEdit = editable && editing && !structured;
+  const canAdd = editable && !group.kinds.every((k) => STRUCTURED.includes(k));
 
   return (
     <div className="modal-overlay" onMouseDown={(ev) => { if (ev.target === ev.currentTarget) onClose(); }}>
@@ -127,13 +137,13 @@ export default function LedgerReview({ group, entries, editable, onChange, onClo
               <button className="small" onClick={() => setAll(false)}>Drop all</button>
             </>
           )}
-          {editable && <button className="small" onClick={add}>+ Add {group.noun}</button>}
+          {canAdd && <button className="small" onClick={add}>+ Add {group.noun}</button>}
           <button className="ghost" onClick={onClose} aria-label="Close">✕</button>
         </div>
 
         {!e ? (
           <div className="review-body empty-state">
-            <p className="muted">No {group.noun}s in this run.{editable ? ` Use + Add ${group.noun} to write one.` : ""}</p>
+            <p className="muted">No {group.noun}s in this run.{canAdd ? ` Use + Add ${group.noun} to write one.` : ""}</p>
           </div>
         ) : (
           <>
@@ -157,7 +167,7 @@ export default function LedgerReview({ group, entries, editable, onChange, onClo
                 <span className={`decision-chip ${kept(e) ? "accepted" : "rejected"}`}>
                   {!kept(e) ? "Dropped" : answered(e) ? "Kept, answered" : "Kept"}
                 </span>
-                {editable && (
+                {editable && !structured && (
                   <button className={`ghost small pencil${editing ? " on" : ""}`} onClick={() => setEditing(!editing)}
                           title={editing ? "Stop editing" : "Edit this row"} aria-pressed={editing}>
                     {editing ? "✓ Done" : "✎ Edit"}
@@ -180,6 +190,7 @@ export default function LedgerReview({ group, entries, editable, onChange, onClo
                 </label>
               )}
 
+              {structured ? <StructuredRow e={e} /> : (<>
               <Field label={ENTITY_LABEL[e.kind] ?? "About"} value={e.entity} editing={canEdit}
                      onChange={(entity) => patch({ entity })} />
               {(e.kind === "lore" || e.kind === "event_update" || e.kind === "sub_event" || (canEdit && e.change)) && (
@@ -223,6 +234,7 @@ export default function LedgerReview({ group, entries, editable, onChange, onClo
                         : <span className="muted">none</span>}</div>}
                 </div>
               )}
+              </>)}
             </div>
 
             {editable && (
@@ -238,6 +250,36 @@ export default function LedgerReview({ group, entries, editable, onChange, onClo
         )}
       </div>
     </div>
+  );
+}
+
+/** An entity or visual-spec row: what Commit writes to the visual canon. */
+function StructuredRow({ e }: { e: LedgerEntry }) {
+  const d = (e.data ?? {}) as Record<string, unknown>;
+  const list = (k: string) => (Array.isArray(d[k]) ? (d[k] as string[]) : []);
+  if (e.kind === "visual_spec") {
+    return (
+      <>
+        <Field label="Spec of" value={`${e.entity} (${e.ref_id})`} editing={false} onChange={() => {}} />
+        <SpecView spec={d} />
+        <p className="hint">The spec as approved at the outline gate. To change it, close this and press Back to the spec.</p>
+      </>
+    );
+  }
+  return (
+    <>
+      <Field label={e.change === "update" ? "Updates entity" : "New entity"} value={`${e.entity} (${e.ref_id})`}
+             editing={false} onChange={() => {}} />
+      <Field label="Type" value={ENTITY_TYPE_LABELS[String(d.type)] ?? String(d.type ?? "")} editing={false} onChange={() => {}} />
+      {(["aliases", "parents", "marks"] as const).map((k) => list(k).length > 0 && (
+        <div key={k} className="field">
+          <span>{{ aliases: "Also called", parents: "Inherits from", marks: "Marks" }[k]}</span>
+          <div className="chips">{list(k).map((x) => <span key={x} className="tag">{x}</span>)}</div>
+        </div>
+      ))}
+      {d.of ? <Field label="Belongs to" value={String(d.of)} editing={false} onChange={() => {}} /> : null}
+      <p className="hint">Keep this with its visual spec: a new entity's spec can't be committed without the entity.</p>
+    </>
   );
 }
 

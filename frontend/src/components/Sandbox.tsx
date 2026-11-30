@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api";
-import type { ArcPlan, LedgerEntry, Proposal, RunState, RunType } from "../types";
+import type { ArcPlan, EntityDraft, LedgerEntry, Proposal, RunState, RunType, VisualSpec } from "../types";
 import { GATE_LABELS, errMsg } from "../util";
 import ProposalReview, { RESEARCHER_SHORT, normalizeDecision } from "./ProposalReview";
 import ResearchReader from "./ResearchReader";
 import LedgerReview, { LEDGER_GROUPS } from "./LedgerReview";
 import ArcPlanEditor, { asPlan } from "./ArcPlanEditor";
+import SpecEditor, { asSpec, useEntities } from "./SpecEditor";
 import { QuestionsContext, useQuestionMap } from "../questions";
 
 type TextField = "research_notes" | "chapter_outline" | "lore_doc" | "draft_prose" | "critique_notes" | "summary"
   | "author_research_notes";
-type EditableField = TextField | "arc_plan" | "ledger";
+type EditableField = TextField | "arc_plan" | "visual_spec" | "ledger";
 type TabId = EditableField | "sources" | `history-${number}`;
 
 const GATE_FIELD: Record<string, TextField | "ledger"> = {
@@ -23,6 +24,7 @@ const TAB_LABELS: Record<string, string> = {
   research_notes: "Research",
   chapter_outline: "Outline",
   arc_plan: "Arc plan",
+  visual_spec: "Visual spec",
   lore_doc: "Lore doc",
   draft_prose: "Prose",
   critique_notes: "Critique",
@@ -32,7 +34,7 @@ const TAB_LABELS: Record<string, string> = {
 };
 
 // What the outline gate edits, per run type.
-const OUTLINE_FIELD: Partial<Record<RunType, EditableField>> = { plan_arc: "arc_plan", lore: "lore_doc" };
+const OUTLINE_FIELD: Partial<Record<RunType, EditableField>> = { plan_arc: "arc_plan", lore: "lore_doc", design: "visual_spec" };
 
 interface Props {
   runState: RunState | null;
@@ -52,6 +54,10 @@ export default function Sandbox({ runState, registerEdits, act }: Props) {
   const [drafts, setDrafts] = useState<Partial<Record<TextField, string>>>({});
   const [ledger, setLedger] = useState<LedgerEntry[] | null>(null);
   const [arcPlan, setArcPlan] = useState<ArcPlan | null>(null);
+  const [spec, setSpec] = useState<VisualSpec | null>(null);
+  const [entityDraft, setEntityDraft] = useState<EntityDraft | null>(null);
+  // The visual canon, for a design run's parents and marks; refetched when the run moves.
+  const entities = useEntities([runType === "design", runState?.meta.status, runState?.running]);
   const [chars, setChars] = useState<string | null>(null);
   const [tab, setTab] = useState<TabId | null>(null);
   const [proposals, setProposals] = useState<Proposal[] | null>(null);
@@ -67,6 +73,8 @@ export default function Sandbox({ runState, registerEdits, act }: Props) {
       setDrafts({});
       setLedger(null);
       setArcPlan(null);
+      setSpec(null);
+      setEntityDraft(null);
       setChars(null);
       setProposals(null);
       setReviewAt(null);
@@ -95,11 +103,13 @@ export default function Sandbox({ runState, registerEdits, act }: Props) {
       }
       if (ledger) edits.proposed_ledger = ledger;
       if (arcPlan) edits.arc_plan = arcPlan;
+      if (spec) edits.visual_spec = spec;
+      if (entityDraft) edits.entity_draft = entityDraft;
       if (proposals) edits.research_proposals = proposals;
       if (chars !== null) edits.characters_present = chars.split(",").map((s) => s.trim()).filter(Boolean);
       return edits;
     });
-  }, [drafts, ledger, arcPlan, chars, proposals, v, registerEdits]);
+  }, [drafts, ledger, arcPlan, spec, entityDraft, chars, proposals, v, registerEdits]);
 
   // A superscript was clicked: show the Sources tab and bring that source into view.
   useEffect(() => {
@@ -117,6 +127,7 @@ export default function Sandbox({ runState, registerEdits, act }: Props) {
     if (has("research_notes") || editable === "research_notes" || gate) t.push("research_notes");
     if (v.research_sources?.length) t.push("sources");
     if (v.arc_plan || editable === "arc_plan") t.push("arc_plan");
+    if ((v.visual_spec && Object.keys(v.visual_spec).length) || editable === "visual_spec") t.push("visual_spec");
     if (has("lore_doc") || editable === "lore_doc") t.push("lore_doc");
     if (has("chapter_outline") || editable === "chapter_outline") t.push("chapter_outline");
     if (has("draft_prose") || editable === "draft_prose") t.push("draft_prose");
@@ -186,7 +197,18 @@ export default function Sandbox({ runState, registerEdits, act }: Props) {
           </>
         )}
 
-        {active && active !== "ledger" && active !== "sources" && active !== "arc_plan" && !active.startsWith("history-") && (
+        {active === "visual_spec" && v.entity_draft && (
+          <>
+            <SpecEditor spec={spec ?? asSpec(v.visual_spec)} entity={entityDraft ?? v.entity_draft} entities={entities}
+                        editable={editable === "visual_spec"} onChange={setSpec} onEntityChange={setEntityDraft} />
+            {(spec || entityDraft) && editable === "visual_spec" && (
+              <div className="hint">Edited. Your version is sent when you press Resume.</div>
+            )}
+          </>
+        )}
+
+        {active && active !== "ledger" && active !== "sources" && active !== "arc_plan" && active !== "visual_spec"
+          && !active.startsWith("history-") && (
           <>
             {active === "lore_doc" && canAdopt && (
               <AdoptLore runId={runState.meta.id} adoptedTo={runState.meta.adopted_to ?? null} act={act} />

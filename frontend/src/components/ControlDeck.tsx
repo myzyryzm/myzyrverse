@@ -1,8 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import ModelSelect from "./ModelSelect";
-import type { AppConfig, NewRunPrefill, RunMeta, RunState, RunType, StoryEvent } from "../types";
-import { GATE_LABELS, NODE_LABELS, RESEARCHER_LABELS, RUN_TYPE_LABELS, slug } from "../util";
+import { EntityFields, useEntities } from "./SpecEditor";
+import type { AppConfig, EntityDraft, EntityType, NewRunPrefill, RunMeta, RunState, RunType, StoryEvent } from "../types";
+import { ENTITY_TYPE_LABELS, GATE_LABELS, NODE_LABELS, RESEARCHER_LABELS, RUN_TYPE_LABELS, entityId, slug } from "../util";
+
+const RUN_TYPES: RunType[] = ["chapter", "research", "plan_arc", "lore", "design"];
+/** What a design run can create; styles come later from style runs. */
+const DESIGN_TYPES: EntityType[] = ["kit", "archetype", "mark", "character", "creature", "item"];
+const NEW_ENTITY: EntityDraft = { id: "", type: "kit", name: "", aliases: [], parents: [], marks: [], of: "" };
 
 interface Props {
   config: AppConfig | null;
@@ -22,6 +28,7 @@ const DEFAULT_RESEARCHERS: Record<RunType, string[]> = {
   research: ["antiquarian", "historian", "mythographer", "psychologist"],
   plan_arc: ["historian", "psychologist"],
   lore: ["antiquarian", "psychologist"],
+  design: ["antiquarian"],
 };
 
 export default function ControlDeck(p: Props) {
@@ -53,7 +60,7 @@ function RunPicker({ runs, selected, onSelect, onNew }: Props & { onNew: () => v
     <div className="row">
       <select className="grow" value={selected ?? ""} onChange={(e) => onSelect(e.target.value || null)}>
         <option value="">Select a run…</option>
-        {(["chapter", "research", "plan_arc", "lore"] as RunType[]).map((t) => {
+        {RUN_TYPES.map((t) => {
           const list = runs.filter((r) => r.type === t);
           return list.length ? (
             <optgroup key={t} label={RUN_TYPE_LABELS[t]}>
@@ -84,6 +91,16 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
   const [models, setModels] = useState<Record<string, string>>({});
   const modelFor = (node: string) => models[node] ?? config?.models[node] ?? "";
   const setModel = (node: string) => (m: string) => setModels((prev) => ({ ...prev, [node]: m }));
+  // Design runs: revise an existing entity (its id) or describe a new one.
+  const entities = useEntities([type === "design"]);
+  const [entityPick, setEntityPick] = useState("");
+  const [newEntity, setNewEntity] = useState<EntityDraft>(NEW_ENTITY);
+  const newId = entityId(newEntity.type, newEntity.name);
+  const idTaken = entities.some((e) => e.id === newId);
+  const entityName = entityPick ? entities.find((e) => e.id === entityPick)?.name ?? "" : newEntity.name;
+  const setEntityType = (t: EntityType) => setNewEntity((e) => ({
+    ...e, type: t, of: t === "item" ? e.of : "", ...(t === "mark" ? { parents: [], marks: [] } : {}),
+  }));
 
   useEffect(() => {
     api.events().then(setEvents).catch(() => setEvents([]));
@@ -93,8 +110,9 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
     if (idTouched) return;
     const n = runs.filter((r) => r.type === "chapter").length + 1;
     if (type === "chapter") setId(`ch${String(n).padStart(2, "0")}`);
+    else if (type === "design") setId(`design-${slug(title || entityName) || "untitled"}`);
     else setId(`${{ research: "r", plan_arc: "arc", lore: "lore" }[type]}-${slug(title) || "untitled"}`);
-  }, [type, title, runs, idTouched]);
+  }, [type, title, entityName, runs, idTouched]);
 
   const changeType = (t: RunType) => {
     setType(t);
@@ -105,23 +123,26 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
     // Pin the research agents' models on the run; later steps are picked at each pause.
     const nodes = researchers.length ? [...researchers, "research_editor"] : [];
     const chosen = Object.fromEntries(nodes.map((n) => [n, modelFor(n)]).filter(([, m]) => m));
+    const design = type !== "design" ? {} : entityPick ? { entity_id: entityPick } : { entity: { ...newEntity, id: newId } };
     return act(() => api.createRun({ id, type, title, brief, pov: type === "chapter" ? pov : "", researchers,
-                                     target_event_id: type === "plan_arc" ? targetEvent : "", models: chosen }),
+                                     target_event_id: type === "plan_arc" ? targetEvent : "", models: chosen, ...design }),
                (meta) => onDone((meta as RunMeta).id));
   };
+  const designReady = type !== "design" || !!entityPick || (!!newEntity.name.trim() && !idTaken);
 
   const briefHint = {
     chapter: "What should this chapter do? Who, where, what must happen, what you're unsure about.",
     research: "A question or a need, e.g. 'The Sherden should behave like a praetorian guard. How did those guards gain and abuse power?' or 'Give X a backstory.'",
     plan_arc: "Constraints for the arc: what must stay true, characters to use, roughly how many chapters.",
     lore: "What document do you want? e.g. 'Write Tiye's backstory: her family, how she entered the harem, what she owes and to whom.' or 'Profile the Sherden guard as a faction.'",
+    design: "What must it look like, and what must it not? e.g. 'Sherden in Ramesses III's guard: horned helmets with a disc, round shields, long swords. Nothing Roman or Viking.'",
   }[type];
 
   return (
     <fieldset className="new-run">
       <legend>New run</legend>
       <div className="seg">
-        {(["chapter", "research", "plan_arc", "lore"] as RunType[]).map((t) => (
+        {RUN_TYPES.map((t) => (
           <button key={t} className={type === t ? "active" : ""} onClick={() => changeType(t)}>{RUN_TYPE_LABELS[t]}</button>
         ))}
       </div>
@@ -130,8 +151,40 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
         {type === "research" && "Research only, then propose lore changes and answers. No prose. Use it for lore questions and backstories."}
         {type === "plan_arc" && "Propose the chain of milestones leading to a major event. Approved milestones become sub-events."}
         {type === "lore" && "Research → a lore document (backstory, profile, proposal) → lore ledger → commit. Adopt the approved document into prehistory with one click."}
+        {type === "design" && "Research → a visual spec (silhouette, palette, materials, parts, what to avoid) → ledger → commit. The spec becomes visual canon every agent reads. No images yet."}
       </p>
-      <input placeholder="title" value={title} onChange={(e) => setTitle(e.target.value)} />
+      {type === "design" && (
+        <div className="stack design-entity">
+          <select value={entityPick} onChange={(e) => setEntityPick(e.target.value)}>
+            <option value="">New entity…</option>
+            {DESIGN_TYPES.map((t) => {
+              const list = entities.filter((e) => e.type === t);
+              return list.length ? (
+                <optgroup key={t} label={`Revise a ${ENTITY_TYPE_LABELS[t].toLowerCase()}`}>
+                  {list.map((e) => <option key={e.id} value={e.id}>{e.name}{e.spec ? "" : " (no spec yet)"}</option>)}
+                </optgroup>
+              ) : null;
+            })}
+          </select>
+          {!entityPick && (
+            <>
+              <label className="field">
+                <span>Type</span>
+                <select value={newEntity.type} onChange={(e) => setEntityType(e.target.value as EntityType)}>
+                  {DESIGN_TYPES.map((t) => <option key={t} value={t}>{ENTITY_TYPE_LABELS[t]}</option>)}
+                </select>
+              </label>
+              <EntityFields entity={{ ...newEntity, id: newId }} entities={entities} editable fixed={false}
+                            onChange={(e) => setNewEntity({ ...e, id: "" })} />
+              <span className={`small-text ${idTaken ? "warn-text" : "muted"}`}>
+                id <code>{newId}</code>{idTaken ? ": already exists, pick it above to revise it" : " (permanent: renaming later keeps it)"}
+              </span>
+            </>
+          )}
+        </div>
+      )}
+      <input placeholder={type === "design" ? "title (defaults to the entity's name)" : "title"} value={title}
+             onChange={(e) => setTitle(e.target.value)} />
       <input placeholder="run id" value={id} onChange={(e) => { setId(e.target.value); setIdTouched(true); }} />
       {type === "chapter" && <input placeholder="POV character" value={pov} onChange={(e) => setPov(e.target.value)} />}
       {type === "plan_arc" && (
@@ -165,7 +218,7 @@ function NewRunForm({ config, runs, prefill, act, onDone }: Props & { onDone: (i
         )}
       </div>
       <div className="row">
-        <button className="primary" disabled={!id || (type === "plan_arc" && !targetEvent)} onClick={submit}>Create</button>
+        <button className="primary" disabled={!id || (type === "plan_arc" && !targetEvent) || !designReady} onClick={submit}>Create</button>
         <button className="ghost" onClick={() => onDone(null)}>Cancel</button>
       </div>
     </fieldset>
@@ -240,7 +293,14 @@ function RunControls({ runState, act, getEdits, config, onSelect }: Props) {
         {s.running && <button className="ghost" onClick={() => act(() => api.cancel(id))}>Cancel</button>}
       </div>
 
-      {gate && (
+      {gate === "human_gate_ledger" && s.meta.type === "design" && (
+        <fieldset>
+          <legend>Back to the spec</legend>
+          <button onClick={() => act(() => api.regenerate(id, ""))}>Back to the spec</button>
+          <p className="hint">These rows are built from the approved spec. This returns to the outline gate with that spec to edit it again; ledger edits are discarded.</p>
+        </fieldset>
+      )}
+      {gate && !(gate === "human_gate_ledger" && s.meta.type === "design") && (
         <fieldset>
           <legend>{gate === "human_gate_final" ? "Force rewrite" : "Regenerate this step"}</legend>
           <textarea placeholder={gate === "human_gate_final"

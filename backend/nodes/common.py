@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from .. import config, metrics
+from .. import config, metrics, visual
 from ..runner import AgentResult, run_agent
 from ..state import RunState
 
@@ -78,6 +78,27 @@ def _render_timelines(events: list[dict], timelines: dict) -> list[str]:
     return out
 
 
+def _render_visuals(visuals: list[dict]) -> list[str]:
+    """One line per entity: what it looks like at a glance, and its marks. The full specs stay out of
+    every prompt; the designer gets the ones it needs as their own sections."""
+    out = ["## Visual canon (what things look like; describe them this way)"]
+    if not visuals:
+        return [*out, "(none yet)"]
+    names = {e["id"]: e["name"] for e in visuals}
+    for e in visuals:
+        resolved = e.get("resolved") or {}
+        parents = [names.get(p, p) for p in e.get("parents") or []]
+        head = f"- [{e['id']}] **{e['name']}** ({visual.TYPE_LABELS.get(e['type'], e['type'])}"
+        head += f" of {', '.join(parents)})" if parents else ")"
+        if e.get("aliases"):
+            head += f", also called {', '.join(e['aliases'])}"
+        summary = (e.get("spec") or {}).get("summary") or ""
+        marks = resolved.get("marks") or []
+        out.append(head + (f": {summary}" if summary else ": (no spec yet)")
+                   + (f" Marks: {'; '.join(marks)}." if marks and e["type"] != "mark" else ""))
+    return out
+
+
 def render_canon(canon: dict) -> str:
     out = ["# Canon", "", "## Prehistory (author's seed canon)"]
     prehistory = canon.get("prehistory") or {}
@@ -106,6 +127,9 @@ def render_canon(canon: dict) -> str:
     out += _render_timelines(canon.get("events") or [], canon.get("timelines") or {})
     out.append("")
 
+    out += _render_visuals(canon.get("visuals") or [])
+    out.append("")
+
     summaries = canon.get("previous_summaries") or []
     out.append("## Story so far")
     if not summaries:
@@ -121,6 +145,9 @@ def render_run(state: RunState) -> str:
         lines.append(f"- POV character: {state['pov']}")
     if state.get("target_event_id"):
         lines.append(f"- target event: {state['target_event_id']}")
+    if state.get("run_type") == "design" and state.get("entity_draft"):
+        e = state["entity_draft"]
+        lines.append(f"- designs: {e.get('name')} ({visual.TYPE_LABELS.get(e.get('type'), e.get('type'))}, {e.get('id')})")
     lines += ["", "## Author's brief", state.get("brief") or "(no brief)"]
     return "\n".join(lines)
 

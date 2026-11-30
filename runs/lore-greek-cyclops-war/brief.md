@@ -1,0 +1,1 @@
+backstory on the invasion of greek mainland by the inhabitants of the cyclades and minoan against the cyclops. after the Great Drought War and the development of Rylit infused weaponry these peoples decided to take the greek mainland and drive the cyclops north. they end up taking their homes (and turn it into palaces because the cyclops are so much bigger than humans). 

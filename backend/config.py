@@ -15,6 +15,15 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
+# The image provider's key is held here, never in os.environ: every agent runs as a `claude`
+# subprocess that inherits the environment, and none of them needs it. GEMINI_API_KEY_FILE may
+# point at a file outside the workspace instead, out of reach of the agents' Read tool.
+GEMINI_API_KEY = (os.environ.pop("GEMINI_API_KEY", "") or os.environ.pop("GOOGLE_API_KEY", "")).strip()
+os.environ.pop("GOOGLE_API_KEY", None)
+if not GEMINI_API_KEY and os.environ.get("GEMINI_API_KEY_FILE"):
+    _key_file = Path(os.environ["GEMINI_API_KEY_FILE"]).expanduser()
+    GEMINI_API_KEY = _key_file.read_text().strip() if _key_file.is_file() else ""
+
 # Where lore, runs, checkpoints and the manuscript live. Point MYZYRVERSE_WORKSPACE at
 # another folder to experiment (e.g. with FAKE_LLM) without touching the real universe.
 WORKSPACE = Path(os.environ.get("MYZYRVERSE_WORKSPACE") or ROOT).expanduser().resolve()
@@ -62,6 +71,7 @@ NODE_SETTINGS: dict[str, dict] = {
     "writer": {"model": FABLE, "effort": "high", "tools": []},
     "grand_critic": {"model": OPUS, "effort": "high", "tools": []},
     "archivist": {"model": OPUS, "effort": "high", "tools": []},
+    "designer": {"model": OPUS, "effort": "high", "tools": []},
     # The command bar's agent. The only node that may write, and only through runner's write_guard;
     # no web tools, since it reads web-derived research text while it can edit files.
     "commander": {"model": OPUS, "effort": "medium", "tools": ["Read", "Grep", "Glob", "Edit", "Write"]},

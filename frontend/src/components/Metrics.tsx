@@ -12,6 +12,7 @@ const DOC_LABELS: Record<string, string> = {
   lore_doc: "Lore doc (Loremaster)",
   arc_plan: "Arc plan (Arcmaster)",
   chapter_outline: "Chapter outline (Weaver)",
+  visual_spec: "Visual spec (Designer)",
 };
 
 const KIND_LABELS: Record<string, string> = {

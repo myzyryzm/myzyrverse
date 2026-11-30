@@ -17,7 +17,26 @@ export const RUN_TYPE_LABELS: Record<string, string> = {
   research: "Research",
   plan_arc: "Arc plan",
   lore: "Lore",
+  design: "Design",
 };
+
+export const ENTITY_TYPE_LABELS: Record<string, string> = {
+  kit: "Culture kit",
+  archetype: "Archetype",
+  item: "Item",
+  creature: "Creature",
+  mark: "Mark",
+  character: "Character",
+  style: "Style",
+};
+
+/** Id prefix per entity type; must match backend/visual.py ID_PREFIX. */
+export const ENTITY_ID_PREFIX: Record<string, string> = {
+  kit: "kit", archetype: "arch", item: "item", creature: "creature", mark: "mark", character: "char", style: "style",
+};
+
+export const entityId = (type: string, name: string) =>
+  `${ENTITY_ID_PREFIX[type] ?? "arch"}-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 56).replace(/-+$/, "") || "untitled"}`;
 
 export const RESEARCHER_LABELS: Record<string, string> = {
   antiquarian: "Antiquarian (Bronze Age grounding)",
@@ -34,6 +53,7 @@ export const NODE_LABELS: Record<string, string> = {
   writer: "Writer",
   grand_critic: "Grand Critic",
   archivist: "Archivist",
+  designer: "Designer",
   commander: "Command bar",
 };
 
