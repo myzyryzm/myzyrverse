@@ -12,14 +12,13 @@
 - **High doses, over time:** powers. They are subtle, never spell-casting. Only one power is defined so far: people who have it can communicate with one another across distance. More powers will be added.
 - **Worked into weapons and armor:** makes them stronger and sharper. Whether it works with bronze, with iron (rare in this era), or with both is undecided.
 - **Massive injected doses:** cause physical transformation.
-- When it was discovered is undecided.
 
 ## The Rylit guild _(name undecided)_
 
 - Modeled on Dune's Spacing Guild, except that it controls the flow of **information** rather than travel.
 - Takes children young and feeds them Rylit until they gain powers. Trained members work like **payphones**.
 - In this world, information travels fast and people travel slowly, like the era after the telephone but before the car.
-- **Its own entity.** It may be religious (tied to the Egyptian priesthood, for example) or independent. Its base may be Cyprus or Egypt.
+- **Its own entity.** Separate from any kingdom/empire in history (historically to present day). Its base is in the Aegean (Crete, Cyprus, or Cyclades)
 
 ## Werewolves
 
@@ -29,7 +28,7 @@
 
 ## Super soldiers _(undecided)_
 
-- The Sherden may inject captured Greek and Sea Peoples warriors with Rylit (see factions.md).
+- Humans injected with Rylit, currently a secret program being conducted by the Sherden (see factions.md).
 - A darker turn: most die or go mad, and the survivors become monsters.
 
 ## Cyclopes

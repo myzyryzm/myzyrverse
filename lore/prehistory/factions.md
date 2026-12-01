@@ -20,7 +20,7 @@
   - elite warriors, mostly scouts and light-armored fighters (respected)
   - police
   - border patrol (respected)
-  - tomb guards (respected)
+  - tomb guards (neutral)
   - tax collectors (despised)
 - Most boys grow up to be farmers. For a poor farmer's son, rising in the Medjay is the way to make money.
 - There is tension with the Sherden, who look down on them.

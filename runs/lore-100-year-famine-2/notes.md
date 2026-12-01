@@ -1,0 +1,1 @@
+the sorceress should be like a combination of Medea and Mirri Maaz Durr. 

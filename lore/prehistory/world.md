@@ -10,9 +10,9 @@ Historical fantasy set in the eastern Mediterranean around **1160 BCE**, during 
 
 ## The fantasy layer (see magic.md)
 - Magic works mysteriously, as in GRRM: no wizards, no spells, no fire from the hands.
-- All of it comes from the substance that makes **Tyrian purple**.
+- All of it comes from Rylit.
 - Mythical creatures are real: Cyclopes, werewolves, and the beasts that come with the Drought.
-- **The Drought** is this world's outside force of pure evil, its White Walkers. It is the real climate change of the Bronze Age Collapse made into an antagonist.
+- **The Drought** is this world's White Walkers. It is the real climate change of the Bronze Age Collapse made into an antagonist.
 
 ## Timeline at a glance (in-world dates)
 | Year BCE | Event |

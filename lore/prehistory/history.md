@@ -34,7 +34,7 @@
 
 - Over the last ~50 years, long-distance trade has shrunk badly because of the Drought and Sea Peoples raids.
 - The Hittite empire has fallen, and so has its capital, **Hattusa**.
-- Most Mycenaean palaces are destroyed. Greece is now a land of raiders and warlords.
+- Greece is in a state of disarray. Most Mycenaean palaces are destroyed. Greece is now a land of raiders and warlords.
 - Over the last few decades **Tyre** has risen to dominate northern Canaan, which used to sit in Egypt's sphere.
 
 ## Intentional divergences from the historical record

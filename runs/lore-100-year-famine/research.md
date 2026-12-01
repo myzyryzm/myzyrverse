@@ -4,7 +4,7 @@
 
 #### Where the brief departs from the record, and which canon entries are out of date
 - Divergences, noted once: historically Old Kingdom Egypt and Akkad had no direct contact and fought no wars. Arabia was already arid by 2200 BCE: the Holocene humid period ended in southern Arabia in steps, the first around 3000 BCE. 'Great Arabia' is invented. The earliest firm purple-dye works in the Gulf are Kassite-era, around 1400–1100 BCE, and Cretan murex working goes back only to about Early Minoan III or Middle Minoan I. Akkad really fell to drought and Gutian invasion, and the Old Kingdom broke up into the First Intermediate Period. In this world all of that happens inside the brief's war.
-- Stale canon: the name 'Drought War' is replaced by 'the 100 Year Famine'. Retire or rename it in the Cyclops War (ancient) entries ('After the Drought War...') and in the answered questions q-e0609000 and griffin-27, as well as in lore-greek-cyclops-war-16, -17, -23 and -25.
+- Stale canon: the name 'Drought War' is replaced by 'the Divine Drought'. Retire or rename it in the Cyclops War (ancient) entries ('After the Drought War...') and in the answered questions q-e0609000 and griffin-27, as well as in lore-greek-cyclops-war-16, -17, -23 and -25.
 - Stale canon: magic.md, 'When it was discovered is undecided.' The brief settles it: Rylit was a luxury dye for a long time, and its use for weapons was discovered just before the war.
 - Stale canon: q-e040e1b2 asked what the Drought's beasts are called. The brief now uses 'drought walkers' for the Rylit-infused soldiers of c. 2200.
 - Possible tension: lore-greek-cyclops-war-19 assumes Egypt and Akkad hired island crews. The brief calls the islanders 'not a major player'. The two can coexist, but the author may want to decide.
@@ -44,7 +44,7 @@
 - **Divergences** (deliberate, from the brief): historically Arabia had already dried out well before 2200 BCE, Old Kingdom Egypt and Akkad never fought a war, and the Gulf was not the centre of murex dyeing. Here Arabia is a paradise turned to desert by the war, and the two empires are rivals in an arms race.
 
 #### Canon entries this brief makes stale
-- **The war's name**: present canon calls the c. 2200 BCE war the 'Drought War'. See 'Cyclops War (ancient)' (new fact: 'After the Drought War…'), the answer to q-e0609000, the answer to griffin-27, and the open questions lore-greek-cyclops-war-19, -23 and -25. The brief names this war the **100 Year Famine**, so the 'Drought War' label should be retired or recast.
+- **The war's name**: present canon calls the c. 2200 BCE war the 'Drought War'. See 'Cyclops War (ancient)' (new fact: 'After the Drought War…'), the answer to q-e0609000, the answer to griffin-27, and the open questions lore-greek-cyclops-war-19, -23 and -25. The brief names this war the **Divine Drought**, so the 'Drought War' label should be retired or recast.
 - **magic.md, 'When it was discovered is undecided'**: now settled. Rylit was a luxury dye with no special use until its weapon use was discovered shortly before the war.
 - **world.md, 'The Drought is this world's outside force of pure evil'**: under the brief, the drought walkers were made by Egypt, so at least their origin is human, not outside. The author may want to reword this entry.
 - **Open question lore-greek-cyclops-war-19** assumes Egypt and Akkad employed island crews. That is compatible with the brief's 'islanders, not a major player', but whether those crews were ever infused is now an open question (see proposals).
@@ -159,7 +159,7 @@
 - **What transfers.** The survivors' record keeps the suffering (the famine) and loses the mechanism (who made what). Victors and victims both have reasons to blame the gods or the climate.
 
 #### Canon housekeeping
-- **The war's name.** Canon calls the war of about 2200–2150 BCE the 'Drought War'. The brief's 100 Year Famine appears to be that same war, and the in-world name now comes from the brief. Entries that use the old label are:
+- **The war's name.** Canon calls the war of about 2200–2150 BCE the 'Drought War'. The brief's Divine Drought appears to be that same war, and the in-world name now comes from the brief. Entries that use the old label are:
  - 'Cyclops War (ancient)' ('After the Drought War...');
  - answered questions q-e0609000 and griffin-27;
  - open questions lore-greek-cyclops-war-19, -23 and -25.
@@ -202,7 +202,7 @@
 - Pitfalls: the outsider-messiah plot, which is Dune's own trap; the 'noble savage'; treating desert peoples as one uniform mass; and importing spice and sandworms. To make them this world's own, the powers should come from this world's walkers and from Rylit.
 
 #### Canon entries this brief updates
-- **Drought War (name):** canon uses 'Drought War' for the war around 2200–2150 BCE in [q-e0609000], [griffin-27], 'Cyclops War (ancient)', and [lore-greek-cyclops-war-19], [-23] and [-25]. The brief names that war **the 100 Year Famine**, so 'Drought War' is a stale name. The brief makes Egypt and Akkad the main combatants, which fits canon's island crews if they were hired or allied forces, not a power in their own right.
+- **Drought War (name):** canon uses 'Drought War' for the war around 2200–2150 BCE in [q-e0609000], [griffin-27], 'Cyclops War (ancient)', and [lore-greek-cyclops-war-19], [-23] and [-25]. The brief names that war **the Divine Drought**, so 'Drought War' is a stale name. The brief makes Egypt and Akkad the main combatants, which fits canon's island crews if they were hired or allied forces, not a power in their own right.
 - **magic.md, 'When it was discovered is undecided':** now settled. Rylit was a luxury dye and status good for years, then its use for weapons was discovered shortly before the war.
 - **world.md, 'The Drought' as an outside force of pure evil:** worth a check. The brief makes the drought walkers human-made and makes the desert of Arabia a result of the war.
 
@@ -210,7 +210,7 @@
 
 ### Wolves in the bearers' line (Historian)
 Status: MAYBE: an idea the author is keeping open. Not settled. Use it only where it serves the brief; never record it as canon.
-Affects: 100 Year Famine, Old Kingdom Egypt, Akkadian Empire, Great Arabia, drought walkers
+Affects: The Divine Drought, Old Kingdom Egypt, Akkadian Empire, Great Arabia, drought walkers
 
 **Plot**: The summit meets on Great Arabian ground under the hosts' sacred terms. Each delegation may bring a fixed number of attendants, and every man is searched for bronze at the landing. The drought walkers pass the search because they carry no weapons: they come in the Egyptian train as oarsmen, bearers and litter-men, and their bodies are the weapon. When the Egyptian envoy speaks a word agreed in advance, they attack outright in the council hall, as Hengist's men did at the unarmed council. The Arabians' own custom works for Egypt, as the Citadel ceremony did for Muhammad Ali: the hall's doors are barred during sessions to keep the talks private, so the Akkadian delegation is shut in with the killers. The massacre is only the opening move. Egyptian ships have been standing off the coast, and they move on the Arabian murex beds the same night, the way the Narvik landings followed the decision to secure the ore.
 
@@ -232,7 +232,7 @@ Questions this raises:
 
 ### A walker costs a shell-heap (Antiquarian)
 Status: ACCEPTED WITH CHANGES by the author (settled once the author's changes below are applied)
-Affects: 100 Year Famine, Old Kingdom Egypt, Great Arabia, Rylit, Drought walkers
+Affects: The Divine Drought, Old Kingdom Egypt, Great Arabia, Rylit, Drought walkers
 
 **World**: Infusing a person takes the unsunned draw in amounts no dye vat ever needed. If dye already takes on the order of 12,000 snails for 1.5 g, one infused soldier uses a season's catch from an entire bed. Egypt's own Levantine beds could make only a few walkers. That is why taking Great Arabia's southern beds was the condition for a corps big enough to end Akkad. The Arabian yards were Al-Khor-style works: intertidal snail grounds, vats, and middens holding millions of crushed shells. Egypt takes them intact, keeps the Arabian divers and vat-masters working under guard, and has scribes count shells and doses the way Merer counted stone loads.
 
@@ -244,7 +244,7 @@ Author's note on this proposal: keep everything before "The Arabian yards were A
 
 ### Egypt dries the land to starve them (Historian)
 Status: ACCEPTED by the author (treat as settled)
-Affects: Great Arabia, drought walkers, Old Kingdom Egypt, Arabian desert descendants, 100 Year Famine
+Affects: Great Arabia, drought walkers, Old Kingdom Egypt, Arabian desert descendants, The Divine Drought
 
 **World**: The walkers can go much longer without water than ordinary men; their descendants' tolerance for less water comes from them. So Egypt cannot outlast them in dry country by ordinary pursuit. To drive them deep into Great Arabia, Egyptian generals destroy the water ahead of and around them: wells choked, cisterns broken, irrigation channels cut, date-gardens burned, and salt sown in the fields, as Ashurbanipal boasted of doing in Elam. It is Timur in Sistan and the Huayuankou dikes on a national scale. The work is done just as the century's great drought takes hold, so the gardens never come back, and a lush land becomes a desert within a lifetime. The surviving Arabians name the soldiers 'drought walkers' because drought followed wherever they went. They never fully separate the monsters from the army that made the drought chasing them.
 

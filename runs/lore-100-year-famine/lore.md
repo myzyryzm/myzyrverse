@@ -1,10 +1,10 @@
-# The 100 Year Famine
+# The Divine Drought
 
-The 100 Year Famine is the war fought around 2200 BCE between Old Kingdom Egypt and the Akkadian Empire, with Great Arabia caught between them. It began as an arms race over Rylit weapons. It became a war of Rylit-infused soldiers, the drought walkers, and it ended with Akkad destroyed, Egypt decimated and Great Arabia turned to desert. By 1160 the name covers the whole period, and the walkers and the infusions are thought to be myths.
+The Divine Drought is the war fought around 2200 BCE between Old Kingdom Egypt and the Akkadian Empire, with Great Arabia caught between them. It began as an arms race over Rylit weapons. It became a war of Rylit-infused soldiers, the drought walkers, and it ended with Akkad destroyed, Egypt decimated and Great Arabia turned to desert. By 1160 the name covers the whole period, and the walkers and the infusions are thought to be myths.
 
 ## Name and dating
 
-- **In-world name:** the 100 Year Famine. It is the name of the war and of the period around it.
+- **In-world name:** the Divine Drought. It is the name of the war and of the period around it.
 - **Date:** around 2200 BCE. Existing canon dates the war's peak to about 2200–2150 BCE (q-e0609000).
 - **Former canon name:** "the Drought War." That name is retired (see Canon conflicts).
 
@@ -96,7 +96,7 @@ The outcome contradicts itself. Egypt is the only great power left standing, and
 
 ## Legacy in 1160
 
-- The war is called **the 100 Year Famine**, and the period goes by that name.
+- The war is called **the Divine Drought**, and the period goes by that name.
 - The true origins of the drought walkers, and the Rylit infusions that made them, are thought to be myths.
 - The Arabian murex beds are believed to be empty. Canon already places the world's Rylit supply with Tyre's beds.
 - A generation after the war, Cycladic islanders and Cretans, the minor bed-holders who were never a major player, drove the Cyclopes from their halls with griffins and refined Rylit weapons (canon: Cyclops War (ancient), q-e0609000).
@@ -122,7 +122,7 @@ The outcome contradicts itself. Egypt is the only great power left standing, and
 ## Canon conflicts
 
 **Superseded by the brief (retire or rename):**
-- **"Drought War" (the war's name).** Canon used this name for the war of around 2200–2150 BCE. It is now **the 100 Year Famine**. Rename it in:
+- **"Drought War" (the war's name).** Canon used this name for the war of around 2200–2150 BCE. It is now **the Divine Drought**. Rename it in:
   - Cyclops War (ancient), "new fact" ("After the Drought War…")
   - answered q-e0609000
   - answered griffin-27

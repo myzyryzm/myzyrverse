@@ -1,0 +1,333 @@
+[
+  {
+    "id": "historian-2",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "The call as a tether: why they turn at home and run at the front",
+    "pitch": "",
+    "affects": [
+      "Drought walkers",
+      "Red Rylit",
+      "Arabian murex beds",
+      "Great Arabia",
+      "Old Kingdom Egypt",
+      "Arabian desert descendants"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "This takes the brief's 'continued development' option. Red Rylit stays tuned to the beds it came from, and an infused body never stops hearing them. During the siege the walkers live beside the beds, the call steadies them, and they are lucid and obedient. Brought home and quartered in a garrison away from the capital, as Carthage's mercenaries were kept at Sicca, they are out of the call's reach for the first time [31]. With only the link chorus left in their ears, the stages canon already describes (no sleep, no names, no speech) speed up into violence. Pushing them east toward Arabia brings them back toward the call. At the eastern front they come within its range, and they break off in the middle of a battle Egypt could still have lost, pulled away by something the defenders cannot see, as the Mongols left Hungary [32, 33]. They then gather around the Red coast, so Great Arabia's ruin spreads outward from the beds.",
+        "refs": [
+          31,
+          32,
+          33
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Drought walkers · nature and turn: this keeps that entry's stages and its 'not grievance' framing, and adds distance from the Red beds as the accelerant. The brief has made the cause of the turn open again.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is the 'Arabian sorceress' then a story Egypt told to explain what it could not, or a real Arabian who could also hear the call?",
+        "answer": ""
+      },
+      {
+        "q": "How far does the call carry: does Egypt's eastern frontier mark the exact edge of where it can be heard?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": [
+      "psychologist"
+    ]
+  },
+  {
+    "id": "antiquarian-2",
+    "researcher": "antiquarian",
+    "kind": "plot",
+    "title": "The armour is the decoy",
+    "pitch": "",
+    "affects": [
+      "The Divine Drought",
+      "Old Kingdom Egypt",
+      "Akkadian Empire",
+      "Drought walkers",
+      "Violet Rylit"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The Egyptian embassy sails from a Red Sea harbour around Arabia, so hull space caps its size and the Akkadians read it as harmless [17, 18]. Its few walkers come dressed as the ambassador's escort, sealed in Violet-worked copper armour. That armour is the very weapon the war has been fought over, so the Akkadian envoys study the escort's plates and scales, believing they are seeing Egypt's real secret and that Egypt is either careless or showing off. Nobody looks at the men inside. The disguise works because it hides one secret behind another that Akkad already expects. Egypt swears the peace oath in Akkad's own treaty form, \"your enemy is my enemy\" [9, 10], while the escort stands behind the ambassador.",
+        "refs": [
+          9,
+          10,
+          17,
+          18
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do the Akkadian envoys report the armour home before the betrayal, so that Akkad's relief army marches expecting Violet-armed troops and not walkers?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-1",
+    "researcher": "mythographer",
+    "kind": "plot",
+    "title": "The hostages were the city's walls",
+    "pitch": "",
+    "affects": [
+      "Akkadian Empire",
+      "Old Kingdom Egypt",
+      "Great Arabia (summit city)",
+      "Drought walkers",
+      "The Divine Drought"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The brief's summit city is weak and Egypt's host is small. So what holds off the Akkadian army is not stone but the captured Akkadian envoys. Egypt's commander runs the siege as a long hostage negotiation: an envoy shown on the wall at dawn, a demand sent out each day, a deadline that keeps moving. Every day of talking is another day of harvesting the beds and infusing the next batch of Red Rylit soldiers. The Akkadian king faces Agamemnon's choice at Aulis: hold back for his envoys, or attack and lose them. By the time he chooses to attack, the stalling has made Egypt's few soldiers into enough. This is the brief's 'overpowered the Akkadian host', seen from the inside. Akkad was beaten by its own decency as much as by the super soldiers. That deepens the internal turmoil the brief already gives Akkad: a king who either waited too long or let his envoys die.",
+        "refs": [
+          37
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is anyone close to the Akkadian king among the hostages, such as a son, a brother or a chief minister, which would make the choice personal?",
+        "answer": ""
+      },
+      {
+        "q": "Do the hostages die when the Akkadians finally attack, or does Egypt keep them as a bargaining chip through to Akkad's defeat?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": [
+      "historian"
+    ]
+  },
+  {
+    "id": "antiquarian-3",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "Sky-iron at the Eastern front",
+    "pitch": "",
+    "affects": [
+      "The Divine Drought",
+      "Old Kingdom Egypt",
+      "Drought walkers",
+      "Opening of the Mouth"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "This is an answer to the dragonglass question. Egypt's special weapon at the Eastern front was *bjA n pt*, \"metal of the sky\": meteoritic iron [25, 26]. Every royal and temple store gave up its few blades, and the ritual adzes were stripped and rehafted for war. There were too few to win, which is why the battle could have gone either way until the walkers broke off. Afterwards the metal carried the war in its meaning. The Pyramid Texts' iron barrier that the king must break through, and the iron blades of the Opening of the Mouth called \"the two stars\" [25, 26], are remembered as relics of the weapons that held the Eastern front.",
+        "refs": [
+          25,
+          26,
+          27
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Bears on the open question of whether Rylit works with bronze, iron or both (q-0e2ad3a9). It does not settle that question.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does sky-iron hurt walkers because Rylit cannot take hold in it, or only because it is harder than copper?",
+        "answer": "neither"
+      },
+      {
+        "q": "How many sky-iron pieces did Egypt have: a dozen, or one per nome?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "historian"
+    ]
+  },
+  {
+    "id": "mythographer-3",
+    "researcher": "mythographer",
+    "kind": "characterization",
+    "title": "The keeper who taught everything but one thing",
+    "pitch": "",
+    "affects": [
+      "Arabian sorceress",
+      "Great Arabia (summit city)",
+      "Drought walkers",
+      "Old Kingdom Egypt"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "This is the brief's 'Arabian sorceress' option, played as Medea rather than as a witch who casts a curse. She is the hereditary keeper of the Red beds in the summit city, from the line that has always known Red Rylit goes into the sea-god's rites and never into a body. When Egypt takes the city, she is forced to teach Egypt's harvesters to read the beds, and she teaches them truly, down to the last detail. The one thing she leaves out is what her people know happens to anyone who carries the draw away from the beds. She does not drive the walkers mad. That still comes from the infusion working on as it always would, so the 'continued development' version and canon's 'never a decision' both hold. What she does is let Egypt walk into it with open eyes. She is motivated by her city's broken hospitality, her fellow host's envoys taken hostage, and her beds stripped bare. Like Medea, she is both the invader's indispensable helper and his punishment [48, 49, 51].",
+        "refs": [
+          48,
+          49,
+          51
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Fits Drought walkers · nature and turn as it stands, because she causes nothing and only withholds. If the author would rather have the sorceress actively cause the snap, that entry has to be rewritten.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does she survive the walkers' return to the beds, and are the desert descendants partly her people's line?",
+        "answer": "yes she procreates with the walkers"
+      },
+      {
+        "q": "Did any Egyptian learn what she held back, and is that knowledge what later passed into myth?",
+        "answer": "no"
+      }
+    ],
+    "decision": "accepted",
+    "note": "drop the \"The one thing she leaves out is what her people know happens to anyone who carries the draw away from the beds\" line. i literally talk about how the draw is used in the trade elsewhere. I REPEAT DO NOT INCLUDE THAT FACT EVERYTHING ELSE LOOKS GOOD THO",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-1",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "The envoys who swore in good faith",
+    "pitch": "",
+    "affects": [
+      "Old Kingdom Egypt",
+      "Egyptian envoys",
+      "Akkadian hostage diplomats",
+      "Great Arabia",
+      "The Divine Drought"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Egypt's betrayal at the summit was planned by a small inner war circle. The envoys who negotiated and swore the peace oaths believed in them, because Egypt's turmoil was real and they had seen it. The inner circle chose them because they were sincere, since a sincere envoy is the best disguise. The court's private justification is grimdark theology: the false oath was sworn by honest mouths, so if the gods punish anyone, they punish the envoys, not the king. The envoys are the court's first casualties. They became perjurers before the gods without having lied. This splits Egypt between those who planned the betrayal and those it made unclean, and gives the court a shame it can bury only by burying them. That shame could be why later ages kept only the word \"Famine\".",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "What became of the deceived envoys after the betrayal: honoured, silenced, or offered to the gods as the oath-breakers?",
+        "answer": ""
+      },
+      {
+        "q": "Did the Akkadian hostages and the Egyptian envoys share captivity in the seized city, the deceived beside the betrayed?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-1",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "An island port with one tower",
+    "pitch": "",
+    "affects": [
+      "The Divine Drought",
+      "Great Arabia",
+      "Akkadian Empire",
+      "Old Kingdom Egypt",
+      "Drought walkers",
+      "Red Rylit"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Model the summit city on an Umm an-Nar-type port: a low island just off the coast, with palm-frond houses and a stone warehouse clustered around one great round tower that has a well at its core [1, 2, 3, 4]. That is why the city is weak in defence: it has no ring wall, only the tower. When Egypt reneges, it takes the tower, which holds the water and the Akkadian diplomats, and the warehouse. The Red Rylit beds lie in the lagoon flats around the island, so the furious harvest goes on inside Egypt's perimeter. The harvest leaves pits with hearths, 600-litre vats and a midden of crushed shell that grows by the day [5]. Akkad's host surrounds the city by camping on the mainland shore and closing the channels with Magan-built boats, the kind of hulls that once moored at Agade's quay [11, 12]. Every new walker is made within sight of the besiegers' campfires.",
+        "refs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          11,
+          12
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is the summit city on an offshore island or on the mainland shore itself?",
+        "answer": ""
+      },
+      {
+        "q": "Whose seat is the tower: Great Arabia's ruler, or a merchant house that runs the dye beds?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-2",
+    "researcher": "mythographer",
+    "kind": "world",
+    "title": "The call is the beds' spawning season",
+    "pitch": "",
+    "affects": [
+      "Drought walkers",
+      "Red Rylit",
+      "Great Arabia",
+      "Old Kingdom Egypt",
+      "Arabian murex beds"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The 'call of the Red Rylit' follows the real breeding cycle of murex. Each spring, as the Gulf water warms, the Red beds gather and spawn together in a short surge [47]. Bodies infused with the unsunned Red draw feel that surge as an irresistible pull home. The battle on Egypt's eastern front therefore did not end at random. It ended in the season the beds woke, which no Egyptian commander had counted on, because Egypt had only ever harvested the Red beds, never watched them through a year. The walkers left the line in the middle of the fight and went south-east toward the beds. They passed through the northern edge of Great Arabia and the coast along the way, which is why the ruin and the famine spread outward from the beds. Afterward Egypt's priests credited the gods, as the authors of the Agade and Ipuwer laments would [22, 50]. Planting the pull in earlier scenes keeps it from reading as a deus ex machina: walkers turning their heads east at the first warm wind, or growing restless as the sea warms.",
+        "refs": [
+          22,
+          47,
+          50
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does the call come back every spring after the war? If so, did surviving walkers stay tied to the beds year after year, and do the Arabian desert descendants still feel a faint echo of it?",
+        "answer": ""
+      },
+      {
+        "q": "Does Violet Rylit have a spawning pull of its own, or is the call unique to Red?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  }
+]

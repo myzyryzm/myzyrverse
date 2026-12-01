@@ -1,0 +1,269 @@
+[
+  {
+    "id": "historian-1",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "Lion stock and bone-breaker blood: made before bred",
+    "pitch": "",
+    "affects": [
+      "Griffin",
+      "Crete (Mount Ida)",
+      "Indigo Rylit",
+      "Griffin-keepers",
+      "Cyclops War (ancient)"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Griffins are made from three things. The base is lion cubs. The second is the blood of Ida's bone-breaking vulture, the bird that gives the griffin its hooked beak, its marrow-cracking diet and its taste for cliffs. The third is Indigo Rylit, worked into the cubs as the werewolf recipe works wolf's blood and Rylit into a man [16, 23]. Crete and the Cyclades have no lions, so every early griffin began as a cub taken on the mainland, where lions still ranged [24, 15]. That makes the first griffins kunga-like luxuries: costly, few, possibly barren, and each one limited by a wild animal the islands did not have [21]. The real break comes when a made pair first raises young that are griffins. From then on the keepers' craft moves from making to breeding, which is why it became hereditary, unwritten family knowledge rather than a recipe anyone could steal.",
+        "refs": [
+          15,
+          16,
+          21,
+          23,
+          24
+        ],
+        "note": "sounds good just drop the reference to werewolves. their creation may be modified and i dont want references. drop anything about them being barren. the first crop were all man made but then the next generations were bred. make it so they accidentally eradicated the bird they used so it cannot be man made anymore"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Were the first made griffins barren, so that the islanders depended on mainland lion cubs until a breeding line took hold?",
+        "answer": ""
+      },
+      {
+        "q": "Did the cub-hunting trips to the mainland give the islanders their first sight of the Cyclops halls and springs?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "antiquarian",
+      "mythographer"
+    ]
+  },
+  {
+    "id": "historian-2",
+    "researcher": "historian",
+    "kind": "plot",
+    "title": "The lot of the second sons",
+    "pitch": "",
+    "affects": [
+      "Cretans",
+      "Cycladic islanders",
+      "Cyclops War (ancient)",
+      "Mycenaean palaces",
+      "Indigo Rylit"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "This is one way the reason for invading could work. Because the Drought only grazed them, the islands kept their people while their water stayed island-scarce. The Cyclops halls on the mainland sit on springs that never fail. Each island community drew lots and sent one son from every pair of brothers, as Thera did for Cyrene [25]. Those sent were not raiders: the home islands would not take them back, so the expedition was a one-way settlement that had to take a hall or die on the beach [25]. The guides were Indigo shell-fishers, who had followed the reviving beds along the mainland shore and knew where the springs and halls were, as the Cretan purple-diver Corobius knew the Libyan coast [25]. The griffins are what made a small, homeless host of younger sons a credible army.",
+        "refs": [
+          25
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was the lot backed by an oracle or the goddess's shrine, so that later islanders remembered the halls as a land promised to them?",
+        "answer": ""
+      },
+      {
+        "q": "Did the lot-men's lines become the ruling houses of the captured halls, with an old grudge against the islands that barred them from coming home?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": [
+      "antiquarian"
+    ]
+  },
+  {
+    "id": "historian-3",
+    "researcher": "historian",
+    "kind": "plot",
+    "title": "Fast halls, slow mountains",
+    "pitch": "",
+    "affects": [
+      "Cyclops War (ancient)",
+      "Cyclopes",
+      "Griffin",
+      "The Watch on the North",
+      "Mycenaean palaces"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "A three-phase shape for the war, built on the Canaries and the Inca wars. Phase one is fast. The southern halls fall in a season or two, because Cyclops walls were never built against anything that leaps them: griffins go over at night, and the well-stairs give the defenders water but no protection [27]. Phase two is slow. The Cyclopes, who are water-masters, learn what the Inca learned against the horse: they flood the approaches and the valley floors into mud where a griffin cannot make its standing leap [28]. They also fight from gorges, where ambush suits them and the griffins' poor stamina in a chase hurts the invaders. A ravine disaster on the scale of Acentejo sets the invasion back for years [27]. Phase three ends the war through Cyclops division rather than defeat. As with Tenerife's peace and war parties, the lines that choose their children over their doors make terms and go north. The war party fights on alone until it is broken in open country, and the line where the survivors stop becomes the Watch on the North [27].",
+        "refs": [
+          27,
+          28
+        ],
+        "note": "in phase 3 they dont necessarily make terms, some cyclops families may view the war as unwinnable and just run north which weakens the cyclops cause overall. keep that up in the air at this point"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Which hall saw the ravine disaster, and is it remembered in the hill folk's war-stories or in garbled Titanomachy myth?",
+        "answer": ""
+      },
+      {
+        "q": "Did the Cyclopes who made terms ever go back on them, or does their grievance include a broken bargain as well as lost homes?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "mythographer"
+    ]
+  },
+  {
+    "id": "mythographer-2",
+    "researcher": "mythographer",
+    "kind": "plot",
+    "title": "The lion road: how the invasion begins",
+    "pitch": "",
+    "affects": [
+      "Cyclops War (ancient)",
+      "Cyclopes",
+      "Crete",
+      "Cyclades",
+      "Mycenaean palaces"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The invasion grows out of the islanders' need for mainland lions. Once the Indigo beds rise, the keepers can make more griffins than Crete can supply cubs for, so island crews start landing in the Argolid and the Nemea hills to take lion cubs from Cyclops country [15]. Crews that shelter or draw water at a Cyclops spring-hall do not come back. The islanders' version, 'they took us in and ate us', becomes their war-cry, and it survives garbled as Polyphemus and the cave. Whether the Cyclopes killed trespassers at their springs, or the story covered a raid gone wrong, is left uncertain, in the way the Telchines' record is [34]. The first griffin war-bands that land are the answer to that grievance. A faint echo survives in Heracles killing the Nemean lion near Tiryns.",
+        "refs": [
+          15,
+          34
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Was the hospitality grievance true, partly true, or invented by the island makers?",
+        "answer": ""
+      },
+      {
+        "q": "Did the Cyclopes already know griffins from the lion raids before the war-bands came?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-3",
+    "researcher": "antiquarian",
+    "kind": "plot",
+    "title": "A war paced by litters",
+    "pitch": "",
+    "affects": [
+      "Cyclops War (ancient)",
+      "Griffin",
+      "Cyclopes",
+      "Mycenaean palaces",
+      "The Watch on the North"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The war comes in waves, not one campaign, because griffins set its tempo. Each brood stays with its parents for about two years and reaches full size at about four (canon). Paddled longboats [7] put landing parties ashore from Kea and Aegina into south-east Attica, first for Lavrion's silver-lead-copper [12], which Indigo weapon-working needs. The landing parties hold the shore from walled beach-forts of the Kastri type [8, 9]. A hall falls quickly once grown griffins can leap its walls and terraces. Between broods the islanders can only raid and hold. So the war is quick at each hall but long overall, with years of stalemate between the times each new generation of griffins comes of age.",
+        "refs": [
+          7,
+          8,
+          9,
+          12
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Roughly how many broods did the push from the Argolid to Thessaly take: three, or ten?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-3",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "Long lives, short war: the Cyclopes mistake retreat for waiting",
+    "pitch": "",
+    "affects": [
+      "Cyclopes",
+      "Cretan islanders",
+      "Cycladic islanders",
+      "Mycenaean palaces"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Few and long-lived, the Cyclopes count every death as centuries lost. They cannot bring themselves to trade lives against a short-lived, fast-breeding enemy with bred beasts. So they withdraw, and to a people who outlive droughts the withdrawal does not feel like defeat. They tell themselves the squatters cannot keep the springs, that the halls will empty, and that they need only outwait men. That patience is what lets them choose their children over their doors without despair. Over the centuries, as the halls keep running, it curdles into the grievance canon has them carry in the caves. Their refusal to build in stone again is the outward sign of a wager they will not admit they lost.",
+        "refs": [],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Deepens Cyclopes 'retreat north' without changing it. It takes a position on open question lore-greek-cyclops-war-28: at the time of the war they believe men cannot keep the water-works.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do any Cyclopes refuse the wager and stay to die on their thresholds, and how do the rest remember them?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-1",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "Spared, not wise: the dread of becoming the Levant",
+    "pitch": "",
+    "affects": [
+      "Cretan islanders",
+      "Cycladic islanders",
+      "Cyclopes",
+      "Cyclops War (ancient)"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "The islanders invade from fear, not hunger. They watched the Violet War turn the Levantine and Cypriot coasts into ruined ground fought over by others. When Indigo shells began to surge on their own shores, they understood that they had become, for the first time, a prize. Taking the mainland's spring-fed halls is their way of making sure they are never the battlefield: a water-secure hinterland behind the sea, seized before any great power notices them. Their founding lie is that staying out of the Violet War showed wisdom, when it was only the absence of anything worth taking. That lie lets them repeat what they watched, using a Rylit weapon for conquest, while sincerely believing they are its opposite.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does the dread weigh more on the Cretans, who hold the beds, or on the Cycladic islanders, who would be the stepping stones for any attacker?",
+        "answer": ""
+      },
+      {
+        "q": "Do the islanders tell themselves the mainland halls are a fortress they need, or a debt the Cyclopes owe them?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  }
+]

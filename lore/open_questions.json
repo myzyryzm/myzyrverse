@@ -386,5 +386,15 @@
       "created_at": "2026-11-08T16:33:00+00:00"
     }
   ],
-  "overrides": {}
+  "overrides": {
+    "lore-greek-cyclops-war-17": {
+      "deleted": true
+    },
+    "lore-greek-cyclops-war-19": {
+      "deleted": true
+    },
+    "lore-greek-cyclops-war-16": {
+      "deleted": true
+    }
+  }
 }

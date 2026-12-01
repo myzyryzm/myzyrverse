@@ -99,5 +99,30 @@
   },
   "lore-purple-guild-u48": {
     "deleted": true
+  },
+  "lore-greek-cyclops-war-1": {
+    "entity": "Cyclops War (ancient)",
+    "change": "new fact",
+    "detail": "After the Divine Drought (current year range not set), Cycladic islanders and Cretans (pre-palatial communities, not a palace kingdom) took mainland Greece from the Cyclopes. They drove the Cyclopes north into the mountain caves and seized their spring-fed halls. This is the ancient war of men and griffins against the Cyclopes that human legend and griffin instinct remember, and it falls about a thousand years before 1160. Its in-world name is not set."
+  },
+  "lore-100-year-famine-1": {
+    "entity": "The Divine Drought",
+    "change": "name",
+    "detail": "The war fought around 2200 BCE between Old Kingdom Egypt and the Akkadian Empire, with Great Arabia caught between them, is called the Divine Drought."
+  },
+  "lore-100-year-famine-6": {
+    "deleted": true
+  },
+  "lore-100-year-famine-4": {
+    "deleted": true
+  },
+  "griffin-1": {
+    "deleted": true
+  },
+  "griffin-7": {
+    "deleted": true
+  },
+  "griffin-15": {
+    "deleted": true
   }
 }
