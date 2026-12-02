@@ -1,5 +1,230 @@
 {
   "backfilled": false,
   "backfill_checked": true,
-  "events": []
+  "events": [
+    {
+      "kind": "llm_call",
+      "t": "2026-12-02T07:32:46+00:00",
+      "node": "psychologist",
+      "model": "claude-opus-5-5",
+      "session_id": "780d1ba1-7520-470a-b376-f66fb407857b",
+      "prompts": {
+        "research_format": "v1"
+      },
+      "cost_usd": 1.1202231,
+      "duration_ms": 163239,
+      "duration_api_ms": 163861,
+      "num_turns": 4,
+      "web_searches": 0,
+      "input_tokens": 43476,
+      "output_tokens": 16527,
+      "cache_read_tokens": 131498,
+      "cache_write_tokens": 94918
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-02T07:34:10+00:00",
+      "node": "historian",
+      "model": "claude-opus-5-5",
+      "session_id": "7e7717b8-9587-478c-9807-1ecd6e0af654",
+      "prompts": {
+        "task_historian": "v1",
+        "historian": "v1",
+        "research_format": "v1"
+      },
+      "cost_usd": 1.7249067,
+      "duration_ms": 247619,
+      "duration_api_ms": 308021,
+      "num_turns": 20,
+      "web_searches": 12,
+      "input_tokens": 343932,
+      "output_tokens": 41585,
+      "cache_read_tokens": 655098,
+      "cache_write_tokens": 121672
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-02T07:34:15+00:00",
+      "node": "mythographer",
+      "model": "claude-opus-5-5",
+      "session_id": "7efc6149-2d63-444c-93b2-7e775f06a4b3",
+      "prompts": {
+        "task_mythographer": "v1",
+        "mythographer": "v1",
+        "research_format": "v1"
+      },
+      "cost_usd": 1.5491814,
+      "duration_ms": 252683,
+      "duration_api_ms": 277227,
+      "num_turns": 11,
+      "web_searches": 7,
+      "input_tokens": 145576,
+      "output_tokens": 31834,
+      "cache_read_tokens": 341029,
+      "cache_write_tokens": 113424
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-02T07:36:55+00:00",
+      "node": "antiquarian",
+      "model": "claude-opus-5-5",
+      "session_id": "93d213cf-b33d-44dc-9525-921a4f10fcbd",
+      "prompts": {
+        "antiquarian": "v1",
+        "research_format": "v1"
+      },
+      "cost_usd": 2.2617448,
+      "duration_ms": 412632,
+      "duration_api_ms": 418201,
+      "num_turns": 38,
+      "web_searches": 18,
+      "input_tokens": 428424,
+      "output_tokens": 58962,
+      "cache_read_tokens": 2083063,
+      "cache_write_tokens": 136471
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-02T07:37:20+00:00",
+      "node": "research_editor",
+      "model": "claude-opus-5-5",
+      "session_id": "39c30d6b-eba7-430e-b843-82be0d6d6c98",
+      "prompts": {
+        "research_editor": "v1"
+      },
+      "cost_usd": 0.45474359999999997,
+      "duration_ms": 24381,
+      "duration_api_ms": 24863,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 48333,
+      "output_tokens": 2670,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 49614
+    },
+    {
+      "kind": "segment",
+      "t": "2026-12-02T07:37:20+00:00",
+      "started": "2026-12-02T07:30:02+00:00",
+      "ended": "2026-12-02T07:37:20+00:00",
+      "outcome": "paused:human_gate_research",
+      "duration_ms": 438246
+    },
+    {
+      "kind": "regenerate",
+      "t": "2026-12-02T18:01:57+00:00",
+      "gate": "human_gate_research",
+      "has_notes": true,
+      "notes": "i dropped the tributary rump state stuff about thebes. the exact relationship between theban egypt and hyksos from the start of hyksos rule to end has yet to be decided",
+      "back": false
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-02T18:04:43+00:00",
+      "node": "psychologist",
+      "model": "claude-opus-5-5",
+      "session_id": "dc8b665d-bc8a-4cf7-b8d2-d888985a8a60",
+      "prompts": {
+        "research_format": "v1"
+      },
+      "cost_usd": 1.1354581,
+      "duration_ms": 164711,
+      "duration_api_ms": 165785,
+      "num_turns": 4,
+      "web_searches": 0,
+      "input_tokens": 43546,
+      "output_tokens": 16943,
+      "cache_read_tokens": 131953,
+      "cache_write_tokens": 95775
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-02T18:05:26+00:00",
+      "node": "mythographer",
+      "model": "claude-opus-5-5",
+      "session_id": "80841fdb-f4ba-4e88-bcdb-7909bca7ba0a",
+      "prompts": {
+        "task_mythographer": "v1",
+        "mythographer": "v1",
+        "research_format": "v1"
+      },
+      "cost_usd": 1.4946364000000003,
+      "duration_ms": 207998,
+      "duration_api_ms": 244081,
+      "num_turns": 15,
+      "web_searches": 9,
+      "input_tokens": 187853,
+      "output_tokens": 30077,
+      "cache_read_tokens": 441634,
+      "cache_write_tokens": 112213
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-02T18:05:50+00:00",
+      "node": "historian",
+      "model": "claude-opus-5-5",
+      "session_id": "edc542bd-f03b-4bac-a954-c3498e993df7",
+      "prompts": {
+        "task_historian": "v1",
+        "historian": "v1",
+        "research_format": "v1"
+      },
+      "cost_usd": 1.6017652,
+      "duration_ms": 231732,
+      "duration_api_ms": 287467,
+      "num_turns": 19,
+      "web_searches": 9,
+      "input_tokens": 321879,
+      "output_tokens": 38536,
+      "cache_read_tokens": 656487,
+      "cache_write_tokens": 115192
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-02T18:08:30+00:00",
+      "node": "antiquarian",
+      "model": "claude-opus-5-5",
+      "session_id": "f2e8a3cd-d7e1-455e-a6e8-a63c72911bd7",
+      "prompts": {
+        "antiquarian": "v1",
+        "research_format": "v1"
+      },
+      "cost_usd": 2.0675071000000003,
+      "duration_ms": 392157,
+      "duration_api_ms": 418481,
+      "num_turns": 32,
+      "web_searches": 13,
+      "input_tokens": 412185,
+      "output_tokens": 56381,
+      "cache_read_tokens": 1236641,
+      "cache_write_tokens": 129149
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-02T18:08:53+00:00",
+      "node": "research_editor",
+      "model": "claude-opus-5-5",
+      "session_id": "fca0df5b-23e0-4d53-9462-ea982c003318",
+      "prompts": {
+        "research_editor": "v1"
+      },
+      "cost_usd": 0.44639809999999996,
+      "duration_ms": 22459,
+      "duration_api_ms": 23350,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 48078,
+      "output_tokens": 2356,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 49359
+    },
+    {
+      "kind": "segment",
+      "t": "2026-12-02T18:08:53+00:00",
+      "started": "2026-12-02T18:01:57+00:00",
+      "ended": "2026-12-02T18:08:53+00:00",
+      "outcome": "paused:human_gate_research",
+      "duration_ms": 415832
+    }
+  ]
 }

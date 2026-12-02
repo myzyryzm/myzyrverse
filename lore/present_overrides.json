@@ -158,5 +158,15 @@
     "entity": "Pi-Ramesses node",
     "change": "new character",
     "detail": "A guild node is posted at the court of Pi-Ramesses."
+  },
+  "lore-hyksos-invasion-of-egypt-9": {
+    "entity": "Medjay",
+    "change": "origin (refinement)",
+    "detail": "The Medjay, founded at the start of the New Kingdom to drive out the Hyksos, were raised at Thebes"
+  },
+  "lore-hyksos-invasion-of-egypt-8": {
+    "entity": "Thebes",
+    "change": "control under the Hyksos",
+    "detail": "The Hyksos never conquered Thebes. Under Hyksos rule the Delta and Memphis were held by force and Middle Egypt up to Cusae was the frontier. "
   }
 }
