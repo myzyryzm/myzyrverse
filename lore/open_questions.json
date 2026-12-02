@@ -298,17 +298,6 @@
       "created_at": "2026-11-08T16:19:49+00:00"
     },
     {
-      "id": "q-e0609000",
-      "question": "When were the Cyclopes driven out of the Mycenaean palaces, and by whom?",
-      "about": "Cyclopes",
-      "status": "open",
-      "answer": "",
-      "answered_by_run": null,
-      "created_by": "user",
-      "source_run": null,
-      "created_at": "2026-11-08T16:19:49+00:00"
-    },
-    {
       "id": "q-4b20ebe6",
       "question": "Who is the Nubian nobleman, what is his family's relationship to Pi-Ramesses, and what is his role in the conspiracy?",
       "about": "Nubian nobleman",
@@ -395,6 +384,10 @@
     },
     "lore-greek-cyclops-war-16": {
       "deleted": true
+    },
+    "griffin-27": {
+      "status": "open",
+      "answer": ""
     }
   }
 }

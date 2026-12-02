@@ -22,9 +22,8 @@
 
 ## Werewolves
 
-- Created by an experiment: **wolf's blood plus Rylit, injected into a human**.
 - They live in mainland Greece, along with ordinary wolves.
-- Mythic echo: King Lycaon of Arcadia, whom Zeus turned into a wolf.
+- Unknown how they are created.
 
 ## Super soldiers _(undecided)_
 

@@ -1,0 +1,12 @@
+after the Divine Drought Egypt eventually recovers and the middle kingdom is founded
+the middle kingdom rules for hundreds of years (keep the years the same as real history for right now but it could be subject to change) and are dealing with inner turmoil and weakened centralized power near the end of their reign (c. 1700-1650)
+the hyksos are a federation of from Canaan peoples backed by Minoan civilization
+the Caananites have been subjugated under Egyptian rule for centuries but the weakening Egyptian kingdom allowed them to strengthen their own identity and desire for freedom and control.
+the egyptian sphere of influence at the start of the middle kingdom included Canaan but by the end Canaan had become largely independent.
+Rylit beds showed up seasonally throughout time, but the time between seasons was inconsistent. a place could have beds show up annually for decades at a time but then go dry for centuries or even forever.
+during the end of the middle kingdom at least one (probably more) cities in Canaan had Violet Rylit beds come back with a fury. the Canaanites used that rylit to create the same rylit infused weapons that were used in the Violet war.
+whether this is the first time Violet Rylit has shown since the war (as well as these weapons) has not been decided.
+the Minoan civilization had created minotaurs at this time using Indigo Rylit. how this process works has not been decided. 
+the Canaanites, armed with their violet weapons and backed by Minoan minotaurs, end up taking Northern Egypt (and possibly parts of Southern Egypt although this is up in the air too). this federation is known as the Hyksos and called the Hyksos Invasion
+The exact activity during Hyksos reign (ie the Egyptian second intermediate period) is not known at this time, all that needs to be said is that they were brutal. details will come later and do not need to be decided now
+only major event is near the end of the Hyksos reign is the eruption of the Thera volcano which disrupts the federation's power. how the eruption occurs and what it does to the federation has not been decided and does not need to be decided now. i know that the timelines of the volcanic eruption do not exactly match up (c. 1600 for Thera eruption while Hyksos ruled until c. 1530) so this will end up being a modification of real dates 

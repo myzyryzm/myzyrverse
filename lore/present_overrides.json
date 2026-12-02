@@ -103,7 +103,7 @@
   "lore-greek-cyclops-war-1": {
     "entity": "Cyclops War (ancient)",
     "change": "new fact",
-    "detail": "After the Divine Drought (current year range not set), Cycladic islanders and Cretans (pre-palatial communities, not a palace kingdom) took mainland Greece from the Cyclopes. They drove the Cyclopes north into the mountain caves and seized their spring-fed halls. This is the ancient war of men and griffins against the Cyclopes that human legend and griffin instinct remember, and it falls about a thousand years before 1160. Its in-world name is not set."
+    "detail": "After the Divine Drought (current year range not set), Cycladic islanders and Cretans (pre-palatial communities, not a palace kingdom) took mainland Greece from the Cyclopes. They drove the Cyclopes north into the mountain caves and seized their spring-fed halls. This is the ancient war of men and griffins against the Cyclopes that human legend and griffin instinct remember. Its in-world name is not set."
   },
   "lore-100-year-famine-1": {
     "entity": "The Divine Drought",
@@ -124,5 +124,15 @@
   },
   "griffin-15": {
     "deleted": true
+  },
+  "lore-100-year-famine-2-3": {
+    "entity": "The Divine Drought",
+    "change": "origins and the Violet war",
+    "detail": "Before Rylit's weapon use was discovered, Old Kingdom Egypt and the Akkadian Empire disputed mostly over borders, and for years their relations moved between frosty and cordial. After the discovery they fought over the Violet Rylit beds of the Levantine coast, the Anatolian coast and Cyprus. The fighting started an arms race, sapped those beds of Violet Rylit and left both powers in real internal turmoil. Great Arabia stood aside while Red was thought a poor weapon-substance, but the war disrupted the trade it lived on. (Divergence: historically Egypt and Akkad never shared a border or fought; both fell around 2200–2150 BCE in the 4.2-kiloyear drought.)"
+  },
+  "lore-greek-cyclops-war-2-6": {
+    "entity": "Rylit",
+    "change": "Indigo type",
+    "detail": "The Cretan and possibly Cycladic murex beds hold Indigo Rylit, a third type alongside Violet and Red. Indigo shells were scarce or absent during the Violet War and the Divine Drought. Afterwards they turned up in greater numbers, the islanders learned to process them, and their experiments with Indigo produced the griffins. Indigo is also used to produce the minotaurs. It also may have other uses. This replaces the 'type undecided' clause of Rylit › types by source. (Divergence: murex dyeing on Crete is first attested about 1800 BCE; here the Indigo beds are worked centuries earlier.)"
   }
 }

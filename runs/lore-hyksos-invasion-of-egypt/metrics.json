@@ -1,0 +1,242 @@
+{
+  "backfilled": false,
+  "backfill_checked": true,
+  "events": [
+    {
+      "kind": "llm_call",
+      "t": "2026-12-01T20:47:33+00:00",
+      "node": "psychologist",
+      "model": "claude-opus-5-5",
+      "session_id": "beab2da3-4935-4adc-8d2b-206588507c75",
+      "prompts": {
+        "research_format": "v1"
+      },
+      "cost_usd": 1.1282924,
+      "duration_ms": 165263,
+      "duration_api_ms": 165946,
+      "num_turns": 4,
+      "web_searches": 0,
+      "input_tokens": 42426,
+      "output_tokens": 17182,
+      "cache_read_tokens": 129277,
+      "cache_write_tokens": 94370
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-01T20:48:23+00:00",
+      "node": "mythographer",
+      "model": "claude-opus-5-5",
+      "session_id": "27a6b11f-e471-46e3-b553-f6b42ebdb9b1",
+      "prompts": {
+        "task_mythographer": "v1",
+        "mythographer": "v1",
+        "research_format": "v1"
+      },
+      "cost_usd": 1.5730079000000001,
+      "duration_ms": 214495,
+      "duration_api_ms": 264255,
+      "num_turns": 15,
+      "web_searches": 12,
+      "input_tokens": 212910,
+      "output_tokens": 34137,
+      "cache_read_tokens": 349797,
+      "cache_write_tokens": 115402
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-01T20:48:41+00:00",
+      "node": "historian",
+      "model": "claude-opus-5-5",
+      "session_id": "d6340176-7ef0-4cc3-af52-233c8fe95eaa",
+      "prompts": {
+        "task_historian": "v1",
+        "historian": "v1",
+        "research_format": "v1"
+      },
+      "cost_usd": 1.6124555,
+      "duration_ms": 232930,
+      "duration_api_ms": 279681,
+      "num_turns": 15,
+      "web_searches": 11,
+      "input_tokens": 205457,
+      "output_tokens": 36032,
+      "cache_read_tokens": 446595,
+      "cache_write_tokens": 116124
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-01T20:48:58+00:00",
+      "node": "antiquarian",
+      "model": "claude-opus-5-5",
+      "session_id": "3add93f2-9b53-42e5-bf5e-69ab0f40dc2e",
+      "prompts": {
+        "antiquarian": "v1",
+        "research_format": "v1"
+      },
+      "cost_usd": 1.8157912000000003,
+      "duration_ms": 249814,
+      "duration_api_ms": 320551,
+      "num_turns": 22,
+      "web_searches": 17,
+      "input_tokens": 335366,
+      "output_tokens": 45785,
+      "cache_read_tokens": 859408,
+      "cache_write_tokens": 124869
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-01T20:49:37+00:00",
+      "node": "research_editor",
+      "model": "claude-opus-5-5",
+      "session_id": "ef2192fa-c0da-4ae4-ae62-b69e354c8012",
+      "prompts": {
+        "research_editor": "v1"
+      },
+      "cost_usd": 0.4700253,
+      "duration_ms": 38599,
+      "duration_api_ms": 39165,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 46585,
+      "output_tokens": 4143,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 47866
+    },
+    {
+      "kind": "segment",
+      "t": "2026-12-01T20:49:37+00:00",
+      "started": "2026-12-01T20:44:47+00:00",
+      "ended": "2026-12-01T20:49:37+00:00",
+      "outcome": "paused:human_gate_research",
+      "duration_ms": 290129
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-12-01T21:14:59+00:00",
+      "gate": "human_gate_research",
+      "accepted": 4,
+      "maybe": 0,
+      "rejected": 7,
+      "accepted_with_notes": 0,
+      "total": 11,
+      "cut_by_editor": 5,
+      "by_researcher": {
+        "historian": {
+          "accepted": 3
+        },
+        "psychologist": {
+          "rejected": 2
+        },
+        "mythographer": {
+          "rejected": 3
+        },
+        "antiquarian": {
+          "rejected": 2,
+          "accepted": 1
+        }
+      },
+      "by_kind": {
+        "world": {
+          "accepted": 2,
+          "rejected": 4
+        },
+        "characterization": {
+          "rejected": 3
+        },
+        "plot": {
+          "accepted": 2
+        }
+      },
+      "by_researcher_kind": {
+        "historian": {
+          "world": {
+            "accepted": 2
+          },
+          "plot": {
+            "accepted": 1
+          }
+        },
+        "psychologist": {
+          "characterization": {
+            "rejected": 2
+          }
+        },
+        "mythographer": {
+          "world": {
+            "rejected": 2
+          },
+          "characterization": {
+            "rejected": 1
+          }
+        },
+        "antiquarian": {
+          "world": {
+            "rejected": 2
+          },
+          "plot": {
+            "accepted": 1
+          }
+        }
+      },
+      "notes_by_researcher": {}
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-01T21:17:08+00:00",
+      "node": "loremaster",
+      "model": "claude-opus-5-5",
+      "session_id": "a93e136d-19db-4735-b865-ec2586101850",
+      "cost_usd": 0.7343822,
+      "duration_ms": 128295,
+      "duration_api_ms": 128877,
+      "num_turns": 1,
+      "web_searches": 0,
+      "input_tokens": 55394,
+      "output_tokens": 13932,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 56328
+    },
+    {
+      "kind": "segment",
+      "t": "2026-12-01T21:17:08+00:00",
+      "started": "2026-12-01T21:14:59+00:00",
+      "ended": "2026-12-01T21:17:08+00:00",
+      "outcome": "paused:human_gate_outline",
+      "duration_ms": 129084
+    },
+    {
+      "kind": "gate_review",
+      "t": "2026-12-01T23:19:00+00:00",
+      "gate": "human_gate_outline",
+      "doc": "lore_doc",
+      "edited": true,
+      "chars_before": 11912,
+      "chars_after": 10948,
+      "similarity": 0.958
+    },
+    {
+      "kind": "llm_call",
+      "t": "2026-12-01T23:19:48+00:00",
+      "node": "archivist",
+      "model": "claude-opus-5-5",
+      "session_id": "b9defbb0-713c-4cae-b2f9-cee47e5ac13e",
+      "cost_usd": 0.6151236,
+      "duration_ms": 47332,
+      "duration_api_ms": 48469,
+      "num_turns": 2,
+      "web_searches": 0,
+      "input_tokens": 59768,
+      "output_tokens": 6012,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 61166
+    },
+    {
+      "kind": "segment",
+      "t": "2026-12-01T23:19:48+00:00",
+      "started": "2026-12-01T23:19:00+00:00",
+      "ended": "2026-12-01T23:19:48+00:00",
+      "outcome": "paused:human_gate_ledger",
+      "duration_ms": 48213
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+[
+  {
+    "id": "historian-2",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "Minotaurs are lent, never given: Cretan keepers and the Avaris compound",
+    "pitch": "",
+    "affects": [
+      "Hyksos federation",
+      "Minoan civilization",
+      "Avaris",
+      "minotaurs",
+      "Indigo Rylit",
+      "Thera eruption"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The Minoans back the federation the way Hellenistic kings fielded elephants: the beasts come with their own Cretan keepers, and the keepers answer to Crete, not to the federation [31]. Every minotaur in the federation's line is handled, fed and dosed by Minoans. The federation pays for this with a walled Minoan compound at Avaris, a palace quarter painted in the Knossian manner [13]. In this world the bull-leaping and bull-grappling frescoes found there depict the keepers' real training. On the battlefield the minotaurs work as elephants did at Heraclea. Egyptian troops and pack animals that have never seen one break at first sight [31]. Over the years Egypt learns counters, and the beasts become less decisive and more of a political tie, as at Raphia and Magnesia [31, 32]. The federation's strongest weapon is therefore always on loan. Whatever later strikes Crete strikes the federation's main striking force at the same moment. This sets up the Thera eruption's disruption without deciding how it works.",
+        "refs": [
+          13,
+          31,
+          32
+        ],
+        "note": ""
+      },
+      {
+        "label": "integration",
+        "text": "Consistent with canon that a Minotaur still lives at run-down Knossos in 1160, possibly the last of this line. (Divergence: the Tell el-Dab'a frescoes may historically date to the early 18th Dynasty; here they are Hyksos-era.)",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do the Cretan keepers ever take orders from the federation's kings, or only from Knossos, and has a keeper ever turned a minotaur against its allies?",
+        "answer": ""
+      },
+      {
+        "q": "Is the Avaris compound sealed by a dynastic marriage, as Bietak suggests for the real frescoes?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "antiquarian"
+    ]
+  },
+  {
+    "id": "historian-1",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "The Violet craft survived in Egypt's own Canaanite smith-families",
+    "pitch": "",
+    "affects": [
+      "Middle Kingdom Egypt",
+      "Hyksos federation",
+      "Canaanite cities",
+      "Violet Rylit",
+      "the Divine Drought (aftermath)"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "After the Divine Drought, the Middle Kingdom kept the knowledge of working Violet into bronze as a closely held state craft. Egypt did not trust it to its own nobles. It was done by hereditary Canaanite smith-families bound to royal and temple workshops, as Egypt used Canaanite labour at its Sinai mining temple [24, 25]. The families passed the method down as an unwritten rite, as canon's griffin-keepers do, under their own Baalat rather than Pharaoh's gods. Egypt treated them as tools, the way the Ming treated its trained gunners [26, 27]. As central power weakened, the families drifted home to the Canaanite cities. When Violet beds there came back in force, the federation could make Violet-War weapons within a season, because the people who knew how were already its own, just as Kong Youde and Geng Zhongming brought their guns to the Later Jin. This works whether or not this is Violet's first return since the war. If there were earlier small returns, Egypt's workshops used them up quietly. If there were none, the rite was kept from memory alone.",
+        "refs": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Did the Middle Kingdom have any Violet weapons of its own to meet the invasion, or had its stock run out long before?",
+        "answer": "run out of stock"
+      },
+      {
+        "q": "Does any trace of these smith-families' rite survive in 1160, for example among Tyre's dye-coast craftsmen or in the Rylit guild's own lore?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "mythographer"
+    ]
+  },
+  {
+    "id": "psychologist-2",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "Minoan backing is fear of Egypt's appetite for beds",
+    "pitch": "",
+    "affects": [
+      "Minoans",
+      "Minotaurs",
+      "Late Middle Kingdom Egypt",
+      "Hyksos federation",
+      "Indigo Rylit"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "The Minoans back the federation because they dread a strong Egypt, not out of love for Canaanite freedom. The last time Egypt wanted a people's Rylit, it broke a summit on neutral ground and stripped the Gulf beds bare. Crete's Indigo beds and its making-craft are exactly the kind of prize that would draw a recovered Egypt across the sea. Their lie is 'we are only patrons'. In fact they are doing to Egypt by proxy what they fear Egypt would do to them: keeping a great power bleeding so that it never looks north. Every minotaur they send is also a risk to the secret they are trying to protect.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do the Minoans know the Great Arabia summit as history or only as a sailors' tale, and does it matter if they believe it either way?",
+        "answer": ""
+      },
+      {
+        "q": "Do the Minoans know about the Canaanite Violet revival before the federation forms, and help start it, or do they back it only once it is under way?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-1",
+    "researcher": "mythographer",
+    "kind": "world",
+    "title": "The Bull's Due: minotaurs are made from tribute youths",
+    "pitch": "",
+    "affects": [
+      "Minoan civilization",
+      "Hyksos federation",
+      "Minotaur (Knossos)",
+      "Indigo Rylit"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Minoan minotaurs are made the way werewolves are, by working bull's blood and Indigo Rylit into a human. The difference is the subject: the Minoans use young people, not volunteers, so every minotaur was once someone's son or daughter. Crete's price for backing the federation is a fixed tribute of youths shipped to Crete on a set cycle, a few each sailing, and some of them come back as bulls. The Greek story of seven youths and seven maidens sent to feed the Minotaur is a garbled memory of this, and Plutarch's rationalised version, in which the youths were only enslaved, is half right [51, 52]. Like the Bull of Heaven, the minotaurs are a weapon lent by a patron with its own aims [44, 45], and the tribute keeps the federation's dependence on Crete in plain view.",
+        "refs": [
+          44,
+          45,
+          51,
+          52
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Whose youths pay the Bull's Due: the Canaanite cities' own children, or Egyptian captives taken in the conquest?",
+        "answer": ""
+      },
+      {
+        "q": "Does a minotaur keep anything of the person it was, such as a name, a language, or recognition of kin?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "historian-3",
+    "researcher": "historian",
+    "kind": "plot",
+    "title": "The conquest stops at Cusae: a tributary Thebes",
+    "pitch": "",
+    "affects": [
+      "Hyksos federation",
+      "Thebes",
+      "Memphis",
+      "Avaris",
+      "Kush",
+      "the Medjay (origin)"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The federation takes the Delta and Memphis and drives the failing court south to Thebes, but its advance stalls around Cusae in Middle Egypt, the historical Hyksos–Theban border [22, 16, 23]. The line falls where the federation's advantages run out: far upriver from the Canaanite beds and the Minoan sea route, its Violet weapons and minotaurs become harder to resupply, as the Jin's strengths faded in the river-crossed Song south [28, 30]. Thebes is not conquered. It survives as a tributary rump that pays the federation, acknowledges its overlordship and silences its own war party to stay alive, a Bronze Age Shaoxing [30]. The federation then courts Kush to press Thebes from the south, as Apepi's captured letter did [16, 23]. This gives the brutal Hyksos reign a clear map without settling what happens under it: the Delta and Memphis held by force, Middle Egypt to Cusae as the frontier, and Thebes humiliated and paying, the place where the Medjay of canon will later be raised to drive the Hyksos out.",
+        "refs": [
+          16,
+          22,
+          23,
+          28,
+          30
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does Kush answer the federation's call and share in the spoils, a past that could still mark the Nubian gold family claimed to descend from the old Kushite kings?",
+        "answer": ""
+      },
+      {
+        "q": "How does a tributary Theban court justify paying the conquerors to its own priests and people?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-3",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "Late Middle Kingdom Egypt curses what it can no longer rule",
+    "pitch": "",
+    "affects": [
+      "Late Middle Kingdom Egypt",
+      "Egyptian officials and vizier families",
+      "Canaanite peoples",
+      "Delta Canaanite settlers"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "As its real control of Canaan fades, the late Middle Kingdom court puts more into the forms of control: curse-bowls inscribed with Canaanite rulers' names, tribute lists kept for cities that have stopped paying, fort rosters along the eastern wall. The ritual is real devotion. It is also denial that has taken the place of policy. The court files each city's defiance as a separate rebel chief's crime, which is why it cannot see a federation forming. It reaches for its curse-texts more readily than its soldiers, and it goes on depending on Asiatic soldiers and labourers in the Delta while it curses Asiatics in its temples. Its worst cruelties, such as deportations and captive-taking, feel to it like keeping ma'at, never like making enemies.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do some Egyptian officials see the federation clearly and get ignored, or does no one at court see it until the invasion?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-2",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "Violet axes in the old pattern",
+    "pitch": "",
+    "affects": [
+      "Hyksos federation",
+      "Canaanite Violet beds",
+      "Egyptian army"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The federation forges its Violet weapons as fenestrated 'duckbill' axes and socketed spears, the old kit of Canaanite warrior burials [9, 10]. The pattern was going out of use by the 17th century [10]. Violet lets the thin, windowed blade hold where plain bronze would bend, so the revived axe becomes the federation's badge. A warrior is still buried with his axe, as his grandfathers were [10]. That keeps the federation's arsenal tied to the beds' continuing yield, because every dead man takes a Violet blade into the ground. Egyptians come to know the axe by its wound: the narrow, deep cleft seen on Seqenenre's skull [12].",
+        "refs": [
+          9,
+          10,
+          12
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do the axe-smiths work at the bed-cities on the coast, or at Avaris after the conquest?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-3",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "The bull court at Avaris",
+    "pitch": "",
+    "affects": [
+      "Minoan Crete",
+      "Knossos",
+      "Avaris",
+      "Hyksos federation",
+      "Minotaurs"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "After the conquest, the Cretan minotaur-handlers live in their own walled precinct beside the federation palace at Avaris. Cretan painters decorate it with bull-leaping and bull-grappling over a maze ground, alongside griffins and hunts [13]. Egyptians see these paintings as the federation's Cretan face. Cretans see them as the handlers' own sacred art, under horns of consecration and the double axe [20]. Gifts run back along the same road, such as a stone lid bearing a federation king's name in the palace at Knossos [15]. The precinct shows the alliance in plaster and stone without settling how minotaurs are made.",
+        "refs": [
+          13,
+          15,
+          20
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do Egyptians ever see the handlers' work in the precinct, or only the paintings on its walls?",
+        "answer": ""
+      },
+      {
+        "q": "Do the handlers answer to Avaris or to Knossos?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": ""
+  },
+  {
+    "id": "antiquarian-1",
+    "researcher": "antiquarian",
+    "kind": "plot",
+    "title": "The Delta opens from inside",
+    "pitch": "",
+    "affects": [
+      "Hyksos federation",
+      "Avaris",
+      "13th Dynasty court",
+      "Itjtawy",
+      "Memphis",
+      "Thebes"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The invasion moves fast in the north because Avaris is already half Canaanite. Canaanite-born households, many with wives brought from Canaanite towns, have filled the eastern Delta for generations, and a breakaway dynasty already sits at Avaris [1, 3]. When the federation's host comes down the Sinai road against the Walls of the Ruler, Avaris rises behind the forts and seizes the canal crossings, so the eastern frontier falls almost without a fight [4, 17]. The real killing starts at Memphis and Itjtawy, which resist. The 13th Dynasty court retreats south to Thebes, and the front settles at Cusae [2, 3].",
+        "refs": [
+          1,
+          2,
+          3,
+          4,
+          17
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Does Avaris's dynasty join the federation willingly, or is it overthrown by its own Canaanite subjects?",
+        "answer": ""
+      },
+      {
+        "q": "Is the sack of Memphis or Itjtawy where the federation's reputation for brutality begins?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": ""
+  },
+  {
+    "id": "mythographer-2",
+    "researcher": "mythographer",
+    "kind": "world",
+    "title": "Kothar's hymn: the Violet weapon method survived as smith-liturgy",
+    "pitch": "",
+    "affects": [
+      "Canaanite federation (Hyksos)",
+      "Violet Rylit",
+      "Violet War",
+      "Canaanite smith-houses"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "This answers the brief's open point: the late Middle Kingdom return is the first time Violet beds have come back in Canaan since the Violet War ruined them. The weapon method survived anyway, as hymns rather than as working knowledge. Canaanite smith families kept chants to the craftsman god, sung at the forge, modelled on Kothar naming Baal's two clubs and telling him how to strike [42, 43]. Their verses encode the steps of working the precursor into bronze in an order no one understood while there was no Violet to try them on. When the beds came back, the smith-houses found the hymns worked. That gave the federation a sacred origin story (the god gave back the weapons that beat Sea) and gave its smith-priests a monopoly no Egyptian scribe could copy.",
+        "refs": [
+          42,
+          43
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Is this the first Violet return anywhere since the war, or only the first in Canaan?",
+        "answer": ""
+      },
+      {
+        "q": "Does Middle Kingdom Egypt keep any written record of the Old Kingdom weapon method, or has it lost what it once invented?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": ""
+  },
+  {
+    "id": "mythographer-3",
+    "researcher": "mythographer",
+    "kind": "characterization",
+    "title": "The breakers of names: Hyksos cruelty as execration answered",
+    "pitch": "",
+    "affects": [
+      "Hyksos federation",
+      "Middle Kingdom Egypt",
+      "Egyptian temples"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "For centuries the federation's leading families watched Egypt write their fathers' names on bound-prisoner figurines and smash them in curse rites [40, 41]. Their brutality in Egypt is that ritual turned back on Egypt, and it is deliberate. They break Egyptian names: they chisel temple texts, smash king statues, and make captives smash figurines inscribed with their own pharaohs' names. They see this as lifting the curse, not as plunder. It gives their cruelty an internal logic and a ledger, and it explains why Egyptian memory afterwards records them as men who 'ruled without Re' and wrecked the sanctuaries [17, 56], since temples were their real targets.",
+        "refs": [
+          17,
+          40,
+          41,
+          56
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do the Minoan backers share the Canaanites' grievance, or find this score-settling alien and wasteful?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": ""
+  }
+]
