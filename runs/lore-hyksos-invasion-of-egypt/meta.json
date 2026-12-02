@@ -21,9 +21,9 @@
   },
   "characters_present": [],
   "order": null,
-  "status": "draft",
+  "status": "committed",
   "created_at": "2026-12-01T20:44:45+00:00",
-  "committed_at": null,
+  "committed_at": "2026-12-02T07:21:50.940+00:00",
   "prompt_versions": {
     "psychologist": {
       "research_format": "v1"

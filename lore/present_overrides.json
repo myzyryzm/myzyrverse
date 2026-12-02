@@ -8,7 +8,7 @@
   "lore-purple-guild-4": {
     "entity": "Tyre",
     "change": "control of the Rylit supply",
-    "detail": "Tyre controls the Rylit supply through the murex beds off its coast, worked by divers and trap-setters with baited wicker traps on floats, the snails kept alive in seawater pools. Tyre's dominance over northern Canaan rests on this access. Its daylight dye yards make the dye it sells. The dependence is mutual: the guild needs Tyre's beds, and Tyre cannot make nodes."
+    "detail": "Violet Rylit exists off the Tyre coast in present day. Tyre's dominance over northern Canaan rests on this access."
   },
   "lore-ramesses-iii-1": {
     "deleted": true
@@ -134,5 +134,29 @@
     "entity": "Rylit",
     "change": "Indigo type",
     "detail": "The Cretan and possibly Cycladic murex beds hold Indigo Rylit, a third type alongside Violet and Red. Indigo shells were scarce or absent during the Violet War and the Divine Drought. Afterwards they turned up in greater numbers, the islanders learned to process them, and their experiments with Indigo produced the griffins. Indigo is also used to produce the minotaurs. It also may have other uses. This replaces the 'type undecided' clause of Rylit › types by source. (Divergence: murex dyeing on Crete is first attested about 1800 BCE; here the Indigo beds are worked centuries earlier.)"
+  },
+  "lore-purple-guild-2": {
+    "deleted": true
+  },
+  "lore-purple-guild-3": {
+    "deleted": true
+  },
+  "lore-purple-guild-11": {
+    "entity": "Recreational Rylit",
+    "change": "new fact",
+    "detail": "There is a way to take Rylit as a recreational drug. Mode not established."
+  },
+  "lore-purple-guild-8": {
+    "entity": "Rylit guild",
+    "change": "oath and inviolability",
+    "detail": "The guild swears to carry every message for every paying crown and never to reveal one. Relay is word for word, and a node who alters a message disgraces the whole college. Kings pay heavily to keep a node at court. Nodes are very valuable."
+  },
+  "lore-purple-guild-10": {
+    "deleted": true
+  },
+  "lore-purple-guild-13": {
+    "entity": "Pi-Ramesses node",
+    "change": "new character",
+    "detail": "A guild node is posted at the court of Pi-Ramesses."
   }
 }

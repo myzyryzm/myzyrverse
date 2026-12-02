@@ -16,7 +16,6 @@
 ## The Rylit guild _(name undecided)_
 
 - Modeled on Dune's Spacing Guild, except that it controls the flow of **information** rather than travel.
-- Takes children young and feeds them Rylit until they gain powers. Trained members work like **payphones**.
 - In this world, information travels fast and people travel slowly, like the era after the telephone but before the car.
 - **Its own entity.** Separate from any kingdom/empire in history (historically to present day). Its base is in the Aegean (Crete, Cyprus, or Cyclades)
 
@@ -33,4 +32,4 @@
 ## Cyclopes
 
 - Real. The Mycenaean palaces, with their giant Cyclopean masonry, were originally Cyclops homes and neighborhoods.
-- Men came, drove the Cyclopes out, and took the palaces, possibly thousands of years ago. Since then the Cyclopes have lived in caves.
+- Men came, drove the Cyclopes out, and took the palaces. Since then the Cyclopes have lived in caves.

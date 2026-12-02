@@ -221,17 +221,6 @@
       "created_at": "2026-11-08T16:19:49+00:00"
     },
     {
-      "id": "q-6bc4a38e",
-      "question": "What is the Rylit guild called? Is it religious (e.g. tied to the Egyptian priesthood) or independent, and is it based in Cyprus or Egypt?",
-      "about": "Rylit guild",
-      "status": "open",
-      "answer": "",
-      "answered_by_run": null,
-      "created_by": "user",
-      "source_run": null,
-      "created_at": "2026-11-08T16:19:49+00:00"
-    },
-    {
       "id": "q-763cddd4",
       "question": "What other powers can high doses of Rylit give, beyond communicating across distance?",
       "about": "Rylit",
@@ -331,17 +320,6 @@
       "created_at": "2026-11-08T16:19:49+00:00"
     },
     {
-      "id": "q-92a0a058",
-      "question": "What is Cyprus's role in the story?",
-      "about": "Cyprus",
-      "status": "open",
-      "answer": "",
-      "answered_by_run": null,
-      "created_by": "user",
-      "source_run": null,
-      "created_at": "2026-11-08T16:19:49+00:00"
-    },
-    {
       "id": "q-76ddce04",
       "question": "Are the Scythians or Amazons (steppe warriors) in the story, and how?",
       "about": "Steppe",
@@ -388,6 +366,9 @@
     "griffin-27": {
       "status": "open",
       "answer": ""
+    },
+    "lore-purple-guild-33": {
+      "deleted": true
     }
   }
 }
