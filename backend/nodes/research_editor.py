@@ -45,6 +45,9 @@ def render_candidates(proposals: list[dict]) -> str:
         if p.get("affects"):
             out.append(f"Affects: {', '.join(p['affects'])}")
         out += [f"**{pt['label'].capitalize()}**: {strip_refs(pt.get('text', ''))}" for pt in p.get("parts") or []]
+        if p.get("options"):
+            out.append("Options (the author picks at most one):")
+            out += [f"- {strip_refs(o)}" for o in p["options"]]
         out.append("")
     return "\n".join(out).strip()
 

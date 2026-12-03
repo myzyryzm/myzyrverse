@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import type { Decision, Proposal, ResearchSource } from "../types";
 import Rich from "./Rich";
 
@@ -63,6 +63,7 @@ export default function ProposalReview({ proposals, start, sources, editable, on
       if (key === "a") decide("accepted");
       if (key === "m") decide("maybe");
       if (key === "r") decide("rejected");
+      if (/^[1-9]$/.test(key)) choose(Number(key) - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -82,6 +83,15 @@ export default function ProposalReview({ proposals, start, sources, editable, on
       if (next[j].decision === "pending") { setIdx(j); return; }
     }
   };
+
+  const options = p.options ?? [];
+  /** Pick option i, or clear it if it is already the pick: at most one option per proposal. */
+  const choose = (i: number) => {
+    if (i < 0 || i >= options.length) return;
+    patch({ chosen: p.chosen === i ? null : i });
+  };
+  const basisRefs = p.parts[0]?.refs ?? [];
+  const hasBasis = !!p.basis?.trim() || basisRefs.length > 0;
 
   const pending = proposals.filter((x) => x.decision === "pending").length;
   const decideRest = (decision: Decision) =>
@@ -134,16 +144,41 @@ export default function ProposalReview({ proposals, start, sources, editable, on
           )}
 
           {p.parts.map((pt, pi) => (
-            <section key={pi} className={`part ${pt.label}`}>
-              <h4>{PART_LABELS[pt.label] ?? pt.label}</h4>
-              <Rich text={pt.text} sources={sources} />
-              {(editable || pt.note) && (
-                <textarea className="part-note" rows={2} readOnly={!editable} value={pt.note}
-                          placeholder={`Your note on the ${(PART_LABELS[pt.label] ?? pt.label).toLowerCase()}…`}
-                          onChange={(e) => patch({ parts: p.parts.map((x, j) => (j === pi ? { ...x, note: e.target.value } : x)) })} />
+            <Fragment key={pi}>
+              <section className={`part ${pt.label}`}>
+                <h4>{PART_LABELS[pt.label] ?? pt.label}</h4>
+                <Rich text={pt.text} sources={sources} />
+                {(editable || pt.note) && (
+                  <textarea className="part-note" rows={2} readOnly={!editable} value={pt.note}
+                            placeholder={`Your note on the ${(PART_LABELS[pt.label] ?? pt.label).toLowerCase()}…`}
+                            onChange={(e) => patch({ parts: p.parts.map((x, j) => (j === pi ? { ...x, note: e.target.value } : x)) })} />
+                )}
+              </section>
+              {pi === 0 && options.length > 0 && (
+                <section className="part options">
+                  <h4>How it plays out <span className="caption">pick one, or none{editable ? ` · keys 1–${options.length}` : ""}</span></h4>
+                  <div role="radiogroup" aria-label="How it plays out" className="option-list">
+                    {options.map((o, oi) => (
+                      <button key={oi} role="radio" aria-checked={p.chosen === oi} disabled={!editable}
+                              className={`option${p.chosen === oi ? " on" : ""}`} onClick={() => choose(oi)}
+                              title={editable ? (p.chosen === oi ? "Click again to clear" : "Pick this one") : undefined}>
+                        <span className="option-n">{oi + 1}</span>
+                        <span className="option-text">{o}</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
               )}
-            </section>
+            </Fragment>
           ))}
+
+          {hasBasis && (
+            <details className="basis">
+              <summary>Based on</summary>
+              <Rich text={[p.basis?.trim(), basisRefs.length ? `Sources [${basisRefs.join(", ")}]` : ""].filter(Boolean).join("\n\n")}
+                    sources={sources} />
+            </details>
+          )}
 
           {p.questions.length > 0 && (
             <section className="part questions">

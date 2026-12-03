@@ -123,7 +123,7 @@ Researchers can use web search and can read anything you drop in `lore/sources/`
 Each researcher returns three things:
 
 - **Background**: context to understand the material. It settles nothing about the story.
-- **Proposals**: concrete story and lore ideas. Each has parts (characterization, plot, world, integration with canon) and any questions it raises.
+- **Proposals**: story and lore ideas, each one short idea of one kind (characterization, plot or world), one step finer than the brief, plus 2-3 rival options for how it plays out: you pick one or none. What the idea draws on (an analogue, a source story) sits in a collapsed **Based on** line and never reaches later steps.
 - **Sources**: a numbered list. The text cites them only as superscript numbers, and they live on the **Sources** tab, numbered across the whole run.
 
 ## Gates

@@ -1,0 +1,319 @@
+[
+  {
+    "id": "historian-1",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "The name was a people before it was a corps",
+    "pitch": "",
+    "affects": [
+      "Medjay",
+      "Thebes",
+      "Hyksos federation",
+      "The Medjay farm boy"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The Medjay raised at Thebes are two groups sworn into one company. The first is a core of desert bowmen from the eastern-desert clans, who for generations sold Egypt their skill at tracking footprints across sand and stone, as in the Semna patrol reports [19]. The second, and larger, is the Theban Egyptians who joined them. Egyptians called the whole company after the desert men, so 'Medjay' went from naming a people to naming a calling within one generation, as the word really did [3]. The look comes from the desert core and the Egyptians copied it as a badge: bare chest, a hide kilt, horn armbands, a short bow and an Egyptian bronze axe paid out as wages [1]. The company standard is a horned cattle skull painted red, white and black with the company's battles [1, 29]. The two groups joined for different reasons. The clans fought for grain, bronze and a share of the plunder, and against whatever pressed on their own desert grazing. The Theban recruits fought because Hyksos rule was brutal, and because a Medjay ration was the only steady grain a poor farmer's son could earn. That is the same road the canon Medjay farm boy takes centuries later.",
+        "refs": [
+          1,
+          3,
+          19,
+          29
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "When the brief calls the Medjay an 'Egyptian contingent', is the desert-born core meant to be there at all, or is the corps Egyptian from the start and only takes its name and fieldcraft from the desert peoples?",
+        "answer": ""
+      },
+      {
+        "q": "Does the painted skull carry on into the 1160 Medjay as an emblem, or is it remembered only as an old frontier custom?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": "i see the desert born core as a \"foreign mercenaries nomads who fight alongside a kingdom and become citizens of the kingdom because of it\". similar to the sherden story ",
+    "also_from": [
+      "antiquarian",
+      "mythographer"
+    ]
+  },
+  {
+    "id": "historian-2",
+    "researcher": "historian",
+    "kind": "plot",
+    "title": "Strike while the bulls are unfed",
+    "pitch": "",
+    "affects": [
+      "Medjay",
+      "Hyksos federation",
+      "Minotaurs",
+      "Thera",
+      "Cusae",
+      "Thebes",
+      "Amun priesthood"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "Whatever causes Thera, its first effect on the war is felt on the battlefield, not in the sky. Canon makes the minotaurs a loan whose keepers answer only to Crete, so when Crete is struck the keepers stop getting orders and supplies, and the beasts go undosed or are pulled back. The Medjay turn that gap into victories. They do not advance up the river past Cusae. In the Lam Sơn manner they go around it by the western oasis road, which Kamose historically seized at Bahariya [4, 20, 26]. They overrun forward garrisons the way the Medjay detachment took Nefrusy, and they take the federation's couriers in the desert [4]. Each fallen outpost pulls the federation back toward Memphis and Avaris until it holds only walls [26]. The ash, the storm and the darkness then do what the 1344 flood did to the Yuan [23, 24]. Thebes publicly reads them, as Ahmose's Tempest Stela does, as the gods' judgement on the foreign rulers, and that brings in Delta Egyptians who had waited to see who would win [5, 21].",
+        "refs": [
+          4,
+          5,
+          20,
+          21,
+          23,
+          24,
+          26
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Has the rising already begun when Thera strikes, so that the eruption turns a stalemate into a win, or does the eruption set it off?",
+        "answer": ""
+      },
+      {
+        "q": "Are the undosed minotaurs left behind in Egypt, where they turn on their own side or are hunted down by Medjay as a later trial, or do their keepers ship them home?",
+        "answer": "they do not turn on their "
+      }
+    ],
+    "decision": "rejected",
+    "note": "drop this undosed minotaur logic that for some got through i do not like it. ",
+    "also_from": [
+      "antiquarian"
+    ]
+  },
+  {
+    "id": "historian-3",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "Paid in the Delta, posted on the roads",
+    "pitch": "",
+    "affects": [
+      "Medjay",
+      "Ahmose I",
+      "Avaris",
+      "Sharuhen",
+      "Nubia",
+      "Delta Egyptians",
+      "Medjay branches (scouts, border patrol, tomb guards, tax collectors)"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The Theban crown keeps the Medjay loyal the way Ahmose kept his soldiers, and avoids Kamakura's mistake [10, 27, 28]. Every stage of the war has to pay for itself. Gold of valour is given on the field, and the federation's estates, herds and captives are shared out once Avaris falls [10]. Then the army is kept moving: Tjaru to cut the Sinai road, the years-long Sharuhen siege, and straight on into Nubia, so a victorious army never sits idle and unpaid [8]. Afterwards the king does not disband the corps. Like Zhu Yuanzhang's garrison households, he spreads it across the land he has won [25]. There are companies on the Sinai road at Tjaru, at the oases, in the Nubian forts, and around the royal tombs at Thebes, each under its own captain as the historical regional units were [3]. These postings become the seeds of the canon branches: border patrol, desert scouts and tomb guards. The despised branch starts here too. The Medjay clerks sent to count confiscated Hyksos estates for the crown are the first tax collectors, so from the beginning many Delta Egyptians knew the Medjay as the men who came to take things away.",
+        "refs": [
+          3,
+          8,
+          10,
+          25,
+          27,
+          28
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Are Medjay rewards one-time gifts of gold and captives, or land tied to service, like the weisuo households or the founding Sherden plots, that later hardens into a hereditary caste?",
+        "answer": ""
+      },
+      {
+        "q": "Does the Delta, which lived for generations under the federation, accept Theban Medjay garrisons as liberators or resent them as a second occupation?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": [
+      "antiquarian",
+      "mythographer"
+    ]
+  },
+  {
+    "id": "psychologist-1",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "The Medjay: a people who rent out their name",
+    "pitch": "",
+    "affects": [
+      "Medjay",
+      "Theban-led Egyptians",
+      "Kush",
+      "Hyksos federation"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "The Medjay are Eastern Desert herder-bowmen who come into the rising as hired allies, not Egyptian patriots. They fight for wells, grazing rights and river rations in hard years. They also fight because a Kush–federation alliance would close both ends of their desert. What they wear marks them as herders who fight: undyed leather kilts cut in a net pattern, a leather bracer on the bow wrist, an ostrich feather in the hair, and painted cattle horns kept as family shrines. Their lie is that they can serve Thebes and stay a people. Their grievance grows as the rising succeeds, because each victory pays them in settled land and office. Scouts become frontier watchers and watchers become river police, until the name of a people is the name of a job. The young take that trade gladly, and the elders call it a slow death.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do some Medjay clans stay in the desert, or deal with Kush or the federation, while others march with Thebes?",
+        "answer": ""
+      },
+      {
+        "q": "Do the Medjay keep their own language and war-leaders inside the corps through the early New Kingdom, or does Thebes put Egyptian officers over them early?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-2",
+    "researcher": "mythographer",
+    "kind": "plot",
+    "title": "After Thera, the minotaur-keepers walk away",
+    "pitch": "",
+    "affects": [
+      "Minotaurs",
+      "Cretan minotaur-keepers",
+      "Hyksos federation",
+      "Medjay",
+      "Avaris",
+      "Thera"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "Before Thera, the Medjay win only small fights. They raid garrisons, cut the oasis roads and take couriers [4], and they never face the minotaurs in the open. After the eruption, the Cretan keepers at Avaris can no longer get orders or supplies from home, and canon already has everything that kept their beasts in hand coming from Crete. The rising's leaders send a Medjay party through the desert to the keepers with an offer the federation cannot match: the beasts will not be killed, and the keepers get passage home once the sea opens. The federation's main striking force does not lose a battle. It leaves the line, as the sellsword companies do in A Song of Ice and Fire when their paymaster looks like the losing side [37, 38]. Thera does not win the war. It turns the federation's borrowed strength into a contract no one can enforce, and the Medjay are the only force able to reach the keepers to exploit that.",
+        "refs": [
+          4,
+          5,
+          37,
+          38
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do all the keepers take the bargain, or do some stay loyal to the federation and make the last fight at Avaris a real minotaur battle?",
+        "answer": ""
+      },
+      {
+        "q": "What happens to the beasts afterwards: shipped home, kept in Egypt, or loosed into the marshes?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-2",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "The Thebans: liberators who must govern the people they despise",
+    "pitch": "",
+    "affects": [
+      "Theban-led Egyptians",
+      "Northern Egyptians under Hyksos rule",
+      "Avaris households",
+      "Medjay"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "The Theban-led Egyptians believe they are restoring ma'at, not conquering. That belief cracks the moment they cross Cusae. The northern Egyptians who lived under the federation for generations kept its granaries, wrote its letters and married into Avaris. To Theban eyes they are collaborators, and to themselves they are survivors. The Thebans cannot unify Egypt without these northern scribes, so they condemn them in word and forgive them in practice. Their purity rhetoric is aimed at a few chosen scapegoats while the rest are quietly kept on. This hypocrisy, together with dread of a second invasion, is what keeps them pushing past their own borders. The Thebans read Thera as the gods' verdict, so the only thing that proves the omen true is to keep winning. The frontier moves into Canaan and up into Nubia because stopping would feel like being judged.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "How was the relationship between Thebes and the federation in the middle years (left open by the author) remembered later: as endurance, as shame, or erased from the record?",
+        "answer": ""
+      },
+      {
+        "q": "Who among the northern Egyptians is made the public scapegoat: officials, priests of the federation's gods, or mixed families?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-3",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "The Hyksos: those who could go home, and those who could not",
+    "pitch": "",
+    "affects": [
+      "Hyksos federation",
+      "Avaris households",
+      "Cretan minotaur-keepers",
+      "Theban-led Egyptians"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Whatever Thera does to Crete, the federation feels it first as a test of who has somewhere else to go. The Cretan keepers' oath already points to Knossos, so the minotaurs on loan become a force whose loyalty sits across a stricken sea. The homeland Canaanite cities start thinking about their own coasts. The Delta-born Avaris households, who have lived for generations with Egyptian names and Canaanite wives, have no other home, and they fight hardest and are trusted least by their own allies. At the expulsion they are driven out to a 'homeland' most of them have never seen. Their brutal rule was a minority's fear dressed as payback for centuries of Egyptian rule, and it leaves them with no one in Egypt willing to speak for them when the tide turns.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Do the Cretan keepers withdraw the minotaurs, stay out of duty, or split among themselves when Thera erupts?",
+        "answer": ""
+      },
+      {
+        "q": "Do the expelled Avaris households fight for a last stronghold in southern Canaan, or scatter into the Canaanite cities?",
+        "answer": ""
+      }
+    ],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-3",
+    "researcher": "mythographer",
+    "kind": "world",
+    "title": "The Medjay become the occupation: origin of the four branches",
+    "pitch": "",
+    "affects": [
+      "Medjay",
+      "Avaris",
+      "Eastern Delta",
+      "Sinai road",
+      "Early New Kingdom kings"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Canon already has Avaris and the eastern Delta half Canaanite long before the invasion. So the victors cannot trust Delta men to hold the Delta. Thebes keeps it with the one force that has no kin there: the Medjay. The branches the corps has in 1160 grow out of this occupation. Medjay posts in every retaken town become the police. Medjay companies on the Sinai road, guarding against another host from Canaan, become the border patrol. The Medjay who requisition Delta grain to feed the army in Canaan [10] become the tax collectors, and they are hated from the first harvest because they began as an occupier's levy. The warriors win the war and then turn into the state's paperwork, as the Fremen do in Dune Messiah [34]. That is the price of building the New Kingdom, and it is why the corps' prestige splits by branch.",
+        "refs": [
+          10,
+          33,
+          34
+        ],
+        "note": ""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Are the desert clans paid in Delta land for this service, so that Medjay families become Delta landholders and stop being desert people within a generation or two?",
+        "answer": "yes"
+      },
+      {
+        "q": "Do the clans that stayed in the desert regard the Medjay posted to the towns as still theirs, or as men Egypt has taken from them?",
+        "answer": ""
+      }
+    ],
+    "decision": "accepted",
+    "note": ""
+  }
+]

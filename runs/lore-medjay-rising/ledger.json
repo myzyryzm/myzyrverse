@@ -1,0 +1,98 @@
+[
+  {
+    "kind": "lore",
+    "entity": "Medjay",
+    "change": "origin (two groups, one company)",
+    "detail": "The Medjay raised at Thebes for the rising were two groups sworn into one company. The core was desert bowmen from the eastern-desert clans, who for generations had sold Egypt their skill at tracking footprints across sand and stone. They were foreign nomad mercenaries who fought alongside the kingdom and became part of it through that service, a story that parallels the Sherden's. The larger part of the company was Theban Egyptians who joined them. Egyptians called the whole company after the desert men, and within one generation 'Medjay' went from naming a people to naming a calling. This refines Medjay › origin (refinement), which only says the corps was raised at Thebes. (Divergence: historically 'Medjay' names a Nubian and Eastern Desert people attested from the Old Kingdom, and it became a police title only gradually.)",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-medjay-rising-1",
+    "created_at": "2026-12-03T20:05:58+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Medjay",
+    "change": "dress, arms and standard",
+    "detail": "The first Medjay's look came from the desert core, and the Egyptian recruits copied it as the company's badge: bare chest, hide kilt and horn armbands. Their arms were a short bow and an Egyptian bronze axe. The company standard was a horned cattle skull painted red, white and black with the company's battles.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-medjay-rising-2",
+    "created_at": "2026-12-03T20:05:58+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Hyksos federation",
+    "change": "expelled",
+    "detail": "Per the author's brief, a Medjay contingent fighting alongside the Theban-led Egyptians drove the Hyksos federation out of Egypt around 1550 BCE. Where the rising first struck, how its campaigns ran, and where the federation made its last stand are not established. The Medjay contributed the desert clans' tracking skill.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-medjay-rising-3",
+    "created_at": "2026-12-03T20:05:58+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Thera",
+    "change": "trigger of the rising",
+    "detail": "Thera's eruption, near the end of Hyksos rule, triggered the Medjay–Egyptian rebellion. The rebels, Egyptian and Medjay alike, read it as a sign. The eruption disrupted the federation's power and helped the rising succeed. Its cause is unknown and its in-world year is not set. This partly supersedes Thera › eruption: its 'what it does to the federation' clause is now settled, while the cause and year stay open. (Divergence: radiocarbon dating puts the eruption around 1600 BCE or earlier, before the Theban war.)",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-medjay-rising-4",
+    "created_at": "2026-12-03T20:05:58+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Minotaurs",
+    "change": "fate after Thera",
+    "detail": "After Thera erupted, the minotaurs lent to the federation went three ways. Some were let loose across the land. Some stayed in the field and kept fighting for the federation under their Cretan keepers' handling. Some went home to Crete with their Cretan keepers. The author's note requires that handling stay ambiguous: mention it, but do not describe what it involves.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-medjay-rising-5",
+    "created_at": "2026-12-03T20:05:58+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Medjay",
+    "change": "occupation of the Delta and origin of branches",
+    "detail": "Avaris and the eastern Delta had been half Canaanite for generations, so the victors could not trust Delta men to hold the Delta. Thebes held it with the one force that had no kin there: the Medjay. The corps' 1160 branches grew out of this occupation. The Medjay posts in every retaken town became the police. The Medjay companies on the Sinai road, set to guard against another host coming out of Canaan, became the border patrol. The Medjay who requisitioned Delta grain to feed the army campaigning in Canaan became the tax collectors. The warrior branch keeps the corps' original fighting role. The origin of the tomb guards is not established. The men who won the war became the new state's paperwork, and that is why the corps' prestige splits by branch. The Delta saw the Medjay as an occupying force: trusted with the Delta and resented there for the same reason, having no kin there.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-medjay-rising-6",
+    "created_at": "2026-12-03T20:05:58+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Medjay",
+    "change": "paid in Delta land",
+    "detail": "The desert clans were paid for their service in Delta land. Within a generation or two, Medjay families had become Delta landholders and were no longer desert people: they were paid out of their own way of life.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-medjay-rising-7",
+    "created_at": "2026-12-03T20:05:58+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Egypt",
+    "change": "reunification",
+    "detail": "By the start of Thutmose III's reign, Upper and Lower Egypt are one kingdom again, and all of Egypt proper is united. How long this took after the expulsion, and the year of Thutmose III's accession, are not set.",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-medjay-rising-8",
+    "created_at": "2026-12-03T20:05:58+00:00"
+  }
+]

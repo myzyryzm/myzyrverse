@@ -168,5 +168,20 @@
     "entity": "Thebes",
     "change": "control under the Hyksos",
     "detail": "The Hyksos never conquered Thebes. Under Hyksos rule the Delta and Memphis were held by force and Middle Egypt up to Cusae was the frontier. "
+  },
+  "lore-hyksos-invasion-of-egypt-5": {
+    "entity": "Minotaurs",
+    "change": "origin and use",
+    "detail": "Around the time of the Hyksos Invasion, Minoan Crete was making minotaurs with Indigo Rylit; the method is undecided. The minotaurs were lent to the federation, never given. Each came with its own Cretan keepers who handled them. At first sight of one, Egyptian troops and pack animals that had never seen a minotaur broke. Over the years Egypt learned counters, and the beasts became less decisive and more a political tie between Crete and the federation. Because the federation's main striking force was always on loan, whatever struck Crete struck it at the same moment."
+  },
+  "lore-hyksos-invasion-of-egypt-4": {
+    "entity": "Hyksos federation",
+    "change": "new faction",
+    "detail": "The Hyksos were a federation of Canaanite peoples, not a single kingdom, backed by Minoan Crete. Their name comes from the Egyptian heqau-khasut, 'rulers of foreign lands'. They fought for freedom from centuries of Egyptian rule, and for control, armed with Violet Rylit weapons and supported by Minoan minotaurs. Around 1650 BCE they invaded and took northern Egypt; the event is called the Hyksos Invasion. They ruled northern Egypt c. 1650 to between 1550 BCE (the Second Intermediate Period), and their rule was brutal; specific events are left for later. Why the Minoans backed them is not established. (Divergence: most scholars see the Hyksos rise as a gradual takeover by an elite already in the Delta, and there is no evidence of Minoan backing; this version follows Manetho's invasion.)"
+  },
+  "lore-hyksos-invasion-of-egypt-10": {
+    "entity": "Thera",
+    "change": "eruption",
+    "detail": "Near the end of Hyksos rule, Thera erupted in the Minoans' own sea and disrupted the federation's power. How the eruption happens, what it does to the federation, and its in-world year are deliberately undecided. (Divergence: it really erupted c. 1609–1560 BCE, before Hyksos rule ended c. 1550.)"
   }
 }

@@ -34,10 +34,13 @@ LABELS = {
     "psychologist": "Psychologist: character friction",
 }
 
-# A proposal is one idea of one kind. Stored proposals also carry `parts` (the idea itself, then
-# how it fits canon) so the review card and render_research read old multi-part proposals too.
+# A proposal is one short idea of one kind, plus a few rival `options` for how it would play out, of
+# which the author picks at most one (`chosen`). Its `basis` (the analogue or finding it draws on) is
+# shown to the author only and never reaches later nodes. Stored proposals also carry `parts` (the
+# idea itself, then how it fits canon) and `questions` (empty for new proposals) so the review card
+# and render_research read old runs too.
 KINDS = ["characterization", "plot", "world"]
-MAX_QUESTIONS = 2
+MAX_OPTIONS = 3
 # join_research sends the proposals to the research editor only when there are more than this.
 EDIT_ABOVE = 3
 
@@ -62,15 +65,16 @@ RESEARCH_SCHEMA = {
             "items": {
                 "type": "object",
                 "additionalProperties": False,
-                "required": ["title", "kind", "text", "canon_fit", "affects", "refs", "questions"],
+                "required": ["title", "kind", "text", "options", "canon_fit", "affects", "basis", "refs"],
                 "properties": {
                     "title": {"type": "string"},
                     "kind": {"type": "string", "enum": KINDS},
                     "text": {"type": "string"},
+                    "options": {"type": "array", "items": {"type": "string"}},
                     "canon_fit": {"type": "string"},
                     "affects": {"type": "array", "items": {"type": "string"}},
+                    "basis": {"type": "string"},
                     "refs": _REFS,
-                    "questions": {"type": "array", "items": {"type": "string"}},
                 },
             },
         },
@@ -169,12 +173,12 @@ def merge_research(researchers: list[str], outputs: dict[str, dict]) -> tuple[li
             parts = [{"label": kind, "text": _renumber(p.get("text"), mapping), "refs": refs(p.get("refs")), "note": ""}]
             if (p.get("canon_fit") or "").strip():
                 parts.append({"label": "integration", "text": _renumber(p.get("canon_fit"), mapping), "refs": [], "note": ""})
-            questions = [q for q in p.get("questions") or [] if q.strip()][:MAX_QUESTIONS]
+            options = [o.strip() for o in p.get("options") or [] if (o or "").strip()][:MAX_OPTIONS]
             proposals.append({
                 "id": f"{name}-{i}", "researcher": name, "kind": kind, "title": p.get("title") or f"Proposal {i}",
                 "pitch": "", "affects": p.get("affects") or [], "parts": parts,
-                "questions": [{"q": q, "answer": ""} for q in questions],
-                "decision": "pending", "note": "",
+                "options": options, "chosen": None, "basis": _renumber(p.get("basis"), mapping).strip(),
+                "questions": [], "decision": "pending", "note": "",
             })
     return background, proposals, sources
 
@@ -196,8 +200,15 @@ def status_line(p: dict) -> str:
     return MAYBE
 
 
+def chosen_option(p: dict) -> str:
+    """The option the author picked, or "" when none was (or the index is stale)."""
+    options, chosen = p.get("options") or [], p.get("chosen")
+    return options[chosen] if isinstance(chosen, int) and not isinstance(chosen, bool) and 0 <= chosen < len(options) else ""
+
+
 def render_research(background: list[dict], proposals: list[dict]) -> str:
-    """The markdown later nodes read. No sources or ref markers; rejected proposals are left out."""
+    """The markdown later nodes read. No sources, ref markers or `basis`; rejected proposals and
+    options the author did not choose are left out."""
     out = []
     if background:
         out.append("## Background (context)")
@@ -221,6 +232,9 @@ def render_research(background: list[dict], proposals: list[dict]) -> str:
                 out += ["", f"**{pt['label'].capitalize()}**: {strip_refs(pt.get('text', ''))}"]
                 if (pt.get("note") or "").strip():
                     out.append(f"Author's note: {pt['note'].strip()}")
+            option = chosen_option(p)
+            if option:
+                out += ["", f"**How it plays out (chosen by the author)**: {strip_refs(option)}"]
             qs = p.get("questions") or []
             if qs:
                 out += ["", "Questions this raises:"]

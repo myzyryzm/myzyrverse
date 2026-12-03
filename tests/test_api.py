@@ -42,7 +42,7 @@ def test_chapter_flow_with_regenerate_and_revert(client):
     proposals = s["values"]["research_proposals"]
     assert len(proposals) == 2 and s["values"]["research_sources"]
     proposals[0].update(decision="accepted", note="MAKE IT THE SHERDEN CAPTAIN")
-    proposals[0]["questions"][0]["answer"] = "THE TEMPLE OF AMUN"
+    proposals[0]["chosen"] = 1
     proposals[1]["decision"] = "pending"
     r = client.post("/api/runs/ch01/resume", json={"edits": {"research_proposals": proposals}})
     assert r.status_code == 400 and "1 proposal(s) still need a decision" in r.text
@@ -51,7 +51,8 @@ def test_chapter_flow_with_regenerate_and_revert(client):
     s = _wait(client, "ch01")
     assert s["next"] == ["human_gate_outline"]
     notes = s["values"]["research_notes"]
-    assert "MAKE IT THE SHERDEN CAPTAIN" in notes and "THE TEMPLE OF AMUN" in notes
+    assert "MAKE IT THE SHERDEN CAPTAIN" in notes and "placeholder option two" in notes
+    assert "placeholder option one" not in notes and "placeholder analogue" not in notes
     assert "historian proposal B" not in notes and "ACCEPTED WITH CHANGES" in notes
 
     client.post("/api/runs/ch01/regenerate", json={"notes": "make beat 3 a betrayal"})

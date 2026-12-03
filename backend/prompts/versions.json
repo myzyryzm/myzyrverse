@@ -1,9 +1,9 @@
 {
-  "antiquarian": "v1",
-  "historian": "v1",
-  "mythographer": "v1",
-  "research_editor": "v1",
-  "research_format": "v1",
-  "task_historian": "v1",
-  "task_mythographer": "v1"
+  "antiquarian": "v3",
+  "historian": "v3",
+  "mythographer": "v3",
+  "research_editor": "v3",
+  "research_format": "v3",
+  "task_historian": "v3",
+  "task_mythographer": "v3"
 }

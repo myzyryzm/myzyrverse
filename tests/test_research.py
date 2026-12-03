@@ -11,7 +11,8 @@ def _out(src_url, title="T"):
     return {
         "background": [{"heading": "Context", "body": "A fact [1]. Another [2].", "refs": [1, 2]}],
         "proposals": [{"title": title, "kind": "plot", "text": "She acts [1, 2].", "canon_fit": "Fits [2].",
-                       "affects": ["Tiye"], "refs": [1, 2], "questions": ["Who knows?", "  ", "Q2", "Q3"]}],
+                       "affects": ["Tiye"], "refs": [1, 2], "basis": "An analogue [2].",
+                       "options": ["Opt A", "  ", "Opt B", "Opt C", "Opt D"]}],
         "sources": [{"n": 1, "title": "Shared", "url": "https://x.org/a/"},
                     {"n": 2, "title": "Own", "url": src_url}],
     }
@@ -28,7 +29,9 @@ def test_merge_numbers_sources_across_researchers():
     assert [(pt["label"], pt["text"]) for pt in props[1]["parts"]] == [("plot", "She acts [1, 3]."),
                                                                       ("integration", "Fits [3].")]
     assert props[1]["parts"][0]["refs"] == [1, 3]
-    assert props[1]["questions"] == [{"q": "Who knows?", "answer": ""}, {"q": "Q2", "answer": ""}]  # capped at 2
+    assert props[1]["options"] == ["Opt A", "Opt B", "Opt C"]  # blanks dropped, capped at MAX_OPTIONS
+    assert props[1]["chosen"] is None and props[1]["questions"] == []
+    assert props[1]["basis"] == "An analogue [3]."
     assert props[1]["id"] == "mythographer-1" and props[1]["decision"] == "pending"
 
 
@@ -44,12 +47,14 @@ def test_render_applies_decisions_and_drops_refs():
         _out("")["proposals"][0], {**_out("")["proposals"][0], "title": "GONE"}]}})
     props[0].update(decision="accepted", note="change X")
     props[0]["parts"][0]["note"] = "part note"
-    props[0]["questions"][0]["answer"] = "the vizier"
+    props[0]["chosen"] = 1
     props[1]["decision"] = "rejected"
     text = render_research(bg, props)
     assert "GONE" not in text and "1 proposal(s) were rejected" in text
     assert "ACCEPTED WITH CHANGES" in text and "change X" in text and "part note" in text
-    assert "Who knows? -> Author's answer: the vizier" in text
+    # only the chosen option reaches later nodes; the basis never does
+    assert "**How it plays out (chosen by the author)**: Opt B" in text
+    assert "Opt A" not in text and "Opt C" not in text and "An analogue" not in text
     assert "[1]" not in text and "A fact. Another." in text
 
 
@@ -161,3 +166,11 @@ def test_versioned_prompts_follow_versions_json(tmp_path, monkeypatch):
         assert "versions.json" in str(e)
     else:
         raise AssertionError("a missing version must fail loudly")
+
+
+def test_render_ignores_a_missing_or_stale_option_pick():
+    _, props, _ = merge_research(["historian"], {"historian": _out("https://h.org")})
+    props[0]["decision"] = "accepted"
+    for chosen in (None, 7, -1, True, "1"):
+        props[0]["chosen"] = chosen
+        assert "How it plays out" not in render_research([], props)

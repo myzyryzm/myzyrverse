@@ -282,6 +282,13 @@ export interface Proposal {
   pitch: string;
   affects: string[];
   parts: ProposalPart[];
+  /** Rival ways the idea would play out; the author picks at most one. Absent on older runs. */
+  options?: string[];
+  /** Index into `options` of the one the author picked, or null for none. */
+  chosen?: number | null;
+  /** What the idea draws on (analogue, source story, finding), with [n] markers. Shown to the author only. */
+  basis?: string;
+  /** Empty for new proposals; older runs carry up to two. */
   questions: { q: string; answer: string }[];
   decision: Decision;
   note: string;

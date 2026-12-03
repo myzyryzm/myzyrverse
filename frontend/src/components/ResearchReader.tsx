@@ -15,6 +15,9 @@ interface Props {
   onChange: (next: Proposal[]) => void;
 }
 
+/** Card preview text: the idea without its [n] source markers. */
+const strip = (t: string) => t.replace(/\s*\[\d+(?:\s*,\s*\d+)*\]/g, "");
+
 /** The research split into background (context) and proposals (the story ideas you decide on). */
 export default function ResearchReader({ background, proposals, sources, cut, editable, onOpen, onRef, onChange }: Props) {
   const [view, setView] = useState<"background" | "proposals">(proposals.length ? "proposals" : "background");
@@ -80,8 +83,14 @@ export default function ResearchReader({ background, proposals, sources, cut, ed
                 <span className={`decision-chip ${p.decision}`}>{decisionLabel(p)}</span>
               </div>
               {p.pitch && <Rich text={p.pitch} sources={sources} />}
+              {!p.pitch && p.parts[0]?.text && <div className="card-idea">{strip(p.parts[0].text)}</div>}
               <div className="chips">
                 {p.parts.map((pt, j) => <span key={j} className={`part-tag ${pt.label}`}>{pt.label}</span>)}
+                {!!p.options?.length && (
+                  <span className={`part-tag${typeof p.chosen === "number" ? " chosen" : ""}`}>
+                    {typeof p.chosen === "number" && p.chosen < p.options.length ? `option ${p.chosen + 1} chosen` : `${p.options.length} options`}
+                  </span>
+                )}
                 {(p.also_from ?? []).map((r) => <span key={r} className="part-tag">also {RESEARCHER_SHORT[r] ?? r}</span>)}
                 {p.questions.length > 0 && <span className="part-tag">{p.questions.length} question{p.questions.length > 1 ? "s" : ""}</span>}
                 {p.affects.map((a) => <span key={a} className="tag">{a}</span>)}

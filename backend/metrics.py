@@ -117,9 +117,14 @@ def research_counts(proposals: list[dict], cut: int | None = None) -> dict:
     # per researcher: kind x decision and notes, so the counts can be split by the researcher's model
     by_researcher_kind: dict[str, dict[str, Counter]] = defaultdict(lambda: defaultdict(Counter))
     notes_by_researcher: Counter = Counter()
+    # proposals offering options (v3 prompts on), and how many of those the author picked one for
+    out["with_options"] = out["option_chosen"] = 0
     for p in proposals:
         d = p.get("decision") or "pending"
         researcher = p.get("researcher") or "unknown"
+        if p.get("options"):
+            out["with_options"] += 1
+            out["option_chosen"] += isinstance(p.get("chosen"), int)
         noted = False
         if d == "modified":  # legacy: accepted with changes
             d = "accepted"

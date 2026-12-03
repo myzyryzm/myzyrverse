@@ -79,10 +79,12 @@ def _fake(node: str, prompt: str, schema: dict | None) -> AgentResult:
                             "body": f"- ({node}) placeholder finding one [1]\n- ({node}) placeholder finding two" + _echo(prompt)}],
             "proposals": [
                 {"title": f"{node} proposal A", "kind": "characterization", "affects": ["Tiye"],
-                 "text": f"({node}) placeholder characterization [1]", "canon_fit": "Placeholder integration",
-                 "refs": [1], "questions": [f"({node}) who pays for this?"]},
+                 "text": f"({node}) placeholder characterization",
+                 "options": [f"({node}) placeholder option one", f"({node}) placeholder option two"],
+                 "canon_fit": "Placeholder integration", "basis": f"({node}) placeholder analogue [1]", "refs": [1]},
                 {"title": f"{node} proposal B", "kind": "plot", "affects": [], "text": "Placeholder plot turn",
-                 "canon_fit": "", "refs": [], "questions": []},
+                 "options": ["Placeholder turn one", "Placeholder turn two", "Placeholder turn three"],
+                 "canon_fit": "", "basis": "", "refs": []},
             ],
             "sources": [{"n": 1, "title": "Placeholder source", "url": "https://example.org/source"}],
         })

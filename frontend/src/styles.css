@@ -362,6 +362,28 @@ sup.ref a:hover { text-decoration: underline; }
 .part.world { border-left-color: var(--ok); }
 .part.integration { border-left-color: var(--warn); }
 .part-note { min-height: 40px; font-size: 13px; margin-top: 4px; }
+.part.options { border-left-color: var(--lapis); }
+.part.options h4 .caption { text-transform: none; letter-spacing: 0; margin-left: 6px; }
+.option-list { display: flex; flex-direction: column; gap: 6px; }
+.option {
+  display: flex; align-items: baseline; gap: 10px; text-align: left; white-space: normal; padding: 8px 10px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+}
+.option:disabled { opacity: 1; }
+.option.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+.option-n {
+  flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--muted); display: inline-flex;
+  align-items: center; justify-content: center; font-size: 11.5px; color: var(--muted);
+}
+.option.on .option-n { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.option-text { font: 16px/1.5 var(--serif); }
+.basis summary { cursor: pointer; font-size: 12.5px; color: var(--muted); }
+.basis .rich { font-size: 14.5px; color: var(--ink-2); margin-top: 4px; }
+.card-idea {
+  font: 15px/1.45 var(--serif); color: var(--ink-2);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.part-tag.chosen { background: color-mix(in srgb, var(--accent) 18%, var(--panel-2)); color: var(--ink); }
 .part.questions .field { margin-top: 6px; }
 .part.questions .q { color: var(--ink); font-size: 14px; }
 .review-foot { border-top: 1px solid var(--line); padding: 10px 16px 14px; display: flex; flex-direction: column; gap: 8px; }
