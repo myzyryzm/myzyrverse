@@ -1,6 +1,6 @@
 # The Divine Drought
 
-The Divine Drought is the war fought around 2200 BCE between Old Kingdom Egypt and the Akkadian Empire, with Great Arabia caught between them. It began as an arms race over Rylit weapons. It became a war of Rylit-infused soldiers, the drought walkers, and it ended with Akkad destroyed, Egypt decimated and Great Arabia turned to desert. By 1160 the name covers the whole period, and the walkers and the infusions are thought to be myths.
+The Divine Drought is the war fought around 2200 BCE between Old Kingdom Egypt and the Akkadian Empire, with Great Arabia caught between them. It began as an arms race over Rylit weapons. It became a war of Rylit-infused soldiers, the Azakku, and it ended with Akkad destroyed, Egypt decimated and Great Arabia turned to desert. By 1160 the name covers the whole period, and the walkers and the infusions are thought to be myths.
 
 ## Name and dating
 
@@ -66,9 +66,9 @@ The murex beds were divided as follows:
 
 Egypt betrayed the summit that Great Arabia had called for peace, then overran its host to feed the weapon it had unveiled there.
 
-## The drought walkers
+## The Azakku
 
-The infused soldiers are known as the drought walkers.
+The infused soldiers are known as the Azakku.
 
 ### What the infusion did
 
@@ -97,14 +97,14 @@ The outcome contradicts itself. Egypt is the only great power left standing, and
 ## Legacy in 1160
 
 - The war is called **the Divine Drought**, and the period goes by that name.
-- The true origins of the drought walkers, and the Rylit infusions that made them, are thought to be myths.
+- The true origins of the Azakku, and the Rylit infusions that made them, are thought to be myths.
 - The Arabian murex beds are believed to be empty. Canon already places the world's Rylit supply with Tyre's beds.
 - A generation after the war, Cycladic islanders and Cretans, the minor bed-holders who were never a major player, drove the Cyclopes from their halls with griffins and refined Rylit weapons (canon: Cyclops War (ancient), q-e0609000).
 
 ## The Arabian desert descendants
 
-- The drought walkers had children with Great Arabians. Their descendants live in the Arabian desert in 1160.
-- **They are not drought walkers.**
+- The Azakku had children with Great Arabians. Their descendants live in the Arabian desert in 1160.
+- **They are not Azakku.**
 - They can live on less water than other people.
 - Some have communication powers like those of present-day guild nodes. These have no connection to the nodes' link.
 - Their other powers are undecided.
@@ -130,11 +130,11 @@ The outcome contradicts itself. Egypt is the only great power left standing, and
 - **magic.md, Rylit: "When it was discovered is undecided."** Now settled. Rylit was a luxury dye with no other use for years. Its weapon use was discovered shortly before this war.
 
 **Tensions where canon is kept, with options:**
-- **world.md, "The Drought is this world's outside force of pure evil."** The brief makes the drought walkers human-made, by Egypt. It says nothing about the Drought of 1160. Options:
+- **world.md, "The Drought is this world's outside force of pure evil."** The brief makes the Azakku human-made, by Egypt. It says nothing about the Drought of 1160. Options:
   - (a) The Drought and its beasts are unrelated to the walkers, and the shared word is coincidence or later myth.
   - (b) The Drought descends from the walkers, and "outside force" needs rewording.
   - (c) Something in between.
-- **q-e040e1b2 (what the Drought's beasts are called).** "Drought walkers" is now the name of the c. 2200 infused soldiers. Options:
+- **q-e040e1b2 (what the Drought's beasts are called).** "Azakku" is now the name of the c. 2200 infused soldiers. Options:
   - (a) Give the 1160 beasts another name, such as the "drought-runner" used in the griffin growth entry.
   - (b) Reuse the name, deliberately tying the beasts to the walkers.
 - **Open questions lore-greek-cyclops-war-16, -17, -19 and -27.** These assume islander fathers or crews served Egypt and Akkad, or draw-makers went east. That fits the brief only if the islanders served as hired or attached forces, not as a power in their own right. No change is needed unless the author wants the islanders kept out of the war entirely.
@@ -143,7 +143,7 @@ The outcome contradicts itself. Egypt is the only great power left standing, and
 
 - Was there a real drought or famine alongside the war, or is "Famine" purely how later ages remember it?
 - How did walkers who had lost touch with humanity come to have children with Great Arabians?
-- Do any drought walkers survive past the war, and are they connected to the Drought and its beasts in 1160?
+- Do any Azakku survive past the war, and are they connected to the Drought and its beasts in 1160?
 - Did the war end Egypt's Old Kingdom, and does Egypt's own record remember making the walkers?
 - Where was the summit held, and who hosted it?
 - Who discovered Rylit's weapon use, and did the infusion method or the unsunned draw survive into the Rylit guild's knowledge?

@@ -7,7 +7,7 @@
 - "Great Arabia" has no historical counterpart. The nearest real analogues are Magan (the Umm an-Nar culture of the UAE and Oman) and Dilmun.
 - In the record, Arabia's wet phase ended around 6,000–5,500 years ago, so the peninsula was already largely arid by 2200 BCE. Here the walkers make it a desert.
 - Stale canon: in **Rylit → cost of infusion** [lore-100-year-famine], the line "Egypt's own Levantine beds could make only a few walkers" no longer holds. The Levantine beds are Violet Rylit, used for weapons, and the super soldiers came from Red Rylit.
-- Reopened canon: **Drought walkers → nature and turn** gives a settled cause for why they turned, a link-driven loss of humanity. The brief now leaves that cause open (an Arabian sorceress, or continued development), so that entry needs revisiting.
+- Reopened canon: **Azakku → nature and turn** gives a settled cause for why they turned, a link-driven loss of humanity. The brief now leaves that cause open (an Arabian sorceress, or continued development), so that entry needs revisiting.
 
 #### The two powers, c. 2250–2150 BCE
 - **Akkad.** Sargon claimed 5,400 men "ate bread daily before him", in effect a standing core army. He also boasted that ships of Meluhha (the Indus), Magan and Dilmun moored at the quay of Agade. Naram-Sin claimed he "conquered Magan and captured Manium, lord of Magan". He quarried diorite there for statues of himself. So historically, Akkad already had a sea road and a precedent for war in the southern Gulf.
@@ -41,11 +41,11 @@
 ### Psychologist: character friction
 
 #### Frame, divergences and stale canon
-- The brief names no individuals, so this pass works on the groups it does name: the Old Kingdom court (with the experimenters inside it), the Akkadian Empire (its court, its hostage diplomats, its relief army), Great Arabia (the host and its Red Rylit coast), and the Red Rylit soldiers who became the drought walkers. It does not invent any named figures. The Arabian sorceress appears only as the possibility the brief raises.
+- The brief names no individuals, so this pass works on the groups it does name: the Old Kingdom court (with the experimenters inside it), the Akkadian Empire (its court, its hostage diplomats, its relief army), Great Arabia (the host and its Red Rylit coast), and the Red Rylit soldiers who became the Azakku. It does not invent any named figures. The Arabian sorceress appears only as the possibility the brief raises.
 - Divergence, noted once: historically Old Kingdom Egypt and Akkad never fought each other. Both collapsed around 2200–2150 BCE in the 4.2-kiloyear drought, Akkad through revolts and Gutian incursions and Egypt through nomarchs breaking away under the late 6th Dynasty. In the real record Akkad's kings, Naram-Sin among them, did campaign against Magan on the southern Gulf coast. Those are the real-world bones of Great Arabia's Red Rylit coast. The brief's war replaces all of this.
 - Stale canon to retire or revise:
  - **Rylit · cost of infusion.** It says Egypt's own Levantine beds "could make only a few walkers". Under the brief, Levantine, Anatolian and Cypriot Rylit is Violet, a weapon-metal substance, and the infusion that makes super soldiers was found with Red Rylit. The line about a season's catch per soldier can stay as long as it refers to Red.
- - **Drought walkers · nature and turn.** It settles the cause of the turn ("lost touch with humanity… never a decision"). The brief reopens that cause: an Arabian sorceress, or continued development. The decline it describes (no water, no names, no speech) can stay as description. Its claim to be the cause cannot.
+ - **Azakku · nature and turn.** It settles the cause of the turn ("lost touch with humanity… never a decision"). The brief reopens that cause: an Arabian sorceress, or continued development. The decline it describes (no water, no names, no speech) can stay as description. Its claim to be the cause cannot.
 
 #### Old Kingdom Egypt: the court and its experimenters
 **Core want vs need.** The court wants to end Akkad and keep the god-king's order intact. What it needs is to admit that it is as broken as its enemy: the brief says Egypt's own turmoil was real.
@@ -82,7 +82,7 @@
 
 **Where it divides.** Merchants who dealt in Red stand against the coast that pays for it. Whoever argued for holding the summit at the source city is set against everyone who has to live with that choice. If the author picks the sorceress option, she is Arabia's answer to betrayal, and her revenge comes home on Arabia itself.
 
-#### The Red Rylit soldiers / drought walkers
+#### The Red Rylit soldiers / Azakku
 **Core want vs need, before the turn.** They want to be the weapon that saves Egypt, and the honour and reward that go with it. What they need is to be seen as men. They are kept secret, hidden in armour at the summit, and counted as assets.
 
 **The lie.** "We are still Egyptians who have been made stronger." Every stage of the decline canon describes is a step away from that lie.
@@ -111,7 +111,7 @@
 - Akkad really did reach the southern Gulf. Manishtushu says he crossed the Lower Sea and beat 32 cities that had gathered against him there. Naram-Sin fought Manium of Magan, in modern Oman and the UAE. An Akkadian army marching on a southern Gulf city is therefore historically plausible.
 - In southeast Arabia, the Umm an-Nar culture ends around 2000 BCE. A drought dated about 2120–2020 BCE coincides with fewer and smaller settlements, failing fresh water, the abandonment of ports and the collapse of copper exports to Mesopotamia. Scholars disagree on whether the change was sudden or gradual. This is the real 'Arabia turned to desert' that the brief takes over.
 - Real purple geography: Crete is among the earliest purple-dye producers, with industry traced to Early Minoan III and Middle Minoan I and a murex settlement on Chryssi dated about 1800–1500 BCE. The Gulf also had a real Bronze Age purple industry, at Khor Ile-Sud in Qatar.
-- Stale canon: **Rylit · cost of infusion** says Egypt's own Levantine beds could make a few walkers. The brief makes the Levantine beds Violet and makes Red Rylit the only kind that produces super soldiers, so that line should be retired. **Drought walkers · nature and turn** gives a settled cause for the turn, but the brief marks that cause as open (an Arabian sorceress or continued development). The entry should be marked provisional.
+- Stale canon: **Rylit · cost of infusion** says Egypt's own Levantine beds could make a few walkers. The brief makes the Levantine beds Violet and makes Red Rylit the only kind that produces super soldiers, so that line should be retired. **Azakku · nature and turn** gives a settled cause for the turn, but the brief marks that cause as open (an Arabian sorceress or continued development). The entry should be marked provisional.
 
 #### Analogue: Hormuz, 1515 (seizing a Gulf trade city from inside)
 - Hormuz was divided between a figurehead king, Turan Shah, and a strongman, Rais Ahmad. Albuquerque arrived with 27 ships and about 3,000 men and landed with the king's consent, as a supposed helper.
@@ -174,14 +174,14 @@
 #### Canon entries the brief makes stale
 - **Rylit · cost of infusion**: 'Egypt's own Levantine beds could make only a few walkers'. Under the brief, Levantine beds are Violet Rylit, which went into bronze, and super soldiers came from Red Rylit. The few soldiers Egypt brought to the summit were made from Red Rylit obtained before it. Retire or rewrite.
 - **Open question lore-100-year-famine-8** ('How many walkers could Egypt's Levantine beds make…') is framed on the same stale premise.
-- **Drought walkers · nature and turn**: canon says they turned only because they lost touch with humanity, with no outside cause. The brief reopens the cause (an Arabian sorceress, or continued development). If the author chooses the sorceress, this entry must be rewritten.
+- **Azakku · nature and turn**: canon says they turned only because they lost touch with humanity, with no outside cause. The brief reopens the cause (an Arabian sorceress, or continued development). If the author chooses the sorceress, this entry must be rewritten.
 - **magic.md, Rylit**: 'which comes in a few shades' is now made specific as Violet and Red, with the Cretan type still undecided.
 
 ## Proposals
 
 ### Sky-iron at the Eastern front (Antiquarian)
 Status: ACCEPTED by the author (treat as settled)
-Affects: The Divine Drought, Old Kingdom Egypt, Drought walkers, Opening of the Mouth
+Affects: The Divine Drought, Old Kingdom Egypt, Azakku, Opening of the Mouth
 
 **World**: This is an answer to the dragonglass question. Egypt's special weapon at the Eastern front was *bjA n pt*, "metal of the sky": meteoritic iron. Every royal and temple store gave up its few blades, and the ritual adzes were stripped and rehafted for war. There were too few to win, which is why the battle could have gone either way until the walkers broke off. Afterwards the metal carried the war in its meaning. The Pyramid Texts' iron barrier that the king must break through, and the iron blades of the Opening of the Mouth called "the two stars", are remembered as relics of the weapons that held the Eastern front.
 
@@ -193,11 +193,11 @@ Questions this raises:
 
 ### The keeper who taught everything but one thing (Mythographer)
 Status: ACCEPTED WITH CHANGES by the author (settled once the author's changes below are applied)
-Affects: Arabian sorceress, Great Arabia (summit city), Drought walkers, Old Kingdom Egypt
+Affects: Arabian sorceress, Great Arabia (summit city), Azakku, Old Kingdom Egypt
 
 **Characterization**: This is the brief's 'Arabian sorceress' option, played as Medea rather than as a witch who casts a curse. She is the hereditary keeper of the Red beds in the summit city, from the line that has always known Red Rylit goes into the sea-god's rites and never into a body. When Egypt takes the city, she is forced to teach Egypt's harvesters to read the beds, and she teaches them truly, down to the last detail. The one thing she leaves out is what her people know happens to anyone who carries the draw away from the beds. She does not drive the walkers mad. That still comes from the infusion working on as it always would, so the 'continued development' version and canon's 'never a decision' both hold. What she does is let Egypt walk into it with open eyes. She is motivated by her city's broken hospitality, her fellow host's envoys taken hostage, and her beds stripped bare. Like Medea, she is both the invader's indispensable helper and his punishment.
 
-**Integration**: Fits Drought walkers · nature and turn as it stands, because she causes nothing and only withholds. If the author would rather have the sorceress actively cause the snap, that entry has to be rewritten.
+**Integration**: Fits Azakku · nature and turn as it stands, because she causes nothing and only withholds. If the author would rather have the sorceress actively cause the snap, that entry has to be rewritten.
 
 Questions this raises:
 - Does she survive the walkers' return to the beds, and are the desert descendants partly her people's line? -> Author's answer: yes she procreates with the walkers
@@ -207,7 +207,7 @@ Author's note on this proposal: drop the "The one thing she leaves out is what h
 
 ### An island port with one tower (Antiquarian)
 Status: ACCEPTED by the author (treat as settled)
-Affects: The Divine Drought, Great Arabia, Akkadian Empire, Old Kingdom Egypt, Drought walkers, Red Rylit
+Affects: The Divine Drought, Great Arabia, Akkadian Empire, Old Kingdom Egypt, Azakku, Red Rylit
 
 **World**: Model the summit city on an Umm an-Nar-type port: a low island just off the coast, with palm-frond houses and a stone warehouse clustered around one great round tower that has a well at its core. That is why the city is weak in defence: it has no ring wall, only the tower. When Egypt reneges, it takes the tower, which holds the water and the Akkadian diplomats, and the warehouse. The Red Rylit beds lie in the lagoon flats around the island, so the furious harvest goes on inside Egypt's perimeter. The harvest leaves pits with hearths, 600-litre vats and a midden of crushed shell that grows by the day. Akkad's host surrounds the city by camping on the mainland shore and closing the channels with Magan-built boats, the kind of hulls that once moored at Agade's quay. Every new walker is made within sight of the besiegers' campfires.
 
@@ -217,7 +217,7 @@ Questions this raises:
 
 ### The call is the beds' spawning season (Mythographer)
 Status: ACCEPTED by the author (treat as settled)
-Affects: Drought walkers, Red Rylit, Great Arabia, Old Kingdom Egypt, Arabian murex beds
+Affects: Azakku, Red Rylit, Great Arabia, Old Kingdom Egypt, Arabian murex beds
 
 **World**: The 'call of the Red Rylit' follows the real breeding cycle of murex. Each spring, as the Gulf water warms, the Red beds gather and spawn together in a short surge. Bodies infused with the unsunned Red draw feel that surge as an irresistible pull home. The battle on Egypt's eastern front therefore did not end at random. It ended in the season the beds woke, which no Egyptian commander had counted on, because Egypt had only ever harvested the Red beds, never watched them through a year. The walkers left the line in the middle of the fight and went south-east toward the beds. They passed through the northern edge of Great Arabia and the coast along the way, which is why the ruin and the famine spread outward from the beds. Afterward Egypt's priests credited the gods, as the authors of the Agade and Ipuwer laments would. Planting the pull in earlier scenes keeps it from reading as a deus ex machina: walkers turning their heads east at the first warm wind, or growing restless as the sea warms.
 

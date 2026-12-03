@@ -1,0 +1,4 @@
+thutmose the third aka napoleon of egypt. keep his birth/death/ruling dates as same as in history for right now
+used a city in southern canaan that had a flood of violet rylit return and created the largest cache of violet weaponary Egypt has ever owned (even more than in violet war). whether the city was conquered by thutmose or was already under egyptian control is still up in the air
+used his superpowed army to expand egypt's control to the widest it had ever been. conquered all of Canaan (only egyptian pharoah to ever do that).
+the relationship between him and his mother (who ruled in his stead until her death i believe) is up in the air.

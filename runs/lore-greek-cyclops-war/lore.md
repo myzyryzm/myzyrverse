@@ -48,7 +48,7 @@ The men who fought for the whole of humanity then took a land from another peopl
 - They brought the griffins.
 - Whether they were equal partners or junior allies is not established.
 
-**The men who stayed behind.** The marked garrisons left in the Arabian desert to contain the drought walkers are the ancestors of the Arabians. The war's veterans split into two fates:
+**The men who stayed behind.** The marked garrisons left in the Arabian desert to contain the Azakku are the ancestors of the Arabians. The war's veterans split into two fates:
 - those posted to the desert were forgotten there;
 - those who sailed home took a country.
 

@@ -6,7 +6,7 @@
 - Divergences, noted once: historically Old Kingdom Egypt and Akkad had no direct contact and fought no wars. Arabia was already arid by 2200 BCE: the Holocene humid period ended in southern Arabia in steps, the first around 3000 BCE. 'Great Arabia' is invented. The earliest firm purple-dye works in the Gulf are Kassite-era, around 1400–1100 BCE, and Cretan murex working goes back only to about Early Minoan III or Middle Minoan I. Akkad really fell to drought and Gutian invasion, and the Old Kingdom broke up into the First Intermediate Period. In this world all of that happens inside the brief's war.
 - Stale canon: the name 'Drought War' is replaced by 'the Divine Drought'. Retire or rename it in the Cyclops War (ancient) entries ('After the Drought War...') and in the answered questions q-e0609000 and griffin-27, as well as in lore-greek-cyclops-war-16, -17, -23 and -25.
 - Stale canon: magic.md, 'When it was discovered is undecided.' The brief settles it: Rylit was a luxury dye for a long time, and its use for weapons was discovered just before the war.
-- Stale canon: q-e040e1b2 asked what the Drought's beasts are called. The brief now uses 'drought walkers' for the Rylit-infused soldiers of c. 2200.
+- Stale canon: q-e040e1b2 asked what the Drought's beasts are called. The brief now uses 'Azakku' for the Rylit-infused soldiers of c. 2200.
 - Possible tension: lore-greek-cyclops-war-19 assumes Egypt and Akkad hired island crews. The brief calls the islanders 'not a major player'. The two can coexist, but the author may want to decide.
 
 #### The Gulf c. 2300–2150 BCE: Dilmun, Magan and the sweet-water paradise
@@ -46,7 +46,7 @@
 #### Canon entries this brief makes stale
 - **The war's name**: present canon calls the c. 2200 BCE war the 'Drought War'. See 'Cyclops War (ancient)' (new fact: 'After the Drought War…'), the answer to q-e0609000, the answer to griffin-27, and the open questions lore-greek-cyclops-war-19, -23 and -25. The brief names this war the **Divine Drought**, so the 'Drought War' label should be retired or recast.
 - **magic.md, 'When it was discovered is undecided'**: now settled. Rylit was a luxury dye with no special use until its weapon use was discovered shortly before the war.
-- **world.md, 'The Drought is this world's outside force of pure evil'**: under the brief, the drought walkers were made by Egypt, so at least their origin is human, not outside. The author may want to reword this entry.
+- **world.md, 'The Drought is this world's outside force of pure evil'**: under the brief, the Azakku were made by Egypt, so at least their origin is human, not outside. The author may want to reword this entry.
 - **Open question lore-greek-cyclops-war-19** assumes Egypt and Akkad employed island crews. That is compatible with the brief's 'islanders, not a major player', but whether those crews were ever infused is now an open question (see proposals).
 
 #### Old Kingdom Egypt (the makers)
@@ -73,7 +73,7 @@
 - **Where they divide**: there is no centre to impose a single choice. The bed-holding coast grew richest from the race, while farmers inland had no beds and stood to gain nothing from the race. A halt in trade has to be argued, not decreed.
 - **Pressure point**: by halting the trade they stop being useful. Their neutrality protected them only as long as they were needed, and the halt is both their best act and the one that makes them a target.
 
-#### The drought walkers
+#### The Azakku
 - **Who they are**: humans infused with Rylit by Egypt, fed by the seized Arabian beds. They destroy the Akkadian empire and then turn on the rest of the Egyptian army.
 - **Settled by the author**: they attack outright at the summit, not as a demonstration. They turn because they lose their touch with humanity, not out of grievance and not because of any quarrel over the war.
 - **Want / need**: whatever they wanted at the start (glory, rank, survival) wears away. What remains is not a want so much as a narrowing: fewer needs, fewer bonds.
@@ -164,7 +164,7 @@
  - answered questions q-e0609000 and griffin-27;
  - open questions lore-greek-cyclops-war-19, -23 and -25.
 - **Stale line in magic.md.** 'When it was discovered is undecided' under Rylit is now out of date. Rylit was a luxury dye with no special use until its weapon use was discovered shortly before this war.
-- **'Drought walkers'.** The brief uses this name for the war's Rylit-infused soldiers. Canon's open question on what the present-day Drought's beasts are called (q-e040e1b2) is a separate matter, and nothing here settles it.
+- **'Azakku'.** The brief uses this name for the war's Rylit-infused soldiers. Canon's open question on what the present-day Drought's beasts are called (q-e040e1b2) is a separate matter, and nothing here settles it.
 
 ### Mythographer: fictional analogues
 
@@ -204,15 +204,15 @@
 #### Canon entries this brief updates
 - **Drought War (name):** canon uses 'Drought War' for the war around 2200–2150 BCE in [q-e0609000], [griffin-27], 'Cyclops War (ancient)', and [lore-greek-cyclops-war-19], [-23] and [-25]. The brief names that war **the Divine Drought**, so 'Drought War' is a stale name. The brief makes Egypt and Akkad the main combatants, which fits canon's island crews if they were hired or allied forces, not a power in their own right.
 - **magic.md, 'When it was discovered is undecided':** now settled. Rylit was a luxury dye and status good for years, then its use for weapons was discovered shortly before the war.
-- **world.md, 'The Drought' as an outside force of pure evil:** worth a check. The brief makes the drought walkers human-made and makes the desert of Arabia a result of the war.
+- **world.md, 'The Drought' as an outside force of pure evil:** worth a check. The brief makes the Azakku human-made and makes the desert of Arabia a result of the war.
 
 ## Proposals
 
 ### Wolves in the bearers' line (Historian)
 Status: MAYBE: an idea the author is keeping open. Not settled. Use it only where it serves the brief; never record it as canon.
-Affects: The Divine Drought, Old Kingdom Egypt, Akkadian Empire, Great Arabia, drought walkers
+Affects: The Divine Drought, Old Kingdom Egypt, Akkadian Empire, Great Arabia, Azakku
 
-**Plot**: The summit meets on Great Arabian ground under the hosts' sacred terms. Each delegation may bring a fixed number of attendants, and every man is searched for bronze at the landing. The drought walkers pass the search because they carry no weapons: they come in the Egyptian train as oarsmen, bearers and litter-men, and their bodies are the weapon. When the Egyptian envoy speaks a word agreed in advance, they attack outright in the council hall, as Hengist's men did at the unarmed council. The Arabians' own custom works for Egypt, as the Citadel ceremony did for Muhammad Ali: the hall's doors are barred during sessions to keep the talks private, so the Akkadian delegation is shut in with the killers. The massacre is only the opening move. Egyptian ships have been standing off the coast, and they move on the Arabian murex beds the same night, the way the Narvik landings followed the decision to secure the ore.
+**Plot**: The summit meets on Great Arabian ground under the hosts' sacred terms. Each delegation may bring a fixed number of attendants, and every man is searched for bronze at the landing. The Azakku pass the search because they carry no weapons: they come in the Egyptian train as oarsmen, bearers and litter-men, and their bodies are the weapon. When the Egyptian envoy speaks a word agreed in advance, they attack outright in the council hall, as Hengist's men did at the unarmed council. The Arabians' own custom works for Egypt, as the Citadel ceremony did for Muhammad Ali: the hall's doors are barred during sessions to keep the talks private, so the Akkadian delegation is shut in with the killers. The massacre is only the opening move. Egyptian ships have been standing off the coast, and they move on the Arabian murex beds the same night, the way the Narvik landings followed the decision to secure the ore.
 
 Questions this raises:
 - Does one Akkadian or Arabian survive the hall, like the rider at the back of the Citadel procession, and whose account of the summit survives to 1160? -> Author's answer: akkadians are dead you fucking dipshit
@@ -222,7 +222,7 @@ Author's note on this proposal: i mean this isnt good but since you cant come up
 
 ### The node's cost without the ladder (Antiquarian)
 Status: ACCEPTED by the author (treat as settled)
-Affects: Drought walkers, Arabian desert descendants, Nodes, Rylit
+Affects: Azakku, Arabian desert descendants, Nodes, Rylit
 
 **Characterization**: In canon, nodes link to one another permanently and pay for it with erasure of self, but only after a 10–14 year ladder of rising doses. The walkers got the same link in one injected flood. From then on they hear one another without pause, and every voice outside that chorus grows faint. They stop needing much water or sleep, then stop using their names, then stop speaking aloud to their Egyptian officers. Their turn on their makers is not a decision or a grievance. It is the day they no longer see any difference between an Egyptian, an Akkadian and an Arabian: all are people outside the link. Their Arabian descendants inherit a thin version of this: they endure on little water and have a faint link of their own.
 
@@ -232,7 +232,7 @@ Questions this raises:
 
 ### A walker costs a shell-heap (Antiquarian)
 Status: ACCEPTED WITH CHANGES by the author (settled once the author's changes below are applied)
-Affects: The Divine Drought, Old Kingdom Egypt, Great Arabia, Rylit, Drought walkers
+Affects: The Divine Drought, Old Kingdom Egypt, Great Arabia, Rylit, Azakku
 
 **World**: Infusing a person takes the unsunned draw in amounts no dye vat ever needed. If dye already takes on the order of 12,000 snails for 1.5 g, one infused soldier uses a season's catch from an entire bed. Egypt's own Levantine beds could make only a few walkers. That is why taking Great Arabia's southern beds was the condition for a corps big enough to end Akkad. The Arabian yards were Al-Khor-style works: intertidal snail grounds, vats, and middens holding millions of crushed shells. Egypt takes them intact, keeps the Arabian divers and vat-masters working under guard, and has scribes count shells and doses the way Merer counted stone loads.
 
@@ -244,9 +244,9 @@ Author's note on this proposal: keep everything before "The Arabian yards were A
 
 ### Egypt dries the land to starve them (Historian)
 Status: ACCEPTED by the author (treat as settled)
-Affects: Great Arabia, drought walkers, Old Kingdom Egypt, Arabian desert descendants, The Divine Drought
+Affects: Great Arabia, Azakku, Old Kingdom Egypt, Arabian desert descendants, The Divine Drought
 
-**World**: The walkers can go much longer without water than ordinary men; their descendants' tolerance for less water comes from them. So Egypt cannot outlast them in dry country by ordinary pursuit. To drive them deep into Great Arabia, Egyptian generals destroy the water ahead of and around them: wells choked, cisterns broken, irrigation channels cut, date-gardens burned, and salt sown in the fields, as Ashurbanipal boasted of doing in Elam. It is Timur in Sistan and the Huayuankou dikes on a national scale. The work is done just as the century's great drought takes hold, so the gardens never come back, and a lush land becomes a desert within a lifetime. The surviving Arabians name the soldiers 'drought walkers' because drought followed wherever they went. They never fully separate the monsters from the army that made the drought chasing them.
+**World**: The walkers can go much longer without water than ordinary men; their descendants' tolerance for less water comes from them. So Egypt cannot outlast them in dry country by ordinary pursuit. To drive them deep into Great Arabia, Egyptian generals destroy the water ahead of and around them: wells choked, cisterns broken, irrigation channels cut, date-gardens burned, and salt sown in the fields, as Ashurbanipal boasted of doing in Elam. It is Timur in Sistan and the Huayuankou dikes on a national scale. The work is done just as the century's great drought takes hold, so the gardens never come back, and a lush land becomes a desert within a lifetime. The surviving Arabians name the soldiers 'Azakku' because drought followed wherever they went. They never fully separate the monsters from the army that made the drought chasing them.
 
 Questions this raises:
 - Were the Arabian murex beds ruined in this war of denial, and is that why by 1160 the world's supply runs through Tyre's beds? -> Author's answer: they are believed to be empty.
@@ -254,9 +254,9 @@ Questions this raises:
 
 ### They hear only each other (Historian)
 Status: MAYBE: an idea the author is keeping open. Not settled. Use it only where it serves the brief; never record it as canon.
-Affects: drought walkers, Old Kingdom Egypt, Arabian desert descendants, Rylit guild, Nodes
+Affects: Azakku, Old Kingdom Egypt, Arabian desert descendants, Rylit guild, Nodes
 
-**World**: The massive injected dose that makes a drought walker also opens a crude version of the link that guild nodes later use: every walker can hear every other walker. This is the same mechanism that makes them lose touch with humanity. With each fresh dose, the chorus of the other walkers grows louder, and human speech, kinship, pain and the faces of their own officers grow fainter. Today's nodes are 'a little elsewhere'; a walker ends entirely elsewhere. The loss is not a mutiny with a grievance behind it. Like the berserkers, they stop being safe to stand beside long before they turn. The first dead are their own handlers and camp-followers, and Egyptian law begins to treat a walker's handlers as answerable for him. Egypt, winning and holding the seized Arabian beds, keeps re-dosing them, and so speeds the loss. The link also explains how the Arabian descendants come to carry their node-like communication: it passed down with the blood.
+**World**: The massive injected dose that makes an Azakku also opens a crude version of the link that guild nodes later use: every walker can hear every other walker. This is the same mechanism that makes them lose touch with humanity. With each fresh dose, the chorus of the other walkers grows louder, and human speech, kinship, pain and the faces of their own officers grow fainter. Today's nodes are 'a little elsewhere'; a walker ends entirely elsewhere. The loss is not a mutiny with a grievance behind it. Like the berserkers, they stop being safe to stand beside long before they turn. The first dead are their own handlers and camp-followers, and Egyptian law begins to treat a walker's handlers as answerable for him. Egypt, winning and holding the seized Arabian beds, keeps re-dosing them, and so speeds the loss. The link also explains how the Arabian descendants come to carry their node-like communication: it passed down with the blood.
 
 **Integration**: Extends magic.md ('Massive injected doses cause physical transformation') and the Nodes entry (nodes link only to nodes, and the cost is erasure of self). It makes the walkers' link an early, unrefined form of the same faculty, with no change to existing canon.
 

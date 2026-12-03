@@ -31,7 +31,7 @@
 
 #### Scope and the author's fixed points
 - This pass covers the people of the ancient war in which the islanders took the Greek mainland, right after the Drought War. It also covers the people in 1160 who live with what that war left behind.
-- Fixed by the author's note: the Cyclopes go NORTH, into CAVES. The victors are the same generation that fought the drought walkers. The men who came home from the desert are the men who take the halls, within a few years and not over generations.
+- Fixed by the author's note: the Cyclopes go NORTH, into CAVES. The victors are the same generation that fought the Azakku. The men who came home from the desert are the men who take the halls, within a few years and not over generations.
 - Already in canon: the Cyclopes held the mainland around 2200. Men and griffins fought the Cyclopes long before the palaces. Rylit was the islanders' weapon and was worked into copper and bronze blades. Cycladic longboat crews from a few large island centres carried the draw east. Egypt's Old Kingdom fell around 2181, while the war was still going on.
 - Still open, and nothing here settles it: whether the Cyclopes fought in the Drought War, and for whom. The analysis below works only with what each side believes about that.
 - No local notes were found in the source folder; the working directory holds only an empty placeholder. Nothing below is cited.

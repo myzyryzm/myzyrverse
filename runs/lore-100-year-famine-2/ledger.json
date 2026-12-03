@@ -15,7 +15,7 @@
     "kind": "lore",
     "entity": "Rylit",
     "change": "cost of infusion (revised)",
-    "detail": "Only Red Rylit makes super soldiers (drought walkers). Violet Rylit, from the Levantine, Anatolian and Cypriot beds, is a weapon-metal substance and makes none. One infused soldier uses a season's catch from an entire bed of Red Rylit, and taking Great Arabia's Gulf beds was the condition for a corps big enough to end Akkad. Egypt's first few super soldiers, made before the summit, were made from Red.",
+    "detail": "Only Red Rylit makes super soldiers (Azakku). Violet Rylit, from the Levantine, Anatolian and Cypriot beds, is a weapon-metal substance and makes none. One infused soldier uses a season's catch from an entire bed of Red Rylit, and taking Great Arabia's Gulf beds was the condition for a corps big enough to end Akkad. Egypt's first few super soldiers, made before the summit, were made from Red.",
     "ref_id": "",
     "characters": [],
     "confidence": "high",
@@ -101,7 +101,7 @@
   },
   {
     "kind": "lore",
-    "entity": "Drought walkers",
+    "entity": "Azakku",
     "change": "the turn",
     "detail": "After returning to Egypt, the super soldiers lost their minds, became violent and uncontrollable, and attacked their fellow Egyptians. Their appearance changed, and how is undecided. They were few but did massive destruction to an already weakened Egypt. Egypt drove them back to its Eastern front at the northern edge of Great Arabia.",
     "ref_id": "",

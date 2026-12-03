@@ -10,12 +10,12 @@
       "Old Kingdom Egypt",
       "Akkadian Empire",
       "Great Arabia",
-      "drought walkers"
+      "Azakku"
     ],
     "parts": [
       {
         "label": "plot",
-        "text": "The summit meets on Great Arabian ground under the hosts' sacred terms. Each delegation may bring a fixed number of attendants, and every man is searched for bronze at the landing. The drought walkers pass the search because they carry no weapons: they come in the Egyptian train as oarsmen, bearers and litter-men, and their bodies are the weapon. When the Egyptian envoy speaks a word agreed in advance, they attack outright in the council hall, as Hengist's men did at the unarmed council [28]. The Arabians' own custom works for Egypt, as the Citadel ceremony did for Muhammad Ali: the hall's doors are barred during sessions to keep the talks private, so the Akkadian delegation is shut in with the killers [29]. The massacre is only the opening move. Egyptian ships have been standing off the coast, and they move on the Arabian murex beds the same night, the way the Narvik landings followed the decision to secure the ore [32].",
+        "text": "The summit meets on Great Arabian ground under the hosts' sacred terms. Each delegation may bring a fixed number of attendants, and every man is searched for bronze at the landing. The Azakku pass the search because they carry no weapons: they come in the Egyptian train as oarsmen, bearers and litter-men, and their bodies are the weapon. When the Egyptian envoy speaks a word agreed in advance, they attack outright in the council hall, as Hengist's men did at the unarmed council [28]. The Arabians' own custom works for Egypt, as the Citadel ceremony did for Muhammad Ali: the hall's doors are barred during sessions to keep the talks private, so the Akkadian delegation is shut in with the killers [29]. The massacre is only the opening move. Egyptian ships have been standing off the coast, and they move on the Arabian murex beds the same night, the way the Narvik landings followed the decision to secure the ore [32].",
         "refs": [
           28,
           29,
@@ -48,7 +48,7 @@
     "title": "The node's cost without the ladder",
     "pitch": "",
     "affects": [
-      "Drought walkers",
+      "Azakku",
       "Arabian desert descendants",
       "Nodes",
       "Rylit"
@@ -90,7 +90,7 @@
       "Old Kingdom Egypt",
       "Great Arabia",
       "Rylit",
-      "Drought walkers"
+      "Azakku"
     ],
     "parts": [
       {
@@ -126,7 +126,7 @@
     "pitch": "",
     "affects": [
       "Great Arabia",
-      "drought walkers",
+      "Azakku",
       "Old Kingdom Egypt",
       "Arabian desert descendants",
       "The Divine Drought"
@@ -134,7 +134,7 @@
     "parts": [
       {
         "label": "world",
-        "text": "The walkers can go much longer without water than ordinary men; their descendants' tolerance for less water comes from them. So Egypt cannot outlast them in dry country by ordinary pursuit. To drive them deep into Great Arabia, Egyptian generals destroy the water ahead of and around them: wells choked, cisterns broken, irrigation channels cut, date-gardens burned, and salt sown in the fields, as Ashurbanipal boasted of doing in Elam [38]. It is Timur in Sistan and the Huayuankou dikes on a national scale [35, 37]. The work is done just as the century's great drought takes hold [25], so the gardens never come back, and a lush land becomes a desert within a lifetime. The surviving Arabians name the soldiers 'drought walkers' because drought followed wherever they went. They never fully separate the monsters from the army that made the drought chasing them.",
+        "text": "The walkers can go much longer without water than ordinary men; their descendants' tolerance for less water comes from them. So Egypt cannot outlast them in dry country by ordinary pursuit. To drive them deep into Great Arabia, Egyptian generals destroy the water ahead of and around them: wells choked, cisterns broken, irrigation channels cut, date-gardens burned, and salt sown in the fields, as Ashurbanipal boasted of doing in Elam [38]. It is Timur in Sistan and the Huayuankou dikes on a national scale [35, 37]. The work is done just as the century's great drought takes hold [25], so the gardens never come back, and a lush land becomes a desert within a lifetime. The surviving Arabians name the soldiers 'Azakku' because drought followed wherever they went. They never fully separate the monsters from the army that made the drought chasing them.",
         "refs": [
           25,
           35,
@@ -167,7 +167,7 @@
     "affects": [
       "Old Kingdom Egypt",
       "The Divine Drought",
-      "Drought walkers"
+      "Azakku"
     ],
     "parts": [
       {
@@ -275,7 +275,7 @@
     "title": "They hear only each other",
     "pitch": "",
     "affects": [
-      "drought walkers",
+      "Azakku",
       "Old Kingdom Egypt",
       "Arabian desert descendants",
       "Rylit guild",
@@ -284,7 +284,7 @@
     "parts": [
       {
         "label": "world",
-        "text": "The massive injected dose that makes a drought walker also opens a crude version of the link that guild nodes later use: every walker can hear every other walker. This is the same mechanism that makes them lose touch with humanity. With each fresh dose, the chorus of the other walkers grows louder, and human speech, kinship, pain and the faces of their own officers grow fainter. Today's nodes are 'a little elsewhere'; a walker ends entirely elsewhere. The loss is not a mutiny with a grievance behind it. Like the berserkers [34], they stop being safe to stand beside long before they turn. The first dead are their own handlers and camp-followers, and Egyptian law begins to treat a walker's handlers as answerable for him. Egypt, winning and holding the seized Arabian beds, keeps re-dosing them, and so speeds the loss. The link also explains how the Arabian descendants come to carry their node-like communication: it passed down with the blood.",
+        "text": "The massive injected dose that makes an Azakku also opens a crude version of the link that guild nodes later use: every walker can hear every other walker. This is the same mechanism that makes them lose touch with humanity. With each fresh dose, the chorus of the other walkers grows louder, and human speech, kinship, pain and the faces of their own officers grow fainter. Today's nodes are 'a little elsewhere'; a walker ends entirely elsewhere. The loss is not a mutiny with a grievance behind it. Like the berserkers [34], they stop being safe to stand beside long before they turn. The first dead are their own handlers and camp-followers, and Egyptian law begins to treat a walker's handlers as answerable for him. Egypt, winning and holding the seized Arabian beds, keeps re-dosing them, and so speeds the loss. The link also explains how the Arabian descendants come to carry their node-like communication: it passed down with the blood.",
         "refs": [
           34
         ],

@@ -118,7 +118,7 @@ Rylit types are told apart by the beds they come from. This is separate from the
   - Now: the Levantine beds are Violet, a weapon-metal substance, and only Red makes super soldiers. The first few were made from Red before the summit.
   - Retire the Levantine clause. The season's-catch line and the Gulf-beds-as-condition line still hold, applied to Red.
 - **Open question lore-100-year-famine-8** ("How many walkers could Egypt's Levantine beds make…") rests on the same stale premise. Reframe it as a question about the pre-summit Red supply.
-- **Drought walkers · nature and turn** is cited in the research but is not in the canon supplied for this run. No change follows from it: the accepted keeper proposal keeps the infusion's continued working as the cause of the turn.
+- **Azakku · nature and turn** is cited in the research but is not in the canon supplied for this run. No change follows from it: the accepted keeper proposal keeps the infusion's continued working as the cause of the turn.
 - **Naming.** Answered question q-e0609000 calls this war "the Drought War", while The Divine Drought · name gives "the Divine Drought". The options are:
   - make "Drought War" a scholarly or guild term,
   - make it the war's lost true name, or
