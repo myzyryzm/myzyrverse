@@ -91,6 +91,7 @@ export default function ResearchReader({ background, proposals, sources, cut, ed
                     {typeof p.chosen === "number" && p.chosen < p.options.length ? `option ${p.chosen + 1} chosen` : `${p.options.length} options`}
                   </span>
                 )}
+                {!!p.changes?.length && <span className="part-tag changes">changes {p.changes.length} canon entr{p.changes.length > 1 ? "ies" : "y"}</span>}
                 {(p.also_from ?? []).map((r) => <span key={r} className="part-tag">also {RESEARCHER_SHORT[r] ?? r}</span>)}
                 {p.questions.length > 0 && <span className="part-tag">{p.questions.length} question{p.questions.length > 1 ? "s" : ""}</span>}
                 {p.affects.map((a) => <span key={a} className="tag">{a}</span>)}

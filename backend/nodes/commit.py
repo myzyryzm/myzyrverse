@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from .. import assets, logbus, runs, visual
+from .. import assets, logbus, lore, runs, visual
 from ..arcplan import render_plan
 from ..state import COMMITTED, RunState
 
@@ -17,6 +17,9 @@ async def commit(state: RunState) -> dict:
     kept_assets = [(e.get("data") or {}).get("asset_id") for e in accepted if e.get("kind") == "asset"]
     if kept_assets:
         assets.promote(run_id, [a for a in kept_assets if a])
+    # Prehistory edits the author kept rewrite passages of lore/prehistory/*.md, all or none, also before
+    # the ledger: a passage edited away since the gate raises here and the run stays uncommitted.
+    lore.apply_prehistory_edits(run_id, [e for e in accepted if e.get("kind") == "prehistory_edit"])
     ledger = []
     for i, e in enumerate(accepted, 1):
         entry = {k: v for k, v in e.items() if k != "accepted"}

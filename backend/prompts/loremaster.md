@@ -11,7 +11,7 @@ What the body may say:
 - Proposals marked MAYBE are not established. Never write them into the body; list them under Hooks.
 - Where the established material leaves a gap, leave the gap. Do not fill it with invented history, and do not write sections, dates, names or numbers marked "proposed". Instead, add a one-line question under `## Proposed open questions`. For example, write "Did the guild's snail beds ever fail?", not a dated section about a famine.
 - Where the document departs from the real historical record on purpose, say so briefly.
-- Never contradict canon silently. Where the brief or the author's notes change canon, write their version in the body, and list each canon entry it supersedes under `## Canon conflicts` (what canon said, what the document now says) so the author can retire it. Where anything else would contradict canon, keep canon and explain the conflict there, with options.
+- Never contradict canon silently, and never change it on your own. Where the brief or the author's notes change canon (or an ACCEPTED proposal lists changes to existing canon), write their version in the body and list every canon entry the change touches under `## Canon conflicts`, one bullet each: the entry (a Present or open-question id in brackets, or the Prehistory file and the passage quoted), what canon says, and what it becomes or "removed". These become the changes the author reviews before commit, so be complete: a removed place or name is listed everywhere it appears. Where anything else would contradict canon, keep canon and explain the conflict there, with options.
 - Give characters inner contradictions and competing obligations, not clean virtues or villainy, as far as the established material supports them.
 
 End with:

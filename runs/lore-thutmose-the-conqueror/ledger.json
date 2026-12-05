@@ -1,0 +1,128 @@
+[
+  {
+    "kind": "lore",
+    "entity": "Thutmose III",
+    "change": "new character",
+    "detail": "Thutmose III was born c. 1481 BCE and reigned 1479–1425 BCE, dying in 1425. These are the historical dates, kept for now. He is the only Egyptian pharaoh ever to conquer all of Canaan (north stayed contested by historical records are disputed), his campaigns reached the Euphrates and under him Egypt's control reached the widest it has ever been. 'Napoleon of Egypt' is only the author's out-of-world shorthand; his in-world epithet is not set.",
+    "ref_id": "",
+    "characters": [
+      "Thutmose III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-thutmose-the-conqueror-1",
+    "created_at": "2026-12-04T21:36:10+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Thutmose III",
+    "change": "co-regency and drive",
+    "detail": "His stepmother Hatshepsut ruled in his place until her death. For about twenty-two years (1479 to c. 1458) he was a crowned king who did not rule. His hunger for conquest comes from needing the world to see that the waiting years were hers and the empire is his alone. What lay between them, during the co-regency and after her death, is not established.",
+    "ref_id": "",
+    "characters": [
+      "Thutmose III",
+      "Hatshepsut"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-thutmose-the-conqueror-2",
+    "created_at": "2026-12-04T21:36:10+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Hatshepsut",
+    "change": "new character",
+    "detail": "Hatshepsut is Thutmose III's stepmother. She ruled in his place from 1479 until her death c. 1458. The forging of the Gaza Violet arsenal began under her officials, so Thutmose came to sole rule with the arsenal already half-made. ",
+    "ref_id": "",
+    "characters": [
+      "Hatshepsut",
+      "Thutmose III"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-thutmose-the-conqueror-3",
+    "created_at": "2026-12-04T21:36:10+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Gaza",
+    "change": "Violet flood and royal workshop",
+    "detail": "Gaza was already Egyptian when the Violet beds returned there in a flood. It is the garrison port at the head of the coast road and had been held since the Hyksos were driven out. The beds rose at an unset time during the Thutmose–Hatshepsut co-regency. The royal workshop at Gaza, the bed-town, was the only place the crown's Violet blades were made. (Divergence: historically no large purple works are known in the far south, only on the Carmel coast and in Lebanon.)",
+    "ref_id": "",
+    "characters": [],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-thutmose-the-conqueror-4",
+    "created_at": "2026-12-04T21:36:10+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Violet Rylit",
+    "change": "Thutmose's arsenal",
+    "detail": "The Gaza flood produced the largest store of Violet-worked weaponry Egypt has ever owned, larger than its arsenal in the Violet War. Violet makes no super soldiers, so Thutmose's 'superpowered army' was ordinary soldiers made formidable by Violet-worked bronze. Under the bed-cycles rule, the empire rested on a flood that could vanish without warning.",
+    "ref_id": "",
+    "characters": [
+      "Thutmose III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-thutmose-the-conqueror-5",
+    "created_at": "2026-12-04T21:36:10+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Egyptian army (Thutmose III)",
+    "change": "crown monopoly on Violet",
+    "detail": "The Violet cache was crown property. Blades were lent to the king's own companies for a campaign and never given to vassals or local garrisons, so no Canaanite prince or ambitious general ever held Violet bronze of his own. The monopoly cut both ways: the army's strength was always on loan from the king.",
+    "ref_id": "",
+    "characters": [
+      "Thutmose III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-thutmose-the-conqueror-6",
+    "created_at": "2026-12-04T21:36:10+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Thutmose III",
+    "change": "doctrine of conquest",
+    "detail": "He conquered all of Canaan, not just enough of it, because Violet beds wake without warning. Any free Canaanite city could become the next to arm a host against Egypt, as Canaanite cities once armed the Hyksos federation. He could not feel safe until he held every shore where Violet might return.",
+    "ref_id": "",
+    "characters": [
+      "Thutmose III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-thutmose-the-conqueror-7",
+    "created_at": "2026-12-04T21:36:10+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Northern Canaanite coalition",
+    "change": "defeated by Thutmose III",
+    "detail": "The conquest turned on the northern Canaanite kings, who joined together against the Violet-armed army. Thutmose took a narrow pass his council warned against and broke the kings at dawn before their fortified city in one great day. The kings escaped inside. After a siege of unknown length they were defeated; whether by force or by surrender is not decided. Breaking the coalition made him master of the whole land. (Divergence: this parallels the Aruna pass, Megiddo and the seven-month siege that ended in surrender in Year 23.)",
+    "ref_id": "",
+    "characters": [
+      "Thutmose III"
+    ],
+    "confidence": "high",
+    "source": "ai",
+    "id": "lore-thutmose-the-conqueror-8",
+    "created_at": "2026-12-04T21:36:10+00:00"
+  },
+  {
+    "kind": "lore",
+    "entity": "Ramesses II",
+    "change": "possibly stale wording",
+    "detail": "history.md › Ramesses II calls his reign an apex or high-water mark of the New Kingdom. Measured by territory, that is superseded: Thutmose III's reach was Egypt's widest ever. The wording can stand only if it refers to glory, wealth or prestige.",
+    "ref_id": "",
+    "characters": [
+      "Thutmose III"
+    ],
+    "confidence": "medium",
+    "source": "ai",
+    "id": "lore-thutmose-the-conqueror-9",
+    "created_at": "2026-12-04T21:36:10+00:00"
+  }
+]

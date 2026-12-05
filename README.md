@@ -70,6 +70,7 @@ How to read it:
 - **The Maestro is not an LLM.** Every node returns to it. It reads the state and picks the next node, so the path above is what emerges from those decisions, not a hard-coded sequence. Run types take different routes through the same graph (see [Run types](#run-types)).
 - **The critic loop is automatic, the human loop is not.** A failed draft goes back to the writer with the critique up to `MAX_REVISIONS` times, then escalates to you at Gate 3. At any gate you can Regenerate (or Force rewrite) that step with notes, which is the manual version of the same loop.
 - **You outrank canon.** Every agent is told the order: your notes, then your brief, then canon, then real history. What a brief states is settled for that run even where it changes canon; agents build on it and name the canon it makes stale instead of arguing it back.
+- **Canon stays put unless you say otherwise.** By default a run only adds to canon. When a lore run's brief or your notes order a change ("move the drought to Troy, remove references to Greater Arabia"), the run proposes replacing or removing exactly the entries that change touches, and you review each one as was → becomes before commit (see [Changing existing lore](#changing-existing-lore)).
 - **Your notes outrank everything.** Notes written at Gate 1 are editable at every later gate and are placed above every later agent's task as the highest-priority input. Rejected proposals are removed from everything later agents see.
 - **Commit closes the loop.** Present lore is never one file. It is rebuilt by replaying committed ledgers in order, like replaying git commits, and it is read fresh at the start of every node. Revert a run and its lore, answers, questions and prose all drop out together.
 
@@ -134,7 +135,7 @@ The graph pauses before each gate. The paused output appears in the center colum
 2. **Outline review**: edit the beat sheet, the arc plan, or the lore document. The Arcmaster returns the arc plan as structured milestones (title, what happens, characters, what it follows from) plus an overview and risks; edit, reorder, add or remove milestones here. Each milestone then becomes a sub-event row on the ledger as is, in that order, landing on its characters' timelines.
 3. **Final prose review**: edit the chapter. The critic's notes are shown above it.
 4. **Image review** (style runs, later design runs): pick images, edit, mix or vary them, then **Approve picks**. See [Images and styles](#images-and-styles).
-5. **Lore ledger review**: accept, edit, reject or add proposed lore changes, answers, questions and sub-events. Every row starts ticked; untick what you don't want. In lore runs the loremaster's body only states what is established (your brief, canon, accepted proposals, your notes and answers; where your brief changes canon, it writes your version and lists what it supersedes under **Canon conflicts**); gaps become its **Proposed open questions** and loose ideas its **Hooks** (at most 8 of each). Each of those arrives here as its own row. Kept questions join **Open questions** in the Canon column (answer one on its card and it is committed already answered, so later agents treat it as settled); kept hooks join the **Hooks** tab, where you can also add and delete your own. Hooks are notes for you: agents never see them.
+5. **Lore ledger review**: accept, edit, reject or add proposed lore changes, answers, questions and sub-events. Every row starts ticked; untick what you don't want. In lore runs the loremaster's body only states what is established (your brief, canon, accepted proposals, your notes and answers; where your brief changes canon, it writes your version and lists what it supersedes under **Canon conflicts**); gaps become its **Proposed open questions** and loose ideas its **Hooks** (at most 8 of each). Each of those arrives here as its own row. When the brief or your notes ordered changes to existing lore, they come first, under **Changes to canon**. Kept questions join **Open questions** in the Canon column (answer one on its card and it is committed already answered, so later agents treat it as settled); kept hooks join the **Hooks** tab, where you can also add and delete your own. Hooks are notes for you: agents never see them.
 
 At any gate you can **Regenerate** that step with notes ("make beat 3 a betrayal"). At the research gate the notes are corrections that should hold for the rest of the run, so each one is appended to **your notes on the research** (edit or remove them there) and every later agent sees all of them, the research editor included. At the prose gate this is **Force rewrite**: the writer revises the current draft against your notes. Resuming always reloads the canon, so lore edits you made while paused are picked up.
 
@@ -143,7 +144,8 @@ The critic loop is automatic. A failed draft goes back to the writer with the cr
 ## Lore model
 
 ```
-lore/prehistory/*.md     your seed canon. Free-form markdown, any number of files. Runs never write here.
+lore/prehistory/*.md     your seed canon. Free-form markdown, any number of files. Runs write here only
+                         through prehistory edits you keep at a lore run's ledger gate.
 lore/open_questions.json things not yet settled. You add them; runs may answer them or raise new ones.
 lore/events.json         where you want the story to go. Arcs (multi-chapter) and chapter events, with sub-events.
                          Each is a world event (Elam attacks Babylon) or a personal one (someone dies saving Aegon).
@@ -151,6 +153,7 @@ lore/timelines.json      the order each character lives through their events (ed
 lore/sources/            reference material for the researchers
 lore/entities.json       base entities of the visual canon and your overrides (design runs add the rest)
 runs/<id>/ledger.json    what each committed run changed
+runs/<id>/prehistory_undo.json  the prehistory files before and after a lore run's edits, for Revert
 runs/<id>/lore.md        a lore run's approved document
 runs/<id>/spec.json      a design run's approved visual spec
 runs/<id>/style.json     a style run's approved style guide
@@ -167,7 +170,21 @@ runs/<id>/sources.md     the run's numbered research sources
 
 There is no single global sequence to maintain. The **Story order** view derives it from all timelines together: an event comes after everything that precedes it on any character's timeline, and events with no constraint between them share a row. If two timelines contradict each other the view says which events could not be ordered. Events a character takes part in but that you haven't placed yet are listed under the timeline and don't affect the order. Agents see both the story order and every timeline.
 
-A lore run's document is a proposal. From the ledger gate or after commit, **Adopt into prehistory** in the Lore doc tab appends it to a prehistory file you pick (or a new one). Runs never write prehistory on their own; the one exception is an instruction you type in the [command bar](#command-bar).
+A lore run's document is a proposal. From the ledger gate or after commit, **Adopt into prehistory** in the Lore doc tab appends it to a prehistory file you pick (or a new one). Runs never write prehistory on their own: only prehistory edits you keep at a lore run's ledger gate (below) and instructions you type in the [command bar](#command-bar) do.
+
+### Changing existing lore
+
+A lore run stays inside canon unless its brief or your notes order a change. Then:
+
+- **Research gate**: a proposal that carries the change through lists the entries it would change, each as was → becomes, and is tagged **changes canon**. Proposals that change canon without your order are cut by the research editor.
+- **Outline gate**: the lore document's **Canon conflicts** section lists every entry the change touches.
+- **Ledger gate**: **Changes to canon** holds one card per change, shown as a word diff:
+  - **revises a fact**: a new version of a Present fact. Commit puts it in the old fact's place under its own id, so an earlier edit you made to the old fact no longer applies.
+  - **removes**: a Present fact or an open question that is no longer true.
+  - **prehistory edit**: a passage of a prehistory file rewritten or removed. Click ✎ to fix the quoted passage or its replacement. A passage that can't be found exactly once arrives dropped with the reason, and Commit refuses while a kept edit doesn't fit.
+- **Revert** brings the old facts and questions back and puts prehistory passages back: the whole file if nobody edited it since, otherwise passage by passage, with a warning for any it can't place. **Restore** applies them again.
+
+Present lines in every agent's canon carry the fact's id (`[lore-tiye-3 · ai]`) so agents can name what they change.
 
 **Present** lore is never stored as one file. It is rebuilt by replaying the ledgers of committed runs in commit order, like replaying git commits. Reverting a run marks it reverted, so its lore changes, answers, new questions, event progress and prose all drop out together. Restoring brings them back.
 

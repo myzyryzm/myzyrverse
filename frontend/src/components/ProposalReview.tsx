@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import type { Decision, Proposal, ResearchSource } from "../types";
+import BeforeAfter from "./BeforeAfter";
 import Rich from "./Rich";
 
 export const DECISION_LABELS: Record<Decision, string> = {
@@ -129,6 +130,7 @@ export default function ProposalReview({ proposals, start, sources, editable, on
             <span className="tag">{RESEARCHER_SHORT[p.researcher] ?? p.researcher}</span>
             {(p.also_from ?? []).map((r) => <span key={r} className="tag" title="A near-identical idea from this researcher was folded in">also {RESEARCHER_SHORT[r] ?? r}</span>)}
             {p.kind && <span className={`part-tag ${p.kind}`}>{p.kind}</span>}
+            {!!p.changes?.length && <span className="part-tag changes" title="Accepting it changes existing canon">changes canon</span>}
             <span className={`decision-chip ${p.decision}`}>{decisionLabel(p)}</span>
             <h3>{p.title}</h3>
           </div>
@@ -171,6 +173,19 @@ export default function ProposalReview({ proposals, start, sources, editable, on
               )}
             </Fragment>
           ))}
+
+          {!!p.changes?.length && (
+            <section className="part changes">
+              <h4>Changes existing lore <span className="caption">accepting the idea carries these through to the ledger</span></h4>
+              {p.changes.map((c, ci) => (
+                <div key={ci} className="field">
+                  <span>{c.ref}</span>
+                  {c.was ? <BeforeAfter was={c.was} becomes={c.becomes} />
+                    : <div className="ledger-value">→ {c.becomes || <span className="muted">removed</span>}</div>}
+                </div>
+              ))}
+            </section>
+          )}
 
           {hasBasis && (
             <details className="basis">

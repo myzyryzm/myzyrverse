@@ -174,3 +174,52 @@ def test_render_ignores_a_missing_or_stale_option_pick():
     for chosen in (None, 7, -1, True, "1"):
         props[0]["chosen"] = chosen
         assert "How it plays out" not in render_research([], props)
+
+
+def test_proposal_changes_show_what_canon_says_now():
+    from backend.nodes.research_editor import render_candidates
+
+    out = _out("https://h.org")
+    out["proposals"][0]["changes"] = [{"ref": "[lore-a-1]", "becomes": "The drought began in Troy."},
+                                      {"ref": "history.md: began in Greater Arabia", "becomes": ""},
+                                      {"ref": " ", "becomes": "dropped: no ref"}]
+    _, props, _ = merge_research(["historian"], {"historian": out}, {"lore-a-1": "Drought — where: Greater Arabia"})
+    assert props[0]["changes"] == [
+        {"ref": "[lore-a-1]", "was": "Drought — where: Greater Arabia", "becomes": "The drought began in Troy."},
+        {"ref": "history.md: began in Greater Arabia", "was": "", "becomes": ""}]
+    props[0]["decision"] = "accepted"
+    md = render_research([], props)
+    assert "**Changes to existing canon**" in md
+    assert "- [lore-a-1] (now: Drought — where: Greater Arabia) -> The drought began in Troy." in md
+    assert "- history.md: began in Greater Arabia -> removed" in md
+    assert "(now: Drought — where: Greater Arabia)" in render_candidates(props)
+    # older prompt versions return no changes at all
+    _, props, _ = merge_research(["historian"], {"historian": _out("https://h.org")})
+    assert props[0]["changes"] == [] and "Changes to existing canon" not in render_research([], props)
+
+
+def test_archivist_checks_changes_against_canon():
+    from backend import lore
+    from backend.nodes.archivist import change_entries, prehistory_rows
+
+    facts = [{"id": "a-1", "entity": "Drought", "change": "where", "detail": "Greater Arabia", "run_id": "a"}]
+    questions = [{"id": "q-1", "question": "Where did it start?", "about": "Drought", "answer": ""}]
+    row = {"entity": "Drought", "change": "where", "detail": "Troy", "characters": [], "confidence": "high"}
+    out = change_entries([{**row, "kind": "revise", "ref_id": "[a-1 · ai]"},
+                          {**row, "kind": "retire", "ref_id": "a-1"},  # a second change of a-1
+                          {**row, "kind": "revise", "ref_id": "nope"},
+                          {**row, "kind": "retire", "ref_id": "nope"},
+                          {**row, "kind": "revise", "ref_id": "q-1", "detail": "Where in Troy did it start?"},
+                          {**row, "kind": "lore", "ref_id": ""}], facts, questions, None)
+    assert [(e["kind"], e["ref_id"]) for e in out] == [("revise", "a-1"), ("lore", ""), ("retire", "q-1"),
+                                                       ("new_question", ""), ("lore", "")]
+    assert out[0]["data"]["was"]["detail"] == "Greater Arabia"
+    assert out[2]["data"]["was"]["question"] == "Where did it start?" and out[3]["detail"] == "Where in Troy did it start?"
+
+    lore.write_prehistory("history", "The drought began in\nGreater Arabia.")
+    rows = prehistory_rows([{"file": "lore/prehistory/history.md", "old": "began in Greater Arabia", "new": "began in Troy",
+                             "reason": "brief"},
+                            {"file": "history", "old": "Greater Arabia", "new": "", "reason": "already replaced"}])
+    assert rows[0]["ref_id"] == "history" and rows[0]["data"]["old"] == "began in\nGreater Arabia" and rows[0]["accepted"]
+    assert rows[1]["accepted"] is False and "not in the file" in rows[1]["data"]["problem"]
+    assert rows[1]["change"] == "remove"

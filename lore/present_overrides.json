@@ -183,5 +183,13 @@
     "entity": "Thera",
     "change": "eruption",
     "detail": "Near the end of Hyksos rule, Thera erupted in the Minoans' own sea and disrupted the federation's power. How the eruption happens, what it does to the federation, and its in-world year are deliberately undecided. (Divergence: it really erupted c. 1609–1560 BCE, before Hyksos rule ended c. 1550.)"
+  },
+  "lore-hyksos-invasion-of-egypt-1": {
+    "entity": "Middle Kingdom Egypt",
+    "change": "new fact",
+    "detail": "Egypt eventually recovered from the Divine Drought and founded the Middle Kingdom, which ruled for centuries (real dates c. 2055–1650 BCE, provisional and subject to change). Near the end (c. 1700–1650) it suffered inner turmoil and weakened central power. The weakness let the Canaanites attack. Its royal seat was Itjtawy, with Memphis as the other great northern city, and the Walls of the Ruler guarded the eastern approach on the Sinai road. "
+  },
+  "lore-thutmose-the-conqueror-9": {
+    "deleted": true
   }
 }

@@ -432,6 +432,13 @@ async def resume_run(run_id: str, body: Resume):
         raise HTTPException(400, "image_selection is only sent at the image gate")
     if st.next[0] == "human_gate_ledger" and run_type in VISUAL_TYPES:
         _check_visual_ledger(edits.get("proposed_ledger", st.values.get("proposed_ledger")) or [])
+    if st.next[0] == "human_gate_ledger":
+        # Commit writes kept prehistory edits into the files: every passage must still be found, once.
+        kept = [e for e in edits.get("proposed_ledger", st.values.get("proposed_ledger")) or []
+                if e.get("kind") == "prehistory_edit" and e.get("accepted", True)]
+        problems = lore.check_prehistory_edits(kept)
+        if problems:
+            raise HTTPException(400, "fix or drop these prehistory edits: " + "; ".join(problems))
     metrics.record_gate_review(run_id, st.next[0], st.values.get("run_type", ""), dict(st.values), edits)
     patch = {**edits, "canon": lore.build_canon(run_id)}
     if body.models:
@@ -649,8 +656,9 @@ class Adopt(BaseModel):
 async def adopt_lore(run_id: str, body: Adopt):
     """Append a lore run's approved document to a prehistory file (created if missing).
 
-    Runs never write prehistory (only a command typed in the command bar can); this is the author's explicit choice. It uses the
-    document saved by the outline gate, so it includes any edits made there.
+    Runs write prehistory only through prehistory edits the author kept at the ledger gate (and the command
+    bar); appending a whole document is the author's explicit choice. It uses the document saved by the
+    outline gate, so it includes any edits made there.
     """
     meta = _require_run(run_id)
     if meta["type"] != "lore":
@@ -686,10 +694,10 @@ def revert(run_id: str):
 def restore(run_id: str):
     _require_run(run_id)
     try:
-        lore.restore_run(run_id)
+        warnings = lore.restore_run(run_id)
     except ValueError as e:
         raise HTTPException(400, str(e))
-    return {"ok": True}
+    return {"ok": True, "warnings": warnings}
 
 
 # ---------------- commands (the command bar) ----------------
@@ -957,4 +965,5 @@ if config.FRONTEND_DIST.exists():
 
     @app.get("/{path:path}")
     def spa(path: str):
-        return FileResponse(config.FRONTEND_DIST / "index.html")
+        # Revalidate every load so a rebuilt frontend shows up on reload; the hashed assets can stay cached.
+        return FileResponse(config.FRONTEND_DIST / "index.html", headers={"Cache-Control": "no-cache"})

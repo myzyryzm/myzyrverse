@@ -341,7 +341,8 @@ export default function Sandbox({ runState, registerEdits, act }: Props) {
             <p className="hint">
               Proposed changes to the present lore, open questions, hooks and events. Everything starts kept: open a group,
               step through its cards and drop what you don't want. Click ✎ on a card to edit it.
-              Commit writes the kept rows, linked to this run.
+              Changes to existing lore (facts revised or removed, prehistory passages rewritten) appear only when your
+              brief or notes order them, each shown as was → becomes. Commit writes the kept rows, linked to this run.
             </p>
             <div className="field">
               <span>Brief (the run's initial input)</span>

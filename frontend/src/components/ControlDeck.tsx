@@ -404,11 +404,16 @@ function RunControls({ runState, act, getEdits, config, onSelect }: Props) {
             if (window.confirm(`Revert ${id}? Its lore changes, answers, events and prose are removed from the present.`))
               act(() => api.revert(id), (r) => {
                 const w = (r as { warnings: string[] }).warnings;
-                if (w.length) window.alert("Later runs touched the same entities:\n\n" + w.join("\n"));
+                if (w.length) window.alert("Reverted. Check these:\n\n" + w.join("\n"));
               });
           }}>Revert run</button>
         )}
-        {s.meta.status === "reverted" && <button className="ghost" onClick={() => act(() => api.restore(id))}>Restore run</button>}
+        {s.meta.status === "reverted" && (
+          <button className="ghost" onClick={() => act(() => api.restore(id), (r) => {
+            const w = (r as { warnings?: string[] }).warnings ?? [];
+            if (w.length) window.alert("Restored, with these left as they are:\n\n" + w.join("\n"));
+          })}>Restore run</button>
+        )}
         {s.meta.status !== "committed" && (
           <button className="ghost danger" onClick={() => {
             if (window.confirm(`Delete ${id} and its checkpoint?`)) act(() => api.deleteRun(id), () => onSelect(null));

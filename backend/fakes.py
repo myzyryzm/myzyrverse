@@ -59,6 +59,30 @@ def _fake_commander(prompt: str, write_guard) -> AgentResult:
                             "including any in-progress run state exported for the command.")
 
 
+def _overwrite(prompt: str) -> bool:
+    """A brief containing the word "overwrite" makes the fakes propose changes to existing canon."""
+    brief = re.search(r"<brief>(.*?)</brief>", prompt, flags=re.S)
+    return bool(brief and re.search(r"\boverwrite\b", brief.group(1), flags=re.I))
+
+
+def _fake_canon_changes(prompt: str) -> tuple[list[dict], list[dict]]:
+    """A revise of the first Present fact, a retire of the second, and a rewrite of the first prehistory line."""
+    ids = re.findall(r"^- \[([^\]\s]+) · (?:ai|user)\]", prompt, flags=re.M)
+    entries = []
+    if ids:
+        entries.append({"kind": "revise", "entity": "Tiye", "change": "status", "detail": "Placeholder overwritten fact",
+                        "ref_id": ids[0], "characters": ["Tiye"], "confidence": "high"})
+    if len(ids) > 1:
+        entries.append({"kind": "retire", "entity": "", "change": "", "detail": "Placeholder: the brief removes it",
+                        "ref_id": ids[1], "characters": [], "confidence": "high"})
+    edits = []
+    pre = re.search(r"^## Prehistory \(author's seed canon\)\n### (\S+)\n(.+)$", prompt, flags=re.M)
+    if pre:
+        edits.append({"file": pre.group(1), "old": pre.group(2), "new": pre.group(2) + " (overwritten)",
+                      "reason": "Placeholder: the brief changes this"})
+    return entries, edits
+
+
 def fake_result(node: str, prompt: str, schema: dict | None, write_guard=None) -> AgentResult:
     if node == "commander":
         r = _fake_commander(prompt, write_guard)
@@ -81,7 +105,9 @@ def _fake(node: str, prompt: str, schema: dict | None) -> AgentResult:
                 {"title": f"{node} proposal A", "kind": "characterization", "affects": ["Tiye"],
                  "text": f"({node}) placeholder characterization",
                  "options": [f"({node}) placeholder option one", f"({node}) placeholder option two"],
-                 "canon_fit": "Placeholder integration", "basis": f"({node}) placeholder analogue [1]", "refs": [1]},
+                 "canon_fit": "Placeholder integration", "basis": f"({node}) placeholder analogue [1]", "refs": [1],
+                 "changes": [{"ref": (re.findall(r"^- \[([^\]\s]+) · (?:ai|user)\]", prompt, flags=re.M) or ["world"])[0],
+                              "becomes": "Placeholder overwritten fact"}] if _overwrite(prompt) else []},
                 {"title": f"{node} proposal B", "kind": "plot", "affects": [], "text": "Placeholder plot turn",
                  "options": ["Placeholder turn one", "Placeholder turn two", "Placeholder turn three"],
                  "canon_fit": "", "basis": "", "refs": []},
@@ -166,6 +192,15 @@ def _fake(node: str, prompt: str, schema: dict | None) -> AgentResult:
                 {"kind": "new_question", "entity": "Sherden", "change": "question", "detail": "Who pays the Sherden once the grain fails?", "ref_id": "", "characters": [], "confidence": "medium"},
                 {"kind": "sub_event", "entity": "Stray milestone", "change": "9", "detail": "Should be dropped", "ref_id": "", "characters": [], "confidence": "low"},
             ],
+        })
+    if node == "archivist" and "This was a lore run" in prompt and _overwrite(prompt):
+        entries, edits = _fake_canon_changes(prompt)
+        return AgentResult(text="", structured_output={
+            "summary": "Placeholder summary of a run that changes canon.",
+            "characters_present": ["Tiye"],
+            "entries": [{"kind": "lore", "entity": "Tiye", "change": "status", "detail": "Placeholder lore change",
+                         "ref_id": "", "characters": ["Tiye"], "confidence": "medium"}, *entries],
+            "prehistory_edits": edits,
         })
     if node == "archivist":
         return AgentResult(text="", structured_output={

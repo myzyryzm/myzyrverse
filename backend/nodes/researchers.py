@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import re
 
-from .. import config, logbus
+from .. import config, logbus, lore
 from ..state import PENDING_RESEARCH_EDIT, PENDING_RESEARCH_REVIEW, RunState
 from .common import build_prompt, call, load_prompt, system_prompt, usage
 
@@ -65,13 +65,23 @@ RESEARCH_SCHEMA = {
             "items": {
                 "type": "object",
                 "additionalProperties": False,
-                "required": ["title", "kind", "text", "options", "canon_fit", "affects", "basis", "refs"],
+                # canon_fit (research_format v1-v3) and changes (v4 on) are both optional, so either version works.
+                "required": ["title", "kind", "text", "options", "affects", "basis", "refs"],
                 "properties": {
                     "title": {"type": "string"},
                     "kind": {"type": "string", "enum": KINDS},
                     "text": {"type": "string"},
                     "options": {"type": "array", "items": {"type": "string"}},
                     "canon_fit": {"type": "string"},
+                    "changes": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": False,
+                            "required": ["ref", "becomes"],
+                            "properties": {"ref": {"type": "string"}, "becomes": {"type": "string"}},
+                        },
+                    },
                     "affects": {"type": "array", "items": {"type": "string"}},
                     "basis": {"type": "string"},
                     "refs": _REFS,
@@ -142,8 +152,35 @@ def strip_refs(text: str) -> str:
     return re.sub(r"[ \t]+\n", "\n", text).strip()
 
 
-def merge_research(researchers: list[str], outputs: dict[str, dict]) -> tuple[list, list, list]:
-    """Merge per-researcher output into (background, proposals, sources) with run-wide source numbers."""
+def canon_lookup(exclude_run: str | None, questions: list[dict]) -> dict[str, str]:
+    """Id -> current text of every Present fact and open question, to show what a proposal would change."""
+    out = {}
+    for e in lore.present_entries(exclude_run=exclude_run):
+        if e.get("id"):
+            out[e["id"]] = " — ".join(x for x in (e.get("entity"), f"{e['change']}: {e.get('detail', '')}"
+                                                   if e.get("change") else e.get("detail", "")) if x)
+    for q in questions:
+        if q.get("id"):
+            out[q["id"]] = q.get("question", "") + (f" (answered: {q['answer']})" if q.get("answer") else "")
+    return out
+
+
+def proposal_changes(raw: list | None, lookup: dict[str, str] | None) -> list[dict]:
+    """A proposal's changes to existing canon, each with what the entry says now (`was`) when it is a known id."""
+    out = []
+    for c in raw or []:
+        ref = (c.get("ref") or "").strip()
+        if not ref:
+            continue
+        key = ref.strip("[]` ").split(" ")[0]
+        out.append({"ref": ref, "was": (lookup or {}).get(key, ""), "becomes": (c.get("becomes") or "").strip()})
+    return out
+
+
+def merge_research(researchers: list[str], outputs: dict[str, dict],
+                   lookup: dict[str, str] | None = None) -> tuple[list, list, list]:
+    """Merge per-researcher output into (background, proposals, sources) with run-wide source numbers.
+    `lookup` (canon_lookup) fills in what each changed canon entry says now."""
     background, proposals, sources = [], [], []
     by_key: dict[str, dict] = {}
     for name in researchers:
@@ -179,6 +216,7 @@ def merge_research(researchers: list[str], outputs: dict[str, dict]) -> tuple[li
                 "pitch": "", "affects": p.get("affects") or [], "parts": parts,
                 "options": options, "chosen": None, "basis": _renumber(p.get("basis"), mapping).strip(),
                 "questions": [], "decision": "pending", "note": "",
+                "changes": proposal_changes(p.get("changes"), lookup),
             })
     return background, proposals, sources
 
@@ -235,6 +273,7 @@ def render_research(background: list[dict], proposals: list[dict]) -> str:
             option = chosen_option(p)
             if option:
                 out += ["", f"**How it plays out (chosen by the author)**: {strip_refs(option)}"]
+            out += render_changes(p.get("changes"))
             qs = p.get("questions") or []
             if qs:
                 out += ["", "Questions this raises:"]
@@ -249,6 +288,17 @@ def render_research(background: list[dict], proposals: list[dict]) -> str:
     return "\n".join(out).strip()
 
 
+def render_changes(changes: list[dict] | None) -> list[str]:
+    """A proposal's changes to existing canon, as markdown lines (none: [])."""
+    if not changes:
+        return []
+    lines = ["", "**Changes to existing canon**:"]
+    for c in changes:
+        was = f" (now: {c['was']})" if c.get("was") else ""
+        lines.append(f"- {c['ref']}{was} -> {c.get('becomes') or 'removed'}")
+    return lines
+
+
 def render_sources(sources: list[dict]) -> str:
     return "\n".join(f"{s['n']}. [{s['title']}]({s['url']})" if s.get("url") else f"{s['n']}. {s['title']}"
                      for s in sources)
@@ -257,7 +307,8 @@ def render_sources(sources: list[dict]) -> str:
 async def join_research(state: RunState) -> dict:
     chosen = state.get("researchers") or []
     outputs = {name: state.get(f"{name}_research") or {} for name in chosen}
-    background, proposals, sources = merge_research(chosen, outputs)
+    lookup = canon_lookup(state.get("run_id"), (state.get("canon") or {}).get("open_questions") or [])
+    background, proposals, sources = merge_research(chosen, outputs, lookup)
     logbus.log(state.get("run_id"), "join_research: merged " + ", ".join(chosen)
                + f" ({len(proposals)} proposals, {len(sources)} sources)")
     return {

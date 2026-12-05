@@ -1,0 +1,284 @@
+[
+  {
+    "id": "mythographer-1",
+    "researcher": "mythographer",
+    "kind": "plot",
+    "title": "Who held the Violet city",
+    "pitch": "",
+    "affects": [
+      "Thutmose III",
+      "Hatshepsut",
+      "Violet Rylit",
+      "southern Canaan",
+      "Gaza",
+      "Joppa"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The Violet flood comes at a coastal city of southern Canaan. Who held that city when the beds came back decides whether the arsenal is something Thutmose inherited from Hatshepsut's reign or the first prize he took for himself.",
+        "refs": [
+          2,
+          4,
+          20
+        ],
+        "note": ""
+      }
+    ],
+    "options": [
+      "Already Egyptian: the flood comes at Gaza, the garrison port at the head of the coast road, held since the Hyksos were driven out. The beds rise during the co-regency and the forging begins under Hatshepsut's officials, so he comes to sole rule with the arsenal already half-made.",
+      "Egyptian, then lost: when the beds return, the city's Canaanite rulers break with Egypt and send their first blades to the northern kings. His first campaign as sole ruler retakes the city before marching north, and he puts the rebels' own forges to work for Egypt.",
+      "Never Egyptian: the flood comes at Joppa, an independent port, which makes it the prize every power wants. One of his generals takes it by a ruse rather than a siege, so the beds and the forges fall into Egyptian hands unharmed."
+    ],
+    "chosen": 0,
+    "basis": "The record of Gaza as Egypt's loyal staging port [2] and the Joppa ruse tale [4]; Dune's single-source spice as the empire's new centre of gravity [20].",
+    "questions": [],
+    "decision": "accepted",
+    "note": "",
+    "also_from": [
+      "antiquarian",
+      "historian"
+    ]
+  },
+  {
+    "id": "psychologist-2",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "A crown held, not given",
+    "pitch": "",
+    "affects": [
+      "Thutmose III",
+      "Thutmose III's mother"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "His mother kept his crown for twenty years on the claim that he was not ready. Everything he does as sole king is an answer to that claim, and conquest is the one field she never entered, so it is the one place his name cannot be confused with hers.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "options": [
+      "Grateful rival: she raised and trained him well and he knows it. He honours her openly and loves her, but he needs to surpass her so badly that he cannot bear to hear her years credited for his strength.",
+      "Patient captive: he endured her as a prisoner endures a jailer, said nothing for twenty years and learned waiting from her. His speed after her death is held breath let out.",
+      "Unwilling mirror: he sees in himself the same hunger that made her take a crown birth had not given her, despises it, and so dresses his own ambition as duty to Egypt."
+    ],
+    "chosen": null,
+    "basis": "The historical Hatshepsut–Thutmose III co-regency (regent, then crowned king until her death c. 1458), where he served in her army before ruling alone.",
+    "questions": [],
+    "decision": "rejected",
+    "note": "",
+    "also_from": [
+      "antiquarian",
+      "historian",
+      "mythographer"
+    ]
+  },
+  {
+    "id": "psychologist-1",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "Holding every shore it might return to",
+    "pitch": "",
+    "affects": [
+      "Thutmose III",
+      "Canaanite cities",
+      "Violet Rylit",
+      "Hyksos federation (memory)",
+      "Egyptian army"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Thutmose conquers all of Canaan, not just enough of it, because he knows Violet beds wake without warning. Any free Canaanite city could become the next to arm a host against Egypt, so he cannot feel safe until he holds every shore where it might come back.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "options": [
+      "The fear is real and never leaves him: he grew up on the memory of the federation in the Delta, and each new conquest only shows him the next coast he does not hold.",
+      "The fear is his argument, not his motive: he wants a name greater than any king before him and has found the one reason no priest or treasurer can refuse.",
+      "It begins as real fear and turns into habit: by his later campaigns the strategic reason has been met, he cannot say why he is still marching, and he does not stop."
+    ],
+    "chosen": null,
+    "basis": "Canon's unpredictable bed cycles and the Violet-armed federation, joined to the historical Thutmose's seventeen campaigns in twenty years.",
+    "questions": [],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-3",
+    "researcher": "mythographer",
+    "kind": "plot",
+    "title": "Breaking the northern coalition",
+    "pitch": "",
+    "affects": [
+      "Thutmose III",
+      "Canaanite kings",
+      "northern Canaan",
+      "Violet Rylit"
+    ],
+    "parts": [
+      {
+        "label": "plot",
+        "text": "The conquest of all Canaan turns on the northern Canaanite kings, who join together against the Violet-armed army. How he breaks that coalition is what makes him master of the whole land, which no pharaoh before him managed.",
+        "refs": [
+          2,
+          19
+        ],
+        "note": ""
+      }
+    ],
+    "options": [
+      "One great day: he takes a narrow pass his council warns against and breaks the kings at dawn before their fortified city. They escape inside, but after a seven-month siege they all submit together and send their sons to be raised at his court.",
+      "A field won, a coast held: the Violet corps wins the open battle, but the coastal cities shut their gates, and behind walls the blades matter less. He finishes the conquest over many seasons, one harbour at a time, and the last city to fall is remembered as the one that almost held.",
+      "No field at all: the kings know what the Violet corps does in open country and refuse to fight there, withdrawing behind their walls. He wins Canaan by patience, starving out each city in turn, and his fame comes from never going home rather than from one great battle."
+    ],
+    "chosen": 0,
+    "basis": "Aegon's Conquest: shows of the unique weapon win submission, while Dorne holds out [19]; the Megiddo campaign, siege and princely hostages [2].",
+    "questions": [],
+    "decision": "accepted",
+    "note": "change \"They escape inside...\" part to \"They escape inside but after a siege of unknown length they are defeated. whether by force or surrender has not been decided.\"",
+    "also_from": []
+  },
+  {
+    "id": "historian-3",
+    "researcher": "historian",
+    "kind": "world",
+    "title": "Canaan stripped of Violet",
+    "pitch": "",
+    "affects": [
+      "Thutmose III",
+      "Canaanite cities",
+      "Violet Rylit",
+      "Egyptian arsenal",
+      "Tyre"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "Thutmose held all of Canaan by making Violet weapons a crown monopoly. Every city that submitted gave up its Rylit-worked bronze to Pharaoh's arsenal, so no Canaanite king could ever again arm a host the way the federation once had.",
+        "refs": [
+          1,
+          3,
+          13
+        ],
+        "note": ""
+      }
+    ],
+    "options": [
+      "Handing over every Violet blade is written into each city's oath of submission, along with a prince's son sent to be raised in Egypt. A city caught hiding one forfeits its king.",
+      "After each city falls, Egyptian scribes and garrison soldiers search it house by house, and the seized bronze is given to Amun as the god's share of the victory, so the confiscation is an act of worship.",
+      "The crown buys up Violet bronze across Canaan with grain and silver, paying more than any king can refuse, until the open trade dries up and the only blades left are heirlooms walled up in houses."
+    ],
+    "chosen": null,
+    "basis": "Hideyoshi's sword hunt [13]; Megiddo's captured chariots, armour and bows and the chiefs' children taken [3]; Thutmose's hostage policy and harbour grain stores [1].",
+    "questions": [],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "psychologist-3",
+    "researcher": "psychologist",
+    "kind": "characterization",
+    "title": "The oppressor's metal",
+    "pitch": "",
+    "affects": [
+      "Egyptian army",
+      "Medjay",
+      "Thutmose III",
+      "Violet Rylit"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "The army takes up the Violet arms with a divided conscience. To the Theban and Medjay companies whose grandfathers broke the Canaanite federation, Violet is the occupier's metal, and carrying it feels like becoming what they drove out. Thutmose's hold on them depends on making it feel Egyptian.",
+        "refs": [],
+        "note": ""
+      }
+    ],
+    "options": [
+      "The scruple holds: the old companies keep their plain bronze, Violet goes to the new chariotry and levies, and the army hardens into two ranks that each think they are the real one.",
+      "The scruple turns into pride: the veterans take Violet as spoils, 'taken back from those who used it on us', and become its fiercest carriers.",
+      "The scruple dies quietly in one campaign once Violet saves their lives, and the shame of having had it lingers as a bitterness they will not name."
+    ],
+    "chosen": null,
+    "basis": "Canon's Medjay origin in the war against the Violet-armed federation, about three generations before Thutmose.",
+    "questions": [],
+    "decision": "rejected",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "antiquarian-2",
+    "researcher": "antiquarian",
+    "kind": "world",
+    "title": "The crown keeps the blades",
+    "pitch": "",
+    "affects": [
+      "Thutmose III",
+      "Egyptian army",
+      "Canaanite vassal princes",
+      "Violet Rylit"
+    ],
+    "parts": [
+      {
+        "label": "world",
+        "text": "The Violet cache was crown property, never handed out to vassals or to local garrisons. Blades were made only in the royal workshop at the bed-town and lent to the king's own companies for a campaign, so no Canaanite prince or ambitious general ever held Violet bronze of his own.",
+        "refs": [
+          1,
+          2,
+          6
+        ],
+        "note": ""
+      }
+    ],
+    "options": [
+      "The blades never leave the bed-town's arsenal except on campaign. Each spring the army marches south to it, draws its weapons by scribe's tally, and returns them there at the end of the season.",
+      "The blades are shipped to the great Delta harbour base and go north by sea with the fleet. They are issued at the coastal grain-harbours where the army lands and taken back aboard when it sails home.",
+      "A picked chariot corps holds Violet blades for life, each recorded by its bearer's name. At a bearer's death the blade goes back to the crown store, and a man found with an unrecorded blade is put to death."
+    ],
+    "chosen": null,
+    "basis": "Thutmose's coastal grain-harbours and sea-borne campaigns [1]; the Perunefer naval base [6]; Megiddo's captured armour and chariots counted as royal spoil [2].",
+    "questions": [],
+    "decision": "accepted",
+    "note": "",
+    "also_from": []
+  },
+  {
+    "id": "mythographer-2",
+    "researcher": "mythographer",
+    "kind": "characterization",
+    "title": "The king who waited",
+    "pitch": "",
+    "affects": [
+      "Thutmose III",
+      "Hatshepsut"
+    ],
+    "parts": [
+      {
+        "label": "characterization",
+        "text": "Thutmose spent twenty-two years as a crowned king who did not rule. His hunger for conquest comes from needing the world to see that those years were hers and the empire is his alone.",
+        "refs": [
+          1,
+          16,
+          17,
+          18
+        ],
+        "note": ""
+      }
+    ],
+    "options": [
+      "Grudging debt: he respected her and learned rule from her, but he cannot forgive owing his first decades to her. He leaves her memory alone for twenty years, then cuts her from the king lists in old age, coolly, to make his son's succession clean.",
+      "Open grievance: he believes she stole his reign, and he treats every campaign as winning back lost years. He starts chiselling her name out soon after her death and never speaks of the co-regency.",
+      "Willing apprentice: he served as her sword by choice and thinks of his conquests as finishing what her reign began. The man the court sees after her death is the one he had been hiding all along, and no one had guessed it."
+    ],
+    "chosen": null,
+    "basis": "Tiberius freed by Livia's death in I, Claudius [17]; Prince Hal's hidden worth in Henry IV [18]; the late, possibly political erasure in the record [1, 16].",
+    "questions": [],
+    "decision": "accepted",
+    "note": ""
+  }
+]

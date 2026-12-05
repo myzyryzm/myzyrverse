@@ -13,7 +13,7 @@ from __future__ import annotations
 from .. import config, logbus
 from ..state import PENDING_RESEARCH_REVIEW, RunState
 from .common import build_prompt, call, system_prompt, usage
-from .researchers import LABELS, render_research, strip_refs
+from .researchers import LABELS, render_changes, render_research, strip_refs
 
 EDITOR_SCHEMA = {
     "type": "object",
@@ -48,6 +48,7 @@ def render_candidates(proposals: list[dict]) -> str:
         if p.get("options"):
             out.append("Options (the author picks at most one):")
             out += [f"- {strip_refs(o)}" for o in p["options"]]
+        out += [line for line in render_changes(p.get("changes")) if line]
         out.append("")
     return "\n".join(out).strip()
 

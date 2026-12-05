@@ -77,6 +77,153 @@ def all_prehistory() -> dict[str, str]:
     return {name: read_prehistory(name) for name in list_prehistory()}
 
 
+# ---------- prehistory edits (lore runs told to change canon) ----------
+#
+# A `prehistory_edit` ledger row replaces one passage of a prehistory file: ref_id = the file (no .md),
+# data.old = the passage as it stands, data.new = what replaces it ("" removes it). Commit writes them
+# and keeps the files' before/after text in runs/<id>/prehistory_undo.json so Revert can put them back.
+
+def _passage_pattern(old: str) -> re.Pattern:
+    """`old` with any run of whitespace matching any other: a model or the author may rewrap a passage."""
+    return re.compile(r"\s+".join(re.escape(w) for w in old.split()))
+
+
+def find_passage(text: str, old: str) -> tuple[int, int]:
+    """The span of `old` in `text`. It must occur exactly once. Raises ValueError saying why not."""
+    if not old.strip():
+        raise ValueError("no passage to replace")
+    # Counted with whitespace relaxed, so a copy wrapped differently still makes the passage ambiguous.
+    matches = list(_passage_pattern(old.strip()).finditer(text))
+    if len(matches) == 1:
+        return matches[0].span()
+    if matches:
+        raise ValueError(f"the passage appears {len(matches)} times; quote more of it")
+    raise ValueError("the passage is not in the file (it may have been edited since)")
+
+
+def _replace_passage(text: str, span: tuple[int, int], new: str) -> str:
+    start, end = span
+    if not new and text[end:end + 1] == "\n" and (start == 0 or text[start - 1] == "\n"):
+        end += 1  # removing a whole line: take its line break too
+    return text[:start] + new + text[end:]
+
+
+def _short(text: str, n: int = 80) -> str:
+    text = " ".join((text or "").split())
+    return text if len(text) <= n else text[:n - 1] + "…"
+
+
+def plan_prehistory_edits(rows: list[dict]) -> tuple[dict[str, tuple[str, str]], list[str]]:
+    """Apply prehistory_edit rows in memory, in order. Returns ({file: (before, after)}, problems)."""
+    texts: dict[str, tuple[str, str]] = {}
+    problems = []
+    for r in rows:
+        name = (r.get("ref_id") or "").removesuffix(".md")
+        data = r.get("data") or {}
+        old, new = data.get("old") or "", data.get("new") or ""
+        try:
+            _prehistory_path(name)
+        except ValueError as e:
+            problems.append(str(e))
+            continue
+        if name not in texts:
+            if name not in list_prehistory():
+                problems.append(f"prehistory/{name}.md does not exist")
+                continue
+            text = read_prehistory(name)
+            texts[name] = (text, text)
+        before, current = texts[name]
+        try:
+            texts[name] = (before, _replace_passage(current, find_passage(current, old), new))
+        except ValueError as e:
+            problems.append(f"prehistory/{name}.md: {e}: “{_short(old)}”")
+    return texts, problems
+
+
+def check_prehistory_edits(rows: list[dict]) -> list[str]:
+    return plan_prehistory_edits(rows)[1]
+
+
+def _undo_path(run_id: str):
+    return runs.run_dir(run_id) / "prehistory_undo.json"
+
+
+def _read_undo(run_id: str) -> dict:
+    p = _undo_path(run_id)
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def apply_prehistory_edits(run_id: str, rows: list[dict]) -> None:
+    """Write a run's prehistory edits, all or none. Raises ValueError if any passage can't be placed.
+    A retried commit whose edits are already on disk does nothing."""
+    if not rows:
+        return
+    done = _read_undo(run_id)
+    if done and all(read_prehistory(f) == t["after"] for f, t in done.items()):
+        return
+    texts, problems = plan_prehistory_edits(rows)
+    if problems:
+        raise ValueError("prehistory edits can't be applied: " + "; ".join(problems))
+    for name, (_, after) in texts.items():
+        write_prehistory(name, after)
+    _undo_path(run_id).write_text(json.dumps({f: {"before": b, "after": a} for f, (b, a) in texts.items()},
+                                             indent=2, ensure_ascii=False) + "\n")
+
+
+def _prehistory_rows(run_id: str) -> list[dict]:
+    return [e for e in runs.read_ledger(run_id) if e.get("kind") == "prehistory_edit"]
+
+
+def _undo_prehistory(run_id: str) -> list[str]:
+    """Revert: put back what the run's prehistory edits replaced. A file nobody touched since goes back
+    whole; otherwise each passage is swapped back where its new text is still found exactly once."""
+    warnings = []
+    undo = _read_undo(run_id)
+    rows = _prehistory_rows(run_id)
+    for name, t in undo.items():
+        current = read_prehistory(name)
+        if current == t["after"]:
+            write_prehistory(name, t["before"])
+            continue
+        for r in reversed([r for r in rows if (r.get("ref_id") or "").removesuffix(".md") == name]):
+            data = r.get("data") or {}
+            old, new = data.get("old") or "", data.get("new") or ""
+            if not new.strip():
+                warnings.append(f"prehistory/{name}.md was edited since this run removed “{_short(old)}”; "
+                                "put it back by hand if you want it")
+                continue
+            try:
+                current = _replace_passage(current, find_passage(current, new), old)
+            except ValueError as e:
+                warnings.append(f"prehistory/{name}.md: couldn't put back “{_short(old)}” ({e})")
+        write_prehistory(name, current)
+    return warnings
+
+
+def _redo_prehistory(run_id: str) -> list[str]:
+    """Restore: apply the run's prehistory edits again, passage by passage, skipping any that no longer fit."""
+    warnings = []
+    texts: dict[str, tuple[str, str]] = {}
+    for r in _prehistory_rows(run_id):
+        name = (r.get("ref_id") or "").removesuffix(".md")
+        data = r.get("data") or {}
+        if name not in texts:
+            text = read_prehistory(name)
+            texts[name] = (text, text)
+        before, current = texts[name]
+        try:
+            texts[name] = (before, _replace_passage(current, find_passage(current, data.get("old") or ""),
+                                                    data.get("new") or ""))
+        except ValueError as e:
+            warnings.append(f"prehistory/{name}.md: couldn't apply the edit to “{_short(data.get('old'))}” again ({e})")
+    for name, (_, after) in texts.items():
+        write_prehistory(name, after)
+    if texts:
+        _undo_path(run_id).write_text(json.dumps({f: {"before": b, "after": a} for f, (b, a) in texts.items()},
+                                                 indent=2, ensure_ascii=False) + "\n")
+    return warnings
+
+
 # ---------- base + override stores (open questions, events) ----------
 
 def _load_store(path) -> dict:
@@ -128,6 +275,8 @@ def _fold_ledgers(questions: "OrderedDict[str, dict]", events: "OrderedDict[str,
             elif kind == "answer" and entry.get("ref_id") in questions:
                 questions[entry["ref_id"]].update(
                     status="answered", answer=entry.get("detail", ""), answered_by_run=meta["id"])
+            elif kind == "retire" and entry.get("ref_id") in questions:
+                del questions[entry["ref_id"]]  # a lore run the author told to remove it
             elif kind == "event_update" and entry.get("ref_id") in events:
                 status = entry.get("change") if entry.get("change") in ("planned", "in_progress", "resolved") else "in_progress"
                 ev = events[entry["ref_id"]]
@@ -544,15 +693,32 @@ PRESENT_EDITABLE = ("entity", "change", "detail")
 
 def present_entries(exclude_run: str | None = None) -> list[dict]:
     """All accepted 'lore' entries from committed runs, in commit order, plus run-less manual notes.
+
+    Lore runs the author told to change canon also carry `revise` rows (a new version of a fact, which
+    takes the old one's place and keeps its own id) and `retire` rows (the fact is gone). They apply in
+    commit order after every fact is known, so a run can revise a manual note too. A revise whose target
+    is no longer there (its run reverted) stands on its own; a retire of a missing fact does nothing.
     User edits/deletions in present_overrides.json are applied last, so they always win."""
-    out = []
+    out, ops = [], []
     for meta in runs.committed_runs():
         if meta["id"] == exclude_run:
             continue
         for entry in runs.read_ledger(meta["id"]):
+            row = {**entry, "run_id": meta["id"], "run_title": meta.get("title")}
             if entry.get("kind") == "lore":
-                out.append({**entry, "run_id": meta["id"], "run_title": meta.get("title")})
+                out.append(row)
+            elif entry.get("kind") in ("revise", "retire"):
+                ops.append(row)
     out.extend({**e, "run_id": None, "run_title": "manual"} for e in _manual_present())
+    for op in ops:
+        at = next((i for i, e in enumerate(out) if e.get("id") and e.get("id") == op.get("ref_id")), None)
+        if op["kind"] == "retire":
+            if at is not None:
+                del out[at]
+        elif at is None:
+            out.append(op)
+        else:
+            out[at] = {**op, "replaces": op["ref_id"]}
     overrides = _load_present_overrides()
     result = []
     for e in out:
@@ -609,7 +775,8 @@ def materialize_present(exclude_run: str | None = None) -> str:
     for entity, entries in grouped.items():
         lines.append(f"### {entity}")
         for e in entries:
-            tag = f"{e['run_id'] or 'manual'} · {e.get('source', 'ai')}"
+            # The fact's id, so an agent told to change canon can name the entry it replaces.
+            tag = f"{e.get('id') or e['run_id'] or 'manual'} · {e.get('source', 'ai')}"
             change = f"{e['change']}: " if e.get("change") else ""
             lines.append(f"- [{tag}] {change}{e.get('detail', '')}")
         lines.append("")
@@ -647,6 +814,8 @@ def _later_conflicts(run_id: str) -> list[str]:
     names = {e.get("entity") for e in ledger if e.get("entity")}
     # Entities this run created: later runs that build on them lose their footing when it is reverted.
     created = {e.get("ref_id") for e in ledger if e.get("kind") == "entity" and e.get("change") == "create"}
+    # Facts this run wrote: a later run that revised or retired one changed this run's work.
+    own_facts = {e.get("id") for e in ledger if e.get("kind") in ("lore", "revise") and e.get("id")}
     warnings = []
     order = lambda m: (m.get("committed_at") or "", m["id"])  # noqa: E731  same key as committed_runs()
     for meta in runs.committed_runs():
@@ -655,7 +824,12 @@ def _later_conflicts(run_id: str) -> list[str]:
         for e in runs.read_ledger(meta["id"]):
             data = e.get("data") if isinstance(e.get("data"), dict) else {}
             uses = {*(data.get("parents") or []), *(data.get("marks") or []), data.get("of") or ""} & created
-            if e.get("kind") in ("entity", "visual_spec") and (e.get("ref_id") in created or uses):
+            if e.get("kind") in ("revise", "retire") and e.get("ref_id") in own_facts:
+                did = "revised" if e["kind"] == "revise" else "retired"
+                warnings.append(f"{meta['id']} {did} {e['ref_id']}, a fact this run wrote; "
+                                + ("its new version stays in canon on its own" if did == "revised"
+                                   else "it stays out of canon either way"))
+            elif e.get("kind") in ("entity", "visual_spec") and (e.get("ref_id") in created or uses):
                 via = f" (uses {', '.join(sorted(uses))})" if uses else ""
                 warnings.append(f"{meta['id']} builds on {e.get('ref_id')} {e.get('kind').replace('_', ' ')}{via}, "
                                 "which this run created; it drops out of canon until this run is restored")
@@ -669,17 +843,20 @@ def revert_run(run_id: str) -> list[str]:
     if meta["status"] != "committed":
         raise ValueError(f"run {run_id} is {meta['status']}, only committed runs can be reverted")
     warnings = _later_conflicts(run_id)
+    warnings += _undo_prehistory(run_id)
     runs.update_meta(run_id, status="reverted")
     runs.compile_manuscript()
     return warnings
 
 
-def restore_run(run_id: str) -> None:
+def restore_run(run_id: str) -> list[str]:
     meta = runs.read_meta(run_id)
     if meta["status"] != "reverted":
         raise ValueError(f"run {run_id} is {meta['status']}, not reverted")
+    warnings = _redo_prehistory(run_id)
     runs.update_meta(run_id, status="committed")
     runs.compile_manuscript()
+    return warnings
 
 
 # ---------- canon bundle handed to every node ----------

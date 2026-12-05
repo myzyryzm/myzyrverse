@@ -70,7 +70,7 @@ def test_manual_present_entry_on_run_and_general():
     lore.add_manual_entry({"entity": "Pentawere", "change": "wounded", "detail": "lost an eye"}, run_id="ch01")
     lore.add_manual_entry({"entity": "World", "detail": "Nile flood failed"})
     md = lore.materialize_present()
-    assert "lost an eye" in md and "ch01 · user" in md and "Nile flood failed" in md
+    assert "lost an eye" in md and "[ch01-u1 · user]" in md and "Nile flood failed" in md
     lore.revert_run("ch01")
     md = lore.materialize_present()
     assert "lost an eye" not in md and "Nile flood failed" in md
@@ -240,3 +240,110 @@ def test_render_canon_includes_timelines():
     assert "## Story order" in md and "## Character timelines" in md
     assert f"- Jon: [{a['id']}] Jon arrives at Knossos" in md
     assert "(chapter" not in md and "(arc, personal, planned)" in md
+
+
+# ---------- lore runs that change existing canon ----------
+
+def _facts():
+    return [(e["id"], e["detail"]) for e in lore.present_entries()]
+
+
+def test_revise_replaces_in_place_and_retire_removes():
+    _commit("a", [{"kind": "lore", "entity": "Drought", "change": "where", "detail": "Greater Arabia"},
+                  {"kind": "lore", "entity": "Drought", "change": "cause", "detail": "the gods"},
+                  {"kind": "lore", "entity": "Arabia", "change": "status", "detail": "a desert"}])
+    _commit("b", [{"kind": "revise", "ref_id": "a-1", "entity": "Drought", "change": "where", "detail": "Troy"},
+                  {"kind": "retire", "ref_id": "a-3", "detail": "the brief removes Greater Arabia"}], run_type="lore")
+    assert _facts() == [("b-1", "Troy"), ("a-2", "the gods")]  # the revised fact keeps its slot
+    assert next(e for e in lore.present_entries() if e["id"] == "b-1")["replaces"] == "a-1"
+    md = lore.materialize_present()
+    assert "[b-1 · ai] where: Troy" in md and "Greater Arabia" not in md and "a desert" not in md
+
+    # a later run can revise the revision
+    _commit("c", [{"kind": "revise", "ref_id": "b-1", "entity": "Drought", "change": "where", "detail": "Ilion"}],
+            run_type="lore")
+    assert _facts()[0] == ("c-1", "Ilion")
+
+    warnings = lore.revert_run("b")
+    assert any("c revised b-1" in w for w in warnings)
+    assert _facts() == [("a-1", "Greater Arabia"), ("a-2", "the gods"), ("a-3", "a desert"), ("c-1", "Ilion")]
+
+
+def test_revise_drops_old_override_and_takes_new_one():
+    _commit("a", [{"kind": "lore", "entity": "Drought", "detail": "Greater Arabia"}])
+    lore.update_present_entry("a-1", {"detail": "Greater Arabia, hand-edited"})
+    _commit("b", [{"kind": "revise", "ref_id": "a-1", "entity": "Drought", "detail": "Troy"}], run_type="lore")
+    assert _facts() == [("b-1", "Troy")]  # the old id's edit no longer masks the run's new text
+    lore.update_present_entry("b-1", {"detail": "Troy, hand-edited"})
+    assert _facts() == [("b-1", "Troy, hand-edited")]
+
+
+def test_revise_a_manual_note_and_retire_a_question():
+    note = lore.add_manual_entry({"entity": "World", "detail": "Nile flood failed"})
+    q = lore.create_question("Where did the drought begin?")
+    _commit("b", [{"kind": "revise", "ref_id": note["id"], "entity": "World", "detail": "Nile flood held"},
+                  {"kind": "retire", "ref_id": q["id"], "detail": "settled by the brief"}], run_type="lore")
+    assert _facts() == [("b-1", "Nile flood held")]
+    assert q["id"] not in {x["id"] for x in lore.open_questions()}
+    lore.revert_run("b")
+    assert _facts() == [(note["id"], "Nile flood failed")]
+    assert q["id"] in {x["id"] for x in lore.open_questions()}
+
+
+def test_change_of_a_missing_fact():
+    _commit("b", [{"kind": "revise", "ref_id": "gone-1", "entity": "X", "detail": "new"},
+                  {"kind": "retire", "ref_id": "gone-2", "detail": "why"}], run_type="lore")
+    assert _facts() == [("b-1", "new")]
+
+
+def test_find_passage():
+    text = "The drought began in Greater Arabia.\n- Greater  Arabia was\n  a desert.\n"
+    assert text[slice(*lore.find_passage(text, "began in Greater Arabia"))] == "began in Greater Arabia"
+    assert text[slice(*lore.find_passage(text, "Greater Arabia was a desert."))] == "Greater  Arabia was\n  a desert."
+    for old, why in (("Greater Arabia", "appears 2 times"), ("Troy", "not in the file"), ("  ", "no passage")):
+        with pytest.raises(ValueError, match=why):
+            lore.find_passage(text, old)
+
+
+def _edit(file, old, new):
+    return {"kind": "prehistory_edit", "ref_id": file, "detail": "brief", "data": {"old": old, "new": new}}
+
+
+def _commit_edits(run_id, rows):
+    """What commit does: write the prehistory edits, then the ledger."""
+    runs.create_run(run_id=run_id, run_type="lore", title=run_id, brief="b")
+    lore.apply_prehistory_edits(run_id, rows)
+    runs.write_ledger(run_id, [{**r, "id": f"{run_id}-{i}"} for i, r in enumerate(rows, 1)])
+    runs.update_meta(run_id, status="committed", committed_at=runs.now_iso() + run_id)
+
+
+def test_prehistory_edits_apply_revert_restore():
+    lore.write_prehistory("history", "# History\n\n- The drought began in Greater Arabia.\n- Arabia was green.\n\nEnd.\n")
+    rows = [_edit("history", "began in Greater Arabia", "began in Troy"), _edit("history", "- Arabia was green.", "")]
+    assert lore.check_prehistory_edits(rows) == []
+    _commit_edits("move", rows)
+    assert lore.read_prehistory("history") == "# History\n\n- The drought began in Troy.\n\nEnd.\n"
+    assert lore.apply_prehistory_edits("move", rows) is None  # a retried commit changes nothing
+    assert lore.read_prehistory("history") == "# History\n\n- The drought began in Troy.\n\nEnd.\n"
+
+    assert lore.revert_run("move") == []  # untouched since: the file goes back whole
+    assert lore.read_prehistory("history").startswith("# History\n\n- The drought began in Greater Arabia.\n- Arabia")
+    assert lore.restore_run("move") == []
+    assert "began in Troy" in lore.read_prehistory("history") and "Arabia was green" not in lore.read_prehistory("history")
+
+    # edited by hand since: passages go back one by one, and a removed one is reported
+    lore.write_prehistory("history", lore.read_prehistory("history") + "\nA new note.\n")
+    warnings = lore.revert_run("move")
+    text = lore.read_prehistory("history")
+    assert "began in Greater Arabia" in text and "A new note." in text
+    assert len(warnings) == 1 and "Arabia was green" in warnings[0]
+
+
+def test_prehistory_edit_problems():
+    lore.write_prehistory("history", "Greater Arabia. Greater Arabia.")
+    problems = lore.check_prehistory_edits([_edit("history", "Greater Arabia", "Troy"), _edit("nope", "x", "y"),
+                                            _edit("../evil", "x", "y")])
+    assert len(problems) == 3 and "appears 2 times" in problems[0] and "nope.md does not exist" in problems[1]
+    with pytest.raises(ValueError):
+        lore.apply_prehistory_edits("r", [_edit("history", "Greater Arabia", "Troy")])
+    assert lore.read_prehistory("history") == "Greater Arabia. Greater Arabia."

@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react";
-import type { LedgerEntry } from "../types";
+import type { ChangeData, LedgerEntry } from "../types";
+import BeforeAfter from "./BeforeAfter";
 import { QuestionsContext } from "../questions";
 import { ENTITY_TYPE_LABELS } from "../util";
 import { QRef } from "./Rich";
@@ -18,6 +19,7 @@ export interface LedgerGroup {
 
 /** The ledger popups, one per group. Rows of other kinds are not shown here. */
 export const LEDGER_GROUPS: LedgerGroup[] = [
+  { id: "changes", label: "Changes to canon", noun: "change", kinds: ["revise", "retire", "prehistory_edit"] },
   { id: "lore", label: "Lore", noun: "lore entry", kinds: ["lore"] },
   { id: "questions", label: "Questions", noun: "question", kinds: ["new_question"] },
   { id: "hooks", label: "Hooks", noun: "hook", kinds: ["hook"] },
@@ -26,6 +28,9 @@ export const LEDGER_GROUPS: LedgerGroup[] = [
   { id: "visuals", label: "Visual canon", noun: "visual canon row", kinds: ["entity", "visual_spec", "style_guide"] },
   { id: "images", label: "Images", noun: "image", kinds: ["asset"] },
 ];
+
+/** Rows that change what canon already says: proposed only when the brief or the author's notes order it. */
+const CHANGES: LedgerEntry["kind"][] = ["revise", "retire", "prehistory_edit"];
 
 /** Rows built in code from an approved spec, guide or picks: kept or dropped here, edited at an earlier gate. */
 const STRUCTURED: LedgerEntry["kind"][] = ["entity", "visual_spec", "style_guide", "asset"];
@@ -41,6 +46,9 @@ const KIND_LABELS: Record<LedgerEntry["kind"], string> = {
   visual_spec: "visual spec",
   style_guide: "style guide",
   asset: "image",
+  revise: "revises a fact",
+  retire: "removes",
+  prehistory_edit: "prehistory edit",
 };
 
 const DETAIL_LABEL: Partial<Record<LedgerEntry["kind"], string>> = {
@@ -125,7 +133,8 @@ export default function LedgerReview({ group, entries, editable, onChange, onClo
   const answeredCount = idxs.filter((j) => kept(entries[j]) && answered(entries[j])).length;
   const structured = !!e && STRUCTURED.includes(e.kind);
   const canEdit = editable && editing && !structured;
-  const canAdd = editable && !group.kinds.every((k) => STRUCTURED.includes(k));
+  // Changes are tied to an entry in canon, so they come from the run and are edited in place, never added.
+  const canAdd = editable && !group.kinds.every((k) => STRUCTURED.includes(k) || CHANGES.includes(k));
 
   return (
     <div className="modal-overlay" onMouseDown={(ev) => { if (ev.target === ev.currentTarget) onClose(); }}>
@@ -186,7 +195,7 @@ export default function LedgerReview({ group, entries, editable, onChange, onClo
                 </div>
               )}
 
-              {canEdit && group.kinds.length > 1 && (
+              {canEdit && group.kinds.length > 1 && !CHANGES.includes(e.kind) && (
                 <label className="field">
                   <span>Kind</span>
                   <select value={e.kind} onChange={(ev) => patch({ kind: ev.target.value as LedgerEntry["kind"] })}>
@@ -195,7 +204,9 @@ export default function LedgerReview({ group, entries, editable, onChange, onClo
                 </label>
               )}
 
-              {structured ? <StructuredRow e={e} /> : (<>
+              {structured ? <StructuredRow e={e} /> : CHANGES.includes(e.kind) ? (
+                <ChangeRow e={e} editing={canEdit} patch={patch} />
+              ) : (<>
               <Field label={ENTITY_LABEL[e.kind] ?? "About"} value={e.entity} editing={canEdit}
                      onChange={(entity) => patch({ entity })} />
               {(e.kind === "lore" || e.kind === "event_update" || e.kind === "sub_event" || (canEdit && e.change)) && (
@@ -255,6 +266,74 @@ export default function LedgerReview({ group, entries, editable, onChange, onClo
         )}
       </div>
     </div>
+  );
+}
+
+const factText = (x: { change?: string; detail?: string }) => (x.change ? `${x.change}: ` : "") + (x.detail ?? "");
+
+/** A revise, retire or prehistory edit: what canon says now, what it becomes, and why. */
+function ChangeRow({ e, editing, patch }: { e: LedgerEntry; editing: boolean; patch: (c: Partial<LedgerEntry>) => void }) {
+  const d = (e.data ?? {}) as ChangeData;
+  const why = <Field label="Why" value={e.detail} editing={editing} onChange={(detail) => patch({ detail })} />;
+  if (e.kind === "prehistory_edit") {
+    // Any edit makes the archivist's "can't be found" stale; the gate checks the passage again on Commit.
+    const setData = (k: "old" | "new", v: string) => patch({ data: { ...d, [k]: v, problem: undefined } });
+    return (
+      <>
+        {d.problem && (
+          <div className="rejected-banner">Can't be applied as it stands: {d.problem}. Fix the passage below, or leave it dropped.</div>
+        )}
+        <Field label="File" value={e.entity || `prehistory/${e.ref_id}.md`} editing={false} onChange={() => {}} />
+        <div className="field">
+          <span>{d.new?.trim() ? "Rewrites the passage" : "Removes the passage"}</span>
+          <BeforeAfter was={d.old ?? ""} becomes={d.new ?? ""} />
+        </div>
+        {editing && (
+          <>
+            <label className="field">
+              <span>Passage in the file (quoted exactly, as it appears once)</span>
+              <textarea className="ledger-detail" value={d.old ?? ""} onChange={(ev) => setData("old", ev.target.value)} />
+            </label>
+            <label className="field">
+              <span>Replace with (leave empty to remove it)</span>
+              <textarea className="ledger-detail" value={d.new ?? ""} onChange={(ev) => setData("new", ev.target.value)} />
+            </label>
+          </>
+        )}
+        {why}
+        <p className="hint">Commit writes kept edits into the file. Reverting the run puts the passage back.</p>
+      </>
+    );
+  }
+  const was = d.was ?? {};
+  const question = was.question !== undefined;
+  const wasText = question ? was.question + (was.answer ? ` → ${was.answer}` : "") : factText(was);
+  const target = `${was.entity || (question ? "open question" : "fact")} (${e.ref_id}${was.run_id ? `, from ${was.run_id}` : ""})`;
+  if (e.kind === "retire") {
+    return (
+      <>
+        <Field label={question ? "Removes the open question" : "Removes the fact"} value={target} editing={false} onChange={() => {}} />
+        <div className="field"><span>Canon says now</span><BeforeAfter was={wasText} becomes="" /></div>
+        {why}
+      </>
+    );
+  }
+  return (
+    <>
+      <Field label="Replaces the fact" value={target} editing={false} onChange={() => {}} />
+      <div className="field"><span>Was → becomes</span><BeforeAfter was={wasText} becomes={factText(e)} /></div>
+      {editing && (
+        <>
+          <Field label="Entity" value={e.entity} editing onChange={(entity) => patch({ entity })} />
+          <Field label="Change" value={e.change} editing onChange={(change) => patch({ change })} />
+          <label className="field">
+            <span>What is now true</span>
+            <textarea className="ledger-detail" value={e.detail} autoFocus onChange={(ev) => patch({ detail: ev.target.value })} />
+          </label>
+        </>
+      )}
+      <p className="hint">Commit puts this version in the old fact's place. Reverting the run brings the old one back.</p>
+    </>
   );
 }
 

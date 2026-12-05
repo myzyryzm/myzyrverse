@@ -98,7 +98,7 @@ function Prehistory({ version, notify }: Props) {
 
   return (
     <div className="stack">
-      <p className="hint">Your seed canon. Only you edit these files; every agent reads all of them. Write freely: open questions go in their own tab.</p>
+      <p className="hint">Your seed canon. You edit these files; a lore run changes them only through prehistory edits you keep at its ledger gate. Every agent reads all of them. Write freely: open questions go in their own tab.</p>
       <div className="pills">
         {Object.keys(files).map((n) => (
           <button key={n} className={`pill${n === current ? " active" : ""}`} onClick={() => setCurrent(n)}>{n}</button>
@@ -198,6 +198,11 @@ function Present({ version, runs, bump, notify }: Props) {
                 <span className="fact-text">
                   <span className={`tag ${e.source}`}>{e.run_id ?? "manual"} · {e.source}</span>
                   {e.edited && <span className="tag user">edited</span>}
+                  {e.replaces && (
+                    <span className="tag ai" title={`Replaces ${e.replaces}: ${(e.data?.was as { detail?: string } | undefined)?.detail ?? ""}`}>
+                      revised
+                    </span>
+                  )}
                   {e.change && <b>{e.change}: </b>}{e.detail}
                 </span>
                 {e.id && (

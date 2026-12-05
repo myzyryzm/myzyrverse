@@ -391,3 +391,65 @@ def test_a_run_records_the_prompt_versions_each_node_used(client):
     events = events["events"] if isinstance(events, dict) else events
     calls = {e["node"]: e for e in events if e.get("kind") == "llm_call"}
     assert calls["historian"]["prompts"] == used["historian"]
+
+
+def test_lore_run_that_overwrites_canon(client):
+    from backend import runs
+
+    runs.create_run(run_id="seed", run_type="lore", title="seed", brief="b")
+    runs.write_ledger("seed", [{"id": "seed-1", "kind": "lore", "entity": "Drought", "change": "where",
+                                "detail": "Greater Arabia", "source": "ai"},
+                               {"id": "seed-2", "kind": "lore", "entity": "Drought", "change": "road",
+                                "detail": "the Arabian caravans", "source": "ai"}])
+    runs.update_meta("seed", status="committed", committed_at=runs.now_iso())
+
+    client.post("/api/runs", json={"id": "lore-troy", "type": "lore", "title": "Troy",
+                                   "brief": "overwrite: the drought is in Troy", "researchers": ["psychologist"]})
+    client.post("/api/runs/lore-troy/start")
+    s = _wait(client, "lore-troy")
+    change = s["values"]["research_proposals"][0]["changes"][0]
+    assert change["ref"] == "seed-1" and change["was"] == "Drought — where: Greater Arabia"
+    client.post("/api/runs/lore-troy/resume", json={"edits": {"research_proposals": _decide_all(s, "accepted")}})
+    s = _wait(client, "lore-troy")
+    assert "Changes to existing canon" in s["values"]["research_notes"]
+    client.post("/api/runs/lore-troy/resume", json={"edits": {}})
+    s = _wait(client, "lore-troy")
+    assert s["next"] == ["human_gate_ledger"]
+
+    ledger = s["values"]["proposed_ledger"]
+    by_kind = {e["kind"]: e for e in ledger}
+    assert by_kind["revise"]["ref_id"] == "seed-1" and by_kind["revise"]["data"]["was"]["detail"] == "Greater Arabia"
+    assert by_kind["retire"]["ref_id"] == "seed-2"
+    edit = by_kind["prehistory_edit"]
+    assert edit["ref_id"] == "world" and edit["data"]["old"] == "Egypt, 1160 BCE. Tiye plots." and edit["accepted"]
+
+    edit["data"]["old"] = "a passage that is not there"
+    r = client.post("/api/runs/lore-troy/resume", json={"edits": {"proposed_ledger": ledger}})
+    assert r.status_code == 400 and "not in the file" in r.text
+    edit["data"]["old"] = "Tiye plots."
+    edit["data"]["new"] = "Tiye plots at Troy."
+    client.post("/api/runs/lore-troy/resume", json={"edits": {"proposed_ledger": ledger}})
+    s = _wait(client, "lore-troy")
+    assert s["values"]["review_status"] == "COMMITTED"
+
+    assert client.get("/api/lore/prehistory").json()["world"] == "Egypt, 1160 BCE. Tiye plots at Troy."
+    present = client.get("/api/lore/present").json()
+    facts = {e["detail"]: e for e in present["entries"]}
+    assert "Greater Arabia" not in facts and "the Arabian caravans" not in facts
+    assert facts["Placeholder overwritten fact"]["replaces"] == "seed-1"
+
+    assert client.post("/api/runs/lore-troy/revert").json()["warnings"] == []
+    assert client.get("/api/lore/prehistory").json()["world"] == "Egypt, 1160 BCE. Tiye plots."
+    assert {"Greater Arabia", "the Arabian caravans"} <= {e["detail"] for e in client.get("/api/lore/present").json()["entries"]}
+    assert client.post("/api/runs/lore-troy/restore").json() == {"ok": True, "warnings": []}
+    assert client.get("/api/lore/prehistory").json()["world"] == "Egypt, 1160 BCE. Tiye plots at Troy."
+
+
+def test_lore_run_stays_in_bounds_without_an_order(client):
+    """Without "overwrite" in the brief the fakes change nothing that exists, as the real prompts ask."""
+    client.post("/api/runs", json={"id": "lore-plain", "type": "lore", "brief": "Tiye's youth", "researchers": []})
+    client.post("/api/runs/lore-plain/start")
+    s = _wait(client, "lore-plain")
+    client.post("/api/runs/lore-plain/resume", json={"edits": {}})
+    s = _wait(client, "lore-plain")
+    assert not [e for e in s["values"]["proposed_ledger"] if e["kind"] in ("revise", "retire", "prehistory_edit")]

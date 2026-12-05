@@ -2,7 +2,7 @@
 
 ## Ramesses II "the Great" (r. 1275–1210, born ~1300)
 
-- Brutal, and very successful. His reign is the high-water mark of the New Kingdom.
+- Brutal, and very successful. His reign was one of the apexes of the New Kingdom.
 - He founded the Sherden by recruiting Sea Peoples (factions.md).
 - At the end of his reign, trade still ran from Scandinavia and Britain to Iberia and all around the Mediterranean.
 

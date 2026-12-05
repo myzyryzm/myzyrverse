@@ -161,7 +161,7 @@ export interface RunMeta {
 export interface LedgerEntry {
   id?: string;
   kind: "lore" | "answer" | "new_question" | "event_update" | "sub_event" | "hook" | "entity" | "visual_spec"
-    | "style_guide" | "asset";
+    | "style_guide" | "asset" | "revise" | "retire" | "prehistory_edit";
   entity: string;
   change: string;
   detail: string;
@@ -178,6 +178,8 @@ export interface LedgerEntry {
   run_title?: string;
   /** Present tab only: the author edited this fact after it was committed. */
   edited?: boolean;
+  /** Present tab only: the id of the fact this revised version took the place of. */
+  replaces?: string;
 }
 
 /** A story idea to think about later. Not canon: agents never see hooks. */
@@ -272,6 +274,26 @@ export interface ProposalPart {
   note: string;
 }
 
+/** An existing canon entry a proposal would change. `was` is what it says now ("" for prehistory or an unknown id). */
+export interface CanonChange {
+  ref: string;
+  was: string;
+  /** "" means removed. */
+  becomes: string;
+}
+
+/** What a revise, retire or prehistory_edit ledger row carries in `data`. */
+export interface ChangeData {
+  /** revise / retire: the fact or open question as it stood when the archivist proposed the change. */
+  was?: { id?: string; entity?: string; change?: string; detail?: string; run_id?: string | null;
+          question?: string; answer?: string };
+  /** prehistory_edit: the passage as it stands in the file, and what replaces it ("" removes it). */
+  old?: string;
+  new?: string;
+  /** prehistory_edit: why the passage can't be applied as it stands. */
+  problem?: string;
+}
+
 /** One story or lore proposal from a researcher, reviewed in the proposal popup at the research gate. */
 export interface Proposal {
   id: string;
@@ -294,6 +316,8 @@ export interface Proposal {
   note: string;
   /** Other researchers whose near-identical proposal the research editor folded into this one. */
   also_from?: string[];
+  /** Existing canon this idea would change: only when the brief or the author's notes order a change. */
+  changes?: CanonChange[];
 }
 
 export interface ResearchSource {

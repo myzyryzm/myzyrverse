@@ -363,6 +363,10 @@ sup.ref a:hover { text-decoration: underline; }
 .part.integration { border-left-color: var(--warn); }
 .part-note { min-height: 40px; font-size: 13px; margin-top: 4px; }
 .part.options { border-left-color: var(--lapis); }
+.part.changes { border-left-color: var(--danger); }
+.part.changes .field + .field { margin-top: 8px; }
+.part-tag.changes { color: var(--danger); }
+.before-after { margin-top: 2px; }
 .part.options h4 .caption { text-transform: none; letter-spacing: 0; margin-left: 6px; }
 .option-list { display: flex; flex-direction: column; gap: 6px; }
 .option {
